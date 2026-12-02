@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /* ---------------------------------------------------------------------------
-   Checks the real curriculum data against the two house rules implemented in
+   Checks the real curriculum data against the three house rules implemented in
    src/data/lessonChecks.ts:
 
      1. every "Look at the picture" task has its picture on the page
      2. every Lesson Test is a quiz of exactly 10 valid questions
+     3. every Writing task has at least two model answers of at least 85 words
 
    The data is TypeScript and imports images, so it is bundled with esbuild
    (the same compiler Vite uses) before it is loaded here.
@@ -57,7 +58,7 @@ try {
     process.exitCode = 1;
   } else {
     console.log(
-      `✓ ${lessons.length} lesson(s) checked: every "Look at the picture" task has its picture, and every lesson test has 10 valid questions.`,
+      `✓ ${lessons.length} lesson(s) checked: pictures are present, lesson tests have 10 valid questions, and writing tasks have two model answers of at least 85 words.`,
     );
   }
 } finally {

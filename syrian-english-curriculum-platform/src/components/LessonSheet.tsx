@@ -567,7 +567,12 @@ function RGrammarOverview({ b }: { b: Extract<Block, { kind: "grammarOverview" }
 }
 
 function RWritingTask({ b }: { b: Extract<Block, { kind: "writingTask" }> }) {
-  const models = b.models ?? (b.model ? [{ title: b.modelTitle ?? "Model answer", content: b.model }] : []);
+  /* `model` is the optional scaffold (writing frame / planning checklist);
+     `models` holds the model answers, always at least two for writing. */
+  const frame = b.model
+    ? [{ title: b.modelTitle ?? "Writing frame", content: b.model }]
+    : [];
+  const models = [...frame, ...(b.models ?? [])];
 
   return (
     <section className="space-y-5">

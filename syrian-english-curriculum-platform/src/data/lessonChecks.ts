@@ -1,12 +1,15 @@
 import type { Block, Grade, Lesson } from "./curriculum";
 
 /* =========================================================================
-   LESSON CHECKS — the two house rules, enforced automatically
+   LESSON CHECKS — the three house rules, enforced automatically
    -------------------------------------------------------------------------
    1. A task that says "Look at the picture / photo / image" must have that
       picture on the page. The lessons are meant to replace the printed book.
    2. A Lesson Test must be an interactive quiz of exactly 10 multiple-choice
       questions, each with a valid answer key.
+   3. A Writing task must include at least two model answers, and every model
+      answer must be at least 85 words. A writing frame or planning checklist
+      is a scaffold, not a model answer, and is not counted.
 
    The same function runs in three places, so a slip cannot reach the site:
      • the dev server  — warnings in the browser console
@@ -18,6 +21,17 @@ const LOOK_AT_PICTURE = /\blook\s+at\s+the\s+(picture|photo|photograph|image)\b/
 
 /** Every Lesson Test has exactly this many questions. */
 export const LESSON_TEST_QUESTIONS = 10;
+
+/** Every Writing task has at least this many model answers … */
+export const WRITING_MODEL_ANSWERS = 2;
+
+/** … and each model answer is at least this many words long. */
+export const WRITING_MODEL_MIN_WORDS = 85;
+
+/** Count the words of a model answer; hyphenated words count as one. */
+export function countWords(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
 
 export type LessonIssue = {
   lessonId: string;
@@ -163,10 +177,44 @@ function checkTest(lesson: Lesson, issues: LessonIssue[]) {
   }
 }
 
+function checkWriting(lesson: Lesson, issues: LessonIssue[]) {
+  for (const section of lesson.sections ?? []) {
+    for (const block of section.blocks ?? []) {
+      if (block.kind !== "writingTask") continue;
+
+      const at = {
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        section: section.title,
+        block: block.title,
+      };
+      const models = block.models ?? [];
+
+      if (models.length < WRITING_MODEL_ANSWERS) {
+        issues.push({
+          ...at,
+          message: `has ${models.length} model answer(s) — a writing task needs at least ${WRITING_MODEL_ANSWERS}`,
+        });
+      }
+
+      models.forEach((model, i) => {
+        const words = countWords(model.content.join(" "));
+        if (words < WRITING_MODEL_MIN_WORDS) {
+          issues.push({
+            ...at,
+            message: `${model.title || `model answer ${i + 1}`} is ${words} words — every model answer needs at least ${WRITING_MODEL_MIN_WORDS}`,
+          });
+        }
+      });
+    }
+  }
+}
+
 export function findLessonIssues(lesson: Lesson): LessonIssue[] {
   const issues: LessonIssue[] = [];
   checkPictures(lesson, issues);
   checkTest(lesson, issues);
+  checkWriting(lesson, issues);
   return issues;
 }
 

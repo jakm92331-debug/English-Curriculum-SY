@@ -57,7 +57,8 @@ jobs:
         run: npx tsc --noEmit
 
       # House rules for lesson content: every "Look at the picture" task has
-      # its picture, and every Lesson Test has 10 valid questions.
+      # its picture, every Lesson Test has 10 valid questions, and every
+      # Writing task has at least two model answers of at least 85 words.
       - name: Check lesson content
         run: npm run check:lessons
 
