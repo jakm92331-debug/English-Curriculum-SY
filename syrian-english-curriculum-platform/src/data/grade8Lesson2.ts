@@ -1,4 +1,5 @@
 import type { Lesson } from "./curriculum";
+import lookAtPhoto from "../assets/g8-l2-look-at-photo.jpg";
 
 export const GRADE_8_LESSON_2: Lesson = {
   id: "g8-l2",
@@ -554,21 +555,25 @@ export const GRADE_8_LESSON_2: Lesson = {
           kind: "exerciseGroup",
           title: "Speaking · Look at the photo",
           intro: "Look at the photo and answer the questions.",
-          /* TODO: add the textbook's actual photo here (image: { src, alt, caption }).
-             The lesson check fails until it is in place — by design. */
+          /* The textbook's actual photo, so the Workbook stays closed. */
+          image: {
+            src: lookAtPhoto,
+            alt: "A girl covers her face with both hands while classmates behind her laugh and point at her.",
+            caption: "A student covers her face as classmates laugh behind her.",
+          },
           variant: "open",
           items: [
             {
               prompt: "What can you see?",
               answerLabel: "Suggested answer",
               answer:
-                "I can see a schoolgirl standing on her own. She looks unhappy and separated from the other students.",
+                "I can see a girl covering her face with her hands. Behind her, some classmates are laughing and pointing at her.",
             },
             {
               prompt: "Why do you think the girl is standing like that?",
               answerLabel: "Suggested answer",
               answer:
-                "She may have been left out of an activity, or somebody may have upset her by saying unpleasant things.",
+                "I think she feels upset and embarrassed because her classmates are laughing at her. She may be a victim of bullying.",
             },
             {
               prompt: "Speak about a problem you or your friend faced at school and how it was solved.",
