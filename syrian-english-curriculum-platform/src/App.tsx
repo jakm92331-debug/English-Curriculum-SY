@@ -13,7 +13,6 @@ import {
   ENGINEER,
   PHONE,
   WA_HREF,
-  arabicNumeral,
   coverColor,
   getGrade,
   sectionTitlesFor,
@@ -114,7 +113,7 @@ function GradeCard({
         aria-hidden
         className="num-outline pointer-events-none absolute -right-3 -top-7 font-display text-[8rem] font-black leading-none sm:text-[9rem]"
       >
-        {arabicNumeral(grade.grade)}
+        {grade.grade}
       </span>
 
       {/* content */}
@@ -332,7 +331,7 @@ function GradePage({
           aria-hidden
           className="num-outline shrink-0 font-display text-[7rem] font-black leading-none text-paper sm:text-[9rem]"
         >
-          {arabicNumeral(grade.grade)}
+          {grade.grade}
         </span>
       </header>
 
