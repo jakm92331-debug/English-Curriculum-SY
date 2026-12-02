@@ -10,6 +10,11 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative base: the site is published as a GitHub Pages *project*
+  // site under /English-Curriculum-SY/ (not a domain root), and is
+  // built as a single self-contained HTML file. "./" keeps every
+  // reference correct both there and when served from a plain root.
+  base: "./",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

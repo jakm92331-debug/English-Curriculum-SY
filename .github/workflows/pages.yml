@@ -1,0 +1,86 @@
+name: Deploy to GitHub Pages
+
+# Builds the static Vite app in syrian-english-curriculum-platform/ and
+# deploys it to GitHub Pages:
+#   https://jakm92331-debug.github.io/English-Curriculum-SY/
+#
+# - Push to `main`        -> build + deploy (this is the only way the
+#                            live site changes; merging a PR to main
+#                            is what publishes).
+# - Pull request to `main` -> build + type-check only, NEVER deploys,
+#                            so every PR can be verified before merging.
+# - Manual run (Actions tab -> "Deploy to GitHub Pages" -> Run workflow)
+#   from `main` also deploys.
+#
+# The site is fully static: no login, no database, no API keys/secrets.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; queued runs wait instead of cancelling
+# a deployment that is already in progress.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (and type-check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: syrian-english-curriculum-platform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: syrian-english-curriculum-platform/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      # The app is state-based (no router / no deep links), but serving
+      # the same single-file app for unknown paths keeps any stray or
+      # mistyped URL from ending on a bare GitHub Pages 404.
+      - name: Add SPA fallback (404.html)
+        run: cp dist/index.html dist/404.html
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: syrian-english-curriculum-platform/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    # Never deploy from a pull request, and only ever from `main`.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
