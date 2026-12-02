@@ -1,5 +1,4 @@
 import type { Lesson } from "./curriculum";
-import lookAtPhoto from "../assets/g8-l2-look-at-photo.jpg";
 
 export const GRADE_8_LESSON_2: Lesson = {
   id: "g8-l2",
@@ -555,12 +554,8 @@ export const GRADE_8_LESSON_2: Lesson = {
           kind: "exerciseGroup",
           title: "Speaking · Look at the photo",
           intro: "Look at the photo and answer the questions.",
-          /* The picture is on the page, so the Workbook stays closed. */
-          image: {
-            src: lookAtPhoto,
-            alt: "A schoolgirl stands alone against a corridor wall, looking down and unhappy, while four classmates talk and laugh together a short distance away.",
-            caption: "A student stands alone, apart from her classmates.",
-          },
+          /* TODO: add the textbook's actual photo here (image: { src, alt, caption }).
+             The lesson check fails until it is in place — by design. */
           variant: "open",
           items: [
             {
