@@ -174,7 +174,7 @@ export const GRADE_8_LESSON_3: Lesson = {
             {
               title: "Model Answer 2",
               content: [
-                "Dear Ruba,\nHow are you? I have just returned from an amazing journey to Jordan, and I want to tell you about it. First, we travelled by bus to Petra. The ancient city was more beautiful than any photograph I had seen. Then, we rode a horse through the narrow valley and watched the sunset from a high place. Last of all, we spent a night in the desert, where we ate traditional food and listened to Bedouin stories. While we were sitting around the fire, the sky was full of bright stars. I felt very lucky because I learned so much about history and nature. I will never forget this trip.\nBye,\nSami",
+                "Dear Fadi,\nHow are you? I have just returned from an amazing journey to Jordan, and I want to tell you about it. First, we travelled by bus to Petra. The ancient city was more beautiful than any photograph I had seen. Then, we rode a horse through the narrow valley and watched the sunset from a high place. Last of all, we spent a night in the desert, where we ate traditional food and listened to Bedouin stories. While we were sitting around the fire, the sky was full of bright stars. I felt very lucky because I learned so much about history and nature. I will never forget this trip.\nBye,\nSami",
               ],
             },
           ],
