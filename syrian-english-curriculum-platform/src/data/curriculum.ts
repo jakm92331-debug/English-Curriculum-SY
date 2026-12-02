@@ -188,12 +188,12 @@ export type Grade = {
 
 /* ----------------------------- helpers --------------------------------- */
 
-export const ENGINEER = "Eng. Sumer Shahin";
+export const ENGINEER = "Eng. Somer Shaheen";
 export const PHONE = "0930215022";
 export const WA_HREF =
   "https://wa.me/963930215022?text=" +
   encodeURIComponent(
-    "Hello Eng. Sumer Shahin, I would like to ask about the English curriculum (grades 1–9).",
+    "Hello Eng. Somer Shaheen, I would like to ask about the English curriculum (grades 1–9).",
   );
 
 export const GRADE_WORDS = [
