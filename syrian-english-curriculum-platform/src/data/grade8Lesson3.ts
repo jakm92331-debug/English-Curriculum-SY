@@ -164,6 +164,20 @@ export const GRADE_8_LESSON_3: Lesson = {
             "I've just got back from my trip to South Africa. It was great. ______, we flew to Greece. We visited some of the islands. ______, we took a boat down the river for two weeks. We saw lots of interesting animals and plants. ______ we were travelling by boat, it started raining heavily and unfortunately my bag dropped into the water. ______ we caught the plane back home. I loved the trip, but I got sad because I lost my passport. It was a disaster.",
             "Write soon.\nLove,\nSally",
           ],
+          models: [
+            {
+              title: "Model Answer 1",
+              content: [
+                "Hi Mohammed,\nI've just got back from my trip to South Africa. It was great. First, we flew to Greece. We visited some of the islands. Then, we took a boat down the river for two weeks. We saw lots of interesting animals and plants. While we were travelling by boat, it started raining heavily and unfortunately my bag dropped into the water. Finally we caught the plane back home. I loved the trip, but I got sad because I lost my passport. It was a disaster.\nWrite soon.\nLove,\nSally",
+              ],
+            },
+            {
+              title: "Model Answer 2",
+              content: [
+                "Dear Fadi,\nHow are you? I have just returned from an amazing journey to Jordan, and I want to tell you about it. First, we travelled by bus to Petra. The ancient city was more beautiful than any photograph I had seen. Then, we rode a horse through the narrow valley and watched the sunset from a high place. Last of all, we spent a night in the desert, where we ate traditional food and listened to Bedouin stories. While we were sitting around the fire, the sky was full of bright stars. I felt very lucky because I learned so much about history and nature. I will never forget this trip.\nBye,\nSami",
+              ],
+            },
+          ],
         },
       ],
     },
@@ -307,6 +321,20 @@ export const GRADE_8_LESSON_3: Lesson = {
           intro: "Write an email to a friend about a journey you had. Begin with Dear … and ‘How are you?’, use First, Then, and Last of all to put ideas in order, and finish with Bye.",
           modelTitle: "Planning checklist",
           model: ["Dear …,", "How are you?", "First, …", "Then, …", "Last of all, …", "Bye, …"],
+          models: [
+            {
+              title: "Model Answer 1",
+              content: [
+                "Dear Ruba,\nHow are you? I have just come back from a journey to Lebanon with my family, and I want to tell you about it. First, we drove to Beirut early in the morning. The road along the sea was wonderful, and we stopped many times to take photographs. Then, we visited the old city of Byblos and walked through its ancient markets. We bought some small souvenirs for our friends. Last of all, we took a boat to a little island near the coast. While we were sailing, we saw dolphins jumping beside the boat. I felt so excited that I forgot to eat my lunch! It was a tiring but beautiful day. Bye,\nSami",
+              ],
+            },
+            {
+              title: "Model Answer 2",
+              content: [
+                "Dear Lina,\nHow are you? I had a great trip to Turkey last week. First, we flew to Istanbul and stayed in a small hotel near the Blue Mosque. Then, we spent a whole day at Topkapi Palace, where we learned about the sultans and saw amazing old clothes and jewels. Last of all, we sailed across the Bosphorus and watched the sunset between two continents. While we were on the boat, my little brother dropped his hat into the water. We laughed a lot, and a kind passenger gave him a new one. I loved the journey because every place had a new story.\nBye,\nOmar",
+              ],
+            },
+          ],
         },
       ],
     },

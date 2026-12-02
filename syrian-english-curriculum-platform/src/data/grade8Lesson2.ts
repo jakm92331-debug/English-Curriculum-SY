@@ -445,13 +445,13 @@ export const GRADE_8_LESSON_2: Lesson = {
             {
               title: "Model Answer 1",
               content: [
-                "My ideal school is modern, safe and clean. It has well-equipped classrooms, a large library and a beautiful garden. I prefer to study English, science and mathematics because they are useful and interesting. I like to study them through practical activities and group work. My current school is good, but it is not ideal because some classrooms are crowded. I use the Internet to find information and watch educational videos, but I always check that the websites are reliable.",
+                "My ideal school is modern, safe and clean. It has well-equipped classrooms, a large library and a beautiful garden. I prefer to study English, science and mathematics because they are useful and interesting. I like to study them through practical activities and group work. My current school is good, but it is not ideal because some classrooms are crowded. I use the Internet to find information and watch educational videos, but I always check that the websites are reliable. My teachers also encourage us to ask questions and to share our ideas with the class.",
               ],
             },
             {
               title: "Model Answer 2",
               content: [
-                "I would like my school to be a comfortable place where every student can learn and develop new skills. It should have friendly teachers, modern laboratories and enough space for sports and reading. I enjoy science and English, and I like to learn them by doing experiments and working with my classmates. My school has many good things, but it needs more computers and learning resources. I sometimes use the Internet to help me with my homework, but I do not depend on it completely.",
+                "I would like my school to be a comfortable place where every student can learn and develop new skills. It should have friendly teachers, modern laboratories and enough space for sports and reading. I enjoy science and English, and I like to learn them by doing experiments and working with my classmates. My school has many good things, but it needs more computers and learning resources. I sometimes use the Internet to help me with my homework, but I do not depend on it completely. I would also like a quiet study room where I can read after lessons.",
               ],
             },
           ],
@@ -864,13 +864,13 @@ export const GRADE_8_LESSON_2: Lesson = {
             {
               title: "Model Answer 1",
               content: [
-                "My ideal school is modern, beautiful and safe. It has spacious classrooms, a well-equipped science laboratory and a large library full of useful books. The teachers are qualified and friendly, and they always help students when they have difficulties. My ideal school also has a green garden where students can relax and a large playground where they can practise different sports. It is clean and quiet, so everyone can study comfortably and happily.",
+                "My ideal school is modern, beautiful and safe. It has spacious classrooms, a well-equipped science laboratory and a large library full of useful books. The teachers are qualified and friendly, and they always help students when they have difficulties. My ideal school also has a green garden where students can relax and a large playground where they can practise different sports. It is clean and quiet, so everyone can study comfortably and happily. There is also a small theatre where we can give talks, perform plays and celebrate our success together.",
               ],
             },
             {
               title: "Model Answer 2",
               content: [
-                "I would like my ideal school to be a welcoming place for every learner. The classrooms should be bright and well-equipped, and the school should have modern computers, a rich library and safe places for practical activities. The teachers should be patient and understanding. There should also be clubs for reading, science, art and sport because students need to discover their abilities. Most importantly, my ideal school should encourage respect and cooperation so that no student feels lonely or afraid.",
+                "I would like my ideal school to be a welcoming place for every learner. The classrooms should be bright and well-equipped, and the school should have modern computers, a rich library and safe places for practical activities. The teachers should be patient and understanding. There should also be clubs for reading, science, art and sport because students need to discover their abilities. Most importantly, my ideal school should encourage respect and cooperation so that no student feels lonely or afraid. I believe that such a school would help every child become confident, curious and ready for the future.",
               ],
             },
           ],

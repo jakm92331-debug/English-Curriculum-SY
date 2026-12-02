@@ -17,6 +17,10 @@ import { GRADE_8_LESSON_3 } from "./grade8Lesson3";
 
    2. Every Lesson Test is written by the platform (the book does not supply
       one): exactly 10 multiple-choice questions taken from the lesson.
+
+   3. Every Writing task has at least two model answers, and each model answer
+      is at least 85 words. A writing frame or planning checklist may support
+      the task, but it is not counted as a model answer.
    ========================================================================= */
 
 export type VocabItem = { en: string; ar: string };
@@ -147,8 +151,11 @@ export type Block =
       intro?: string;
       bank?: string[];
       items?: AnswerItem[];
+      /** Optional scaffold shown before the answers: a writing frame or a
+       *  planning checklist. It is not a model answer. */
       modelTitle?: string;
       model?: string[];
+      /** House rule 3: at least two model answers, each at least 85 words. */
       models?: { title: string; content: string[] }[];
     }
   | {
