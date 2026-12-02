@@ -1,6 +1,7 @@
 import { GRADE_8_LESSON_1 } from "./grade8Lesson1";
 import { GRADE_8_LESSON_2 } from "./grade8Lesson2";
 import { GRADE_8_LESSON_3 } from "./grade8Lesson3";
+import { GRADE_8_LESSON_4 } from "./grade8Lesson4";
 
 /* =========================================================================
    CURRICULUM — GRADES 1 TO 9
@@ -259,7 +260,12 @@ export const CURRICULUM: Grade[] = [
     grade: 8,
     word: "Eight",
     bookTitle: "Student's Book",
-    lessons: [GRADE_8_LESSON_1, GRADE_8_LESSON_2, GRADE_8_LESSON_3],
+    lessons: [
+      GRADE_8_LESSON_1,
+      GRADE_8_LESSON_2,
+      GRADE_8_LESSON_3,
+      GRADE_8_LESSON_4,
+    ],
   },
   { grade: 9, word: "Nine", bookTitle: "Student's Book", lessons: [] },
 ];

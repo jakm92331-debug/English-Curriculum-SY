@@ -14,6 +14,7 @@ import type {
 } from "../data/curriculum";
 import { ENGINEER, PHONE, sectionTitlesFor } from "../data/curriculum";
 import { Micro, WhatsAppBadge } from "./ui";
+import { SpeakButton, SpeakHint } from "./SpeakButton";
 
 /* ─────────────────────────── sub-tab metadata ──────────────────────────── */
 function blockTabLabel(b: Block): string {
@@ -135,6 +136,8 @@ function LessonPicture({ image }: { image: LessonImage }) {
 }
 
 /* ──────────────────────────── vocabulary table ─────────────────────────── */
+/* Every word carries a speaker button playing a real recording of it, so a
+   student hears the word instead of guessing how it sounds. */
 function VocabularyTable({ words }: { words: VocabItem[] }) {
   return (
     <div className="overflow-hidden border border-ink/18 bg-paper shadow-[5px_5px_0_rgba(20,33,58,0.07)]">
@@ -147,23 +150,38 @@ function VocabularyTable({ words }: { words: VocabItem[] }) {
             <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.3em] sm:px-5">
               Arabic
             </th>
+            <th className="w-16 px-2 py-3 text-right">
+              <span className="sr-only">Listen to the word</span>
+              <span className="hidden justify-end sm:flex">
+                <SpeakHint />
+              </span>
+            </th>
           </tr>
         </thead>
         <tbody>
           {words.map((w, i) => (
             <tr
               key={i}
-              className={`border-t border-ink/10 ${i % 2 ? "bg-paper-2/65" : ""}`}
+              className={`border-t border-ink/10 transition-colors hover:bg-ochre/10 ${
+                i % 2 ? "bg-paper-2/65" : ""
+              }`}
             >
-              <td className="px-4 py-3.5 align-middle text-[16px] font-semibold sm:px-5 sm:py-4">
-                {w.en}
+              <td className="px-4 py-3 align-middle sm:px-5 sm:py-3.5">
+                <span className="text-[16px] font-semibold leading-snug">
+                  {w.en}
+                </span>
               </td>
               <td
                 dir="rtl"
                 lang="ar"
-                className="border-r border-dashed border-ink/18 px-4 py-3.5 text-right align-middle font-arabic text-[19px] leading-loose sm:px-5 sm:py-4 sm:text-[21px]"
+                className="border-l border-dashed border-ink/18 px-4 py-3 text-right align-middle font-arabic text-[19px] leading-loose sm:px-5 sm:py-3.5 sm:text-[21px]"
               >
                 {w.ar}
+              </td>
+              <td className="w-16 px-2 py-2 align-middle">
+                <div className="flex justify-end">
+                  <SpeakButton word={w.en} size="sm" />
+                </div>
               </td>
             </tr>
           ))}

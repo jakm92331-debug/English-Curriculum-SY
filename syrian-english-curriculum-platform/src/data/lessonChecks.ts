@@ -1,4 +1,12 @@
 import type { Block, Grade, Lesson } from "./curriculum";
+import { VOICE_FILES } from "./voiceManifest";
+import { voiceKey } from "../utils/voiceKey";
+
+/** Pass the slugs that have a recording; by default the site's own manifest
+ *  is used, which is exactly what a student hears in the browser. */
+type VoiceLookup = (slug: string) => boolean;
+
+const hasRecording: VoiceLookup = (slug) => Boolean(VOICE_FILES[slug]);
 
 /* =========================================================================
    LESSON CHECKS — the three house rules, enforced automatically
@@ -33,10 +41,14 @@ export function countWords(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
+export type IssueLevel = "error" | "warning";
+
 export type LessonIssue = {
   lessonId: string;
   lessonTitle: string;
   section: string;
+  /** `error` blocks the build; `warning` is reported and allowed through. */
+  level?: IssueLevel;
   block: string;
   message: string;
 };
@@ -210,18 +222,60 @@ function checkWriting(lesson: Lesson, issues: LessonIssue[]) {
   }
 }
 
-export function findLessonIssues(lesson: Lesson): LessonIssue[] {
+function checkVocabulary(lesson: Lesson, issues: LessonIssue[], has: VoiceLookup) {
+  for (const section of lesson.sections ?? []) {
+    const words = section.vocabulary ?? [];
+    if (words.length === 0) continue;
+
+    const where = {
+      lessonId: lesson.id,
+      lessonTitle: lesson.title,
+      section: section.title,
+      block: "Vocabulary",
+    };
+
+    const missing = words.filter((w) => !has(voiceKey(w.en))).map((w) => w.en);
+    if (missing.length > 0) {
+      issues.push({
+        ...where,
+        level: "warning",
+        message: `${missing.length} word(s) have no spoken recording yet: ${missing.join(", ")} — run the voice build for them`,
+      });
+    }
+
+    const arabic = words.filter((w) => !w.ar.trim()).map((w) => w.en);
+    if (arabic.length > 0) {
+      issues.push({
+        ...where,
+        message: `${arabic.length} word(s) have no Arabic meaning: ${arabic.join(", ")}`,
+      });
+    }
+  }
+}
+
+export function findLessonIssues(
+  lesson: Lesson,
+  has: VoiceLookup = hasRecording,
+): LessonIssue[] {
   const issues: LessonIssue[] = [];
   checkPictures(lesson, issues);
   checkTest(lesson, issues);
   checkWriting(lesson, issues);
+  checkVocabulary(lesson, issues, has);
   return issues;
 }
 
-export function findCurriculumIssues(grades: Grade[]): LessonIssue[] {
-  return grades.flatMap((grade) => grade.lessons.flatMap(findLessonIssues));
+export function findCurriculumIssues(
+  grades: Grade[],
+  has: VoiceLookup = hasRecording,
+): LessonIssue[] {
+  return grades.flatMap((grade) =>
+    grade.lessons.flatMap((lesson) => findLessonIssues(lesson, has)),
+  );
 }
 
 export function describeIssue(issue: LessonIssue): string {
   return `[${issue.lessonId}] ${issue.section} › ${issue.block} — ${issue.message}`;
 }
+
+export const isError = (issue: LessonIssue) => (issue.level ?? "error") === "error";
