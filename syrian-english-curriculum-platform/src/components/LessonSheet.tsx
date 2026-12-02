@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type {
   AnswerItem,
@@ -6,6 +6,7 @@ import type {
   Grade,
   GrammarPoint,
   Lesson,
+  LessonImage,
   SceneCard,
   Section,
   TensePanel,
@@ -26,12 +27,14 @@ function blockTabLabel(b: Block): string {
     if (t.includes("grammar")) return "Grammar";
     if (t.includes("vocabulary") || t.includes("vocab")) return "Vocabulary";
     if (t.includes("writing")) return "Writing";
+    if (t.includes("speaking")) return "Speaking";
     return "Exercises";
   }
   if (b.kind === "wordBankExercise") return "Vocabulary";
   if (b.kind === "matchingExercise") return "Matching";
   if (b.kind === "grammarOverview") return "Grammar";
   if (b.kind === "writingTask") return "Writing";
+  if (b.kind === "quiz") return "Test";
   return "Content";
 }
 
@@ -103,6 +106,31 @@ function AnswerReveal({
         </div>
       )}
     </div>
+  );
+}
+
+/* ─────────────────────────────── picture ───────────────────────────────── */
+/* Every "Look at the picture" task shows its picture on the page, so the
+   student never has to open the printed book. */
+function LessonPicture({ image }: { image: LessonImage }) {
+  return (
+    <figure className="border border-ink/14 bg-paper p-3 shadow-[6px_6px_0_rgba(20,33,58,0.07)] sm:p-4">
+      <div className="mb-3 flex items-center gap-2">
+        <span className="h-2 w-2 bg-vermilion" />
+        <Micro className="text-vermilion">Look at the picture</Micro>
+      </div>
+      <img
+        src={image.src}
+        alt={image.alt}
+        className="mx-auto block max-h-[56vh] w-auto max-w-full border border-ink/10 object-contain"
+        loading="lazy"
+      />
+      {image.caption && (
+        <figcaption className="mt-3 text-center text-[13.5px] leading-relaxed text-ink-2">
+          {image.caption}
+        </figcaption>
+      )}
+    </figure>
   );
 }
 
@@ -193,7 +221,7 @@ function ExerciseList({
   variant?: "open" | "qa" | "mcq" | "tf" | "fill";
 }) {
   return (
-    <div className="grid gap-4">
+    <div className={`grid gap-4 ${items.length > 1 ? "xl:grid-cols-2" : ""}`}>
       {items.map((item, i) => (
         <article
           key={i}
@@ -383,6 +411,7 @@ function RExerciseGroup({ b }: { b: Extract<Block, { kind: "exerciseGroup" }> })
           {b.intro}
         </p>
       )}
+      {b.image && <LessonPicture image={b.image} />}
       <ExerciseList items={b.items} variant={b.variant} />
     </section>
   );
@@ -582,6 +611,226 @@ function RWritingTask({ b }: { b: Extract<Block, { kind: "writingTask" }> }) {
   );
 }
 
+/* ─────────────────────────────── lesson test ───────────────────────────── */
+/* Ten multiple-choice questions, marked on the page. Nothing is sent anywhere:
+   the answers stay in this component until the student checks them. */
+function RQuiz({ b }: { b: Extract<Block, { kind: "quiz" }> }) {
+  const total = b.questions.length;
+  const [picked, setPicked] = useState<Record<number, number>>({});
+  const [checked, setChecked] = useState(false);
+  const topRef = useRef<HTMLDivElement>(null);
+  const questionRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const uid = useId();
+
+  const answered = b.questions.reduce((n, _, i) => n + (i in picked ? 1 : 0), 0);
+  const firstUnanswered = b.questions.findIndex((_, i) => !(i in picked));
+  const score = b.questions.reduce(
+    (n, q, i) => n + (q.options[picked[i]] === q.answer ? 1 : 0),
+    0,
+  );
+
+  const choose = (question: number, option: number) => {
+    if (checked) return;
+    setPicked((prev) => ({ ...prev, [question]: option }));
+  };
+
+  const retry = () => {
+    setPicked({});
+    setChecked(false);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const verdict =
+    score === total
+      ? "Full mark. Excellent work!"
+      : score >= total - 2
+        ? "Very good. Read the explanations of the questions you missed."
+        : score >= Math.ceil(total / 2)
+          ? "Good effort. Read the explanations, then try again."
+          : "Keep going. Go back to the lesson, then try again.";
+
+  return (
+    <section className="space-y-6">
+      <header
+        ref={topRef}
+        className="border border-ink/14 bg-paper p-5 shadow-[6px_6px_0_rgba(20,33,58,0.06)] sm:p-6"
+      >
+        <Micro className="text-vermilion">Lesson test · {total} questions</Micro>
+        <h3 className="mt-3 font-display text-[1.6rem] font-black leading-tight sm:text-[1.9rem]">
+          {b.title}
+        </h3>
+        {b.intro && (
+          <p className="mt-3 max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">
+            {b.intro}
+          </p>
+        )}
+      </header>
+
+      <ol className="grid gap-4 xl:grid-cols-2">
+        {b.questions.map((q, qi) => {
+          const choice = picked[qi];
+          const isCorrect =
+            checked && choice !== undefined && q.options[choice] === q.answer;
+
+          return (
+            <li
+              key={qi}
+              ref={(el) => {
+                questionRefs.current[qi] = el;
+              }}
+              className="border border-ink/14 bg-paper p-4 shadow-[4px_4px_0_rgba(20,33,58,0.06)] sm:p-5"
+            >
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 shrink-0 font-display text-xl font-black leading-none tabular text-vermilion/80">
+                  {String(qi + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p
+                    id={`${uid}-q${qi}`}
+                    className="text-[16px] leading-[1.75] text-ink"
+                  >
+                    {q.prompt}
+                  </p>
+
+                  <div
+                    role="radiogroup"
+                    aria-labelledby={`${uid}-q${qi}`}
+                    className="mt-3 grid gap-2"
+                  >
+                    {q.options.map((opt, oi) => {
+                      const selected = choice === oi;
+                      const right = opt === q.answer;
+
+                      let box =
+                        "border-ink/18 bg-paper text-ink hover:border-ink/45 hover:bg-ochre/20";
+                      let badge = "bg-paper-2 text-ink";
+                      if (checked) {
+                        if (right) {
+                          box = "border-wa-dark bg-wa/15 text-ink";
+                          badge = "bg-wa-dark text-white";
+                        } else if (selected) {
+                          box = "border-vermilion bg-vermilion/10 text-ink";
+                          badge = "bg-vermilion text-white";
+                        } else {
+                          box = "border-ink/12 bg-paper text-ink-2";
+                          badge = "bg-paper-2 text-ink-2";
+                        }
+                      } else if (selected) {
+                        box = "border-ink bg-ink text-paper";
+                        badge = "bg-paper text-ink";
+                      }
+
+                      return (
+                        <button
+                          key={oi}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          disabled={checked}
+                          onClick={() => choose(qi, oi)}
+                          className={`flex w-full items-start gap-3 rounded-[3px] border px-3.5 py-2.5 text-left text-[15px] leading-[1.6] transition-colors ${box}`}
+                        >
+                          <span
+                            className={`mt-[1px] grid h-6 w-6 shrink-0 place-items-center rounded-full font-display text-[12px] font-bold uppercase ${badge}`}
+                          >
+                            {String.fromCharCode(97 + oi)}
+                          </span>
+                          <span className="min-w-0 flex-1">{opt}</span>
+                          {checked && right && (
+                            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-wa-dark">
+                              ✓ Correct
+                            </span>
+                          )}
+                          {checked && selected && !right && (
+                            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-vermilion">
+                              ✗ Your choice
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {checked && (
+                    <p
+                      className={`mt-3 border-l-2 pl-3 text-[14px] leading-[1.7] text-ink/85 ${
+                        isCorrect ? "border-wa-dark" : "border-vermilion"
+                      }`}
+                    >
+                      <strong className="font-semibold">
+                        {isCorrect ? "Correct." : `Answer: ${q.answer}.`}
+                      </strong>
+                      {q.explanation ? ` ${q.explanation}` : ""}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
+      {/* ── mark the test / show the score ── */}
+      <div
+        aria-live="polite"
+        className="border-2 border-ink bg-paper p-5 shadow-[6px_6px_0_rgba(20,33,58,0.08)] sm:p-6"
+      >
+        {!checked ? (
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <Micro className="text-ink-2">Answered</Micro>
+              <p className="mt-2 font-display text-[1.5rem] font-bold leading-none tabular">
+                {answered} / {total}
+              </p>
+              {answered < total && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    questionRefs.current[firstUnanswered]?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "center",
+                    })
+                  }
+                  className="mt-2.5 text-[13px] font-semibold text-vermilion underline underline-offset-4"
+                >
+                  Go to question {firstUnanswered + 1}
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              disabled={answered < total}
+              onClick={() => setChecked(true)}
+              className="rounded-[3px] border border-ink bg-ink px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-paper transition-colors hover:border-vermilion hover:bg-vermilion disabled:cursor-not-allowed disabled:border-ink/25 disabled:bg-ink/25 disabled:text-ink-2"
+            >
+              Check my answers
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <Micro className="text-vermilion">Your score</Micro>
+              <p className="mt-2 font-display text-[2.4rem] font-black leading-none tabular">
+                {score} / {total}
+              </p>
+              <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">
+                {verdict}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={retry}
+              className="rounded-[3px] border border-ink/25 bg-paper-2 px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:border-vermilion hover:bg-vermilion hover:text-paper"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function RBasic({ b }: { b: Block }) {
   if (b.kind === "heading")
     return (
@@ -612,7 +861,7 @@ function RBasic({ b }: { b: Block }) {
       <figure>
         <img
           src={b.src}
-          alt={b.caption ?? ""}
+          alt={b.alt}
           className="w-full border border-ink/14 object-cover"
           loading="lazy"
         />
@@ -636,6 +885,7 @@ function RenderBlock({ b }: { b: Block }) {
   if (b.kind === "matchingExercise") return <RMatching b={b} />;
   if (b.kind === "grammarOverview") return <RGrammarOverview b={b} />;
   if (b.kind === "writingTask") return <RWritingTask b={b} />;
+  if (b.kind === "quiz") return <RQuiz b={b} />;
   return <RBasic b={b} />;
 }
 
@@ -770,6 +1020,15 @@ export default function LessonSheet({
     };
   }, [onClose]);
 
+  /* the lesson is a full page: nothing behind it may scroll */
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
   const activeSection = sectionTitles[sectionIdx];
   const section: Section | undefined = lesson.sections?.find(
     (s) => s.key === activeSection.key,
@@ -787,22 +1046,19 @@ export default function LessonSheet({
 
   return (
     <motion.main
-      className="mx-auto max-w-[1480px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"
+      /* Full page: the lesson owns the whole screen. Only the content scrolls;
+         header, tabs and contact bar stay in place. */
+      className="grain fixed inset-x-0 top-0 z-50 flex h-screen w-full flex-col overflow-hidden bg-paper"
+      style={{ height: "100dvh" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18 }}
       aria-label={`${lesson.title} — Grade ${grade.word}`}
     >
-      <motion.div
-        className="paper-ruled relative flex min-h-[calc(100vh-13rem)] w-full flex-col overflow-hidden border border-ink/22 shadow-[0_16px_50px_rgba(20,33,58,0.14)]"
-        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
-        transition={{ type: "spring", stiffness: 220, damping: 28 }}
-      >
-        {/* ── lesson header ── */}
-        <div className="flex shrink-0 flex-wrap items-start justify-between gap-4 border-b-2 border-ink bg-paper px-5 py-4 sm:px-7 sm:py-5 lg:px-8">
+      {/* ── lesson header ── */}
+      <header className="shrink-0 border-b-2 border-ink bg-paper px-4 py-3 sm:px-6 sm:py-4 lg:px-10">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <button
               type="button"
@@ -814,10 +1070,10 @@ export default function LessonSheet({
               </span>
               Back to Platform
             </button>
-            <Micro className="mt-4 text-vermilion">
+            <Micro className="mt-3 text-vermilion">
               Grade {grade.word} · Lesson {String(lesson.number).padStart(2, "0")} · {grade.bookTitle}
             </Micro>
-            <h1 className="mt-2.5 font-display text-[1.55rem] font-bold leading-tight sm:text-[2rem] lg:text-[2.3rem]">
+            <h1 className="mt-2 font-display text-[1.45rem] font-bold leading-tight sm:text-[1.85rem] lg:text-[2.1rem]">
               {lesson.title}
             </h1>
           </div>
@@ -825,59 +1081,61 @@ export default function LessonSheet({
             <WhatsAppBadge size="sm" />
           </div>
         </div>
+      </header>
 
-        {/* ── main section rail ── */}
-        <div className="shrink-0 border-b border-ink/14 bg-paper-2/80">
-          <div className="no-bar flex gap-1.5 overflow-x-auto px-5 py-2.5 sm:px-7 lg:px-8">
-            {sectionTitles.map((t, i) => (
+      {/* ── main section rail ── */}
+      <nav className="shrink-0 border-b border-ink/14 bg-paper-2/80">
+        <div className="no-bar flex gap-1.5 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-10">
+          {sectionTitles.map((t, i) => (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setSectionIdx(i)}
+              aria-current={i === sectionIdx}
+              className={`flex shrink-0 items-center gap-2.5 rounded-[3px] px-3.5 py-2 text-[12.5px] font-semibold transition-colors duration-150 ${
+                i === sectionIdx
+                  ? "bg-ink text-paper shadow-[3px_3px_0_rgba(196,52,43,0.85)]"
+                  : "border border-ink/18 bg-paper text-ink-2 hover:bg-ochre/30 hover:text-ink"
+              }`}
+            >
+              <span className="font-display tabular opacity-60">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="whitespace-nowrap">{t.title}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* ── sub-tab rail ── */}
+      {!isVocabGrammar && subTabs.length > 1 && (
+        <nav className="shrink-0 border-b border-ink/10 bg-paper/70">
+          <div className="no-bar flex gap-1 overflow-x-auto px-4 py-2 sm:px-6 lg:px-10">
+            {subTabs.map((tab, i) => (
               <button
-                key={t.key}
+                key={i}
                 type="button"
-                onClick={() => setSectionIdx(i)}
-                aria-current={i === sectionIdx}
-                className={`flex shrink-0 items-center gap-2.5 rounded-[3px] px-3.5 py-2 text-[12.5px] font-semibold transition-colors duration-150 ${
-                  i === sectionIdx
-                    ? "bg-ink text-paper shadow-[3px_3px_0_rgba(196,52,43,0.85)]"
-                    : "border border-ink/18 bg-paper text-ink-2 hover:bg-ochre/30 hover:text-ink"
+                onClick={() => setSubTabIdx(i)}
+                aria-current={i === subTabIdx}
+                className={`shrink-0 rounded-[3px] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  i === subTabIdx
+                    ? "bg-vermilion text-paper"
+                    : "text-ink-2 hover:bg-ochre/30 hover:text-ink"
                 }`}
               >
-                <span className="font-display tabular opacity-60">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="whitespace-nowrap">{t.title}</span>
+                {tab.label}
               </button>
             ))}
           </div>
-        </div>
+        </nav>
+      )}
 
-        {/* ── sub-tab rail ── */}
-        {!isVocabGrammar && subTabs.length > 1 && (
-          <div className="shrink-0 border-b border-ink/10 bg-paper/70">
-            <div className="no-bar flex gap-1 overflow-x-auto px-5 py-2 sm:px-7 lg:px-8">
-              {subTabs.map((tab, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setSubTabIdx(i)}
-                  aria-current={i === subTabIdx}
-                  className={`shrink-0 rounded-[3px] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
-                    i === subTabIdx
-                      ? "bg-vermilion text-paper"
-                      : "text-ink-2 hover:bg-ochre/30 hover:text-ink"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── content ── */}
-        <div
-          ref={contentRef}
-          className="min-h-0 flex-1 overflow-y-auto px-5 py-7 sm:px-8 sm:py-9 lg:px-10"
-        >
+      {/* ── content ── */}
+      <div
+        ref={contentRef}
+        className="paper-ruled min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8 sm:py-8 lg:px-12"
+      >
+        <div className="mx-auto w-full max-w-[2000px]">
           <AnimatePresence mode="wait">
             {isVocabGrammar ? (
               <motion.div
@@ -913,15 +1171,15 @@ export default function LessonSheet({
             </Micro>
           </div>
         </div>
+      </div>
 
-        {/* ── bottom contact bar ── */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-paper px-5 py-3 sm:px-7 lg:px-8">
-          <Micro className="text-ink-2">
-            Questions on this lesson? {ENGINEER}
-          </Micro>
-          <WhatsAppBadge size="sm" />
-        </div>
-      </motion.div>
+      {/* ── bottom contact bar ── */}
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-paper px-4 py-3 sm:px-6 lg:px-10">
+        <Micro className="text-ink-2">
+          Questions on this lesson? {ENGINEER}
+        </Micro>
+        <WhatsAppBadge size="sm" />
+      </footer>
     </motion.main>
   );
 }

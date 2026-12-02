@@ -56,6 +56,11 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit
 
+      # House rules for lesson content: every "Look at the picture" task has
+      # its picture, and every Lesson Test has 10 valid questions.
+      - name: Check lesson content
+        run: npm run check:lessons
+
       - name: Build
         run: npm run build
 

@@ -5,7 +5,17 @@ import { GRADE_8_LESSON_2 } from "./grade8Lesson2";
    CURRICULUM — GRADES 1 TO 9
    -------------------------------------------------------------------------
    Lesson content may use simple text blocks or richer interactive lesson blocks.
-   The platform never invents textbook pages: content is supplied and entered here.
+
+   Two house rules are enforced by `lessonChecks.ts` (dev console + `npm run
+   check:lessons`, which also runs in CI):
+
+   1. The platform never invents textbook pages: Student's Book / Workbook
+      content is supplied and entered here. Whenever a task tells the student
+      to look at a picture, that picture must be on the page — the lessons
+      are meant to replace the printed book, not to send the student back to it.
+
+   2. Every Lesson Test is written by the platform (the book does not supply
+      one): exactly 10 multiple-choice questions taken from the lesson.
    ========================================================================= */
 
 export type VocabItem = { en: string; ar: string };
@@ -26,6 +36,24 @@ export type AnswerItem = {
 
 export type QuoteItem = { text: string; author: string };
 export type GlossaryItem = { term: string; meaning: string };
+
+/** A picture shown with a task. `alt` is required: it describes what the
+ *  student is asked to look at, for anyone who cannot see the image. */
+export type LessonImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+export type QuizQuestion = {
+  prompt: string;
+  /** Shown with an automatic a / b / c … letter, so do not add the letter. */
+  options: string[];
+  /** Must be exactly one of `options`. */
+  answer: string;
+  /** Shown after the student checks the test. */
+  explanation?: string;
+};
 
 export type SceneCard = {
   number: number;
@@ -51,7 +79,7 @@ export type Block =
   | { kind: "heading"; text: string }
   | { kind: "paragraph"; text: string }
   | { kind: "list"; items: string[] }
-  | { kind: "image"; src: string; caption?: string }
+  | { kind: "image"; src: string; alt: string; caption?: string }
   | {
       kind: "quoteBoard";
       title: string;
@@ -83,6 +111,8 @@ export type Block =
       kind: "exerciseGroup";
       title: string;
       intro?: string;
+      /** Required whenever the task says "Look at the picture / photo". */
+      image?: LessonImage;
       variant?: "open" | "qa" | "mcq" | "tf" | "fill";
       items: AnswerItem[];
     }
@@ -119,6 +149,13 @@ export type Block =
       modelTitle?: string;
       model?: string[];
       models?: { title: string; content: string[] }[];
+    }
+  | {
+      /** The interactive Lesson Test: exactly 10 questions, marked on the page. */
+      kind: "quiz";
+      title: string;
+      intro?: string;
+      questions: QuizQuestion[];
     };
 
 export type SectionKey = "book" | "workbook" | "vocabGrammar" | "test";
