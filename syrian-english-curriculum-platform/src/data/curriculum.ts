@@ -1,5 +1,6 @@
 import { GRADE_8_LESSON_1 } from "./grade8Lesson1";
 import { GRADE_8_LESSON_2 } from "./grade8Lesson2";
+import { GRADE_8_LESSON_3 } from "./grade8Lesson3";
 
 /* =========================================================================
    CURRICULUM — GRADES 1 TO 9
@@ -207,8 +208,6 @@ export const GRADE_WORDS = [
   "Nine",
 ] as const;
 
-export const ARABIC_NUMERALS = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"] as const;
-
 export const COVER_COLORS = [
   "#c4342b",
   "#1b3a6b",
@@ -222,7 +221,6 @@ export const COVER_COLORS = [
 ] as const;
 
 export const coverColor = (grade: number) => COVER_COLORS[(grade - 1) % COVER_COLORS.length];
-export const arabicNumeral = (grade: number) => ARABIC_NUMERALS[(grade - 1) % ARABIC_NUMERALS.length];
 export const gradeWord = (grade: number) => GRADE_WORDS[(grade - 1) % GRADE_WORDS.length];
 
 export const isFoundation = (grade: number) => grade <= 6;
@@ -254,7 +252,7 @@ export const CURRICULUM: Grade[] = [
     grade: 8,
     word: "Eight",
     bookTitle: "Student's Book",
-    lessons: [GRADE_8_LESSON_1, GRADE_8_LESSON_2],
+    lessons: [GRADE_8_LESSON_1, GRADE_8_LESSON_2, GRADE_8_LESSON_3],
   },
   { grade: 9, word: "Nine", bookTitle: "Student's Book", lessons: [] },
 ];
