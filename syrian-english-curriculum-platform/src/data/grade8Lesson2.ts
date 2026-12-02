@@ -1,4 +1,5 @@
 import type { Lesson } from "./curriculum";
+import lookAtPhoto from "../assets/g8-l2-look-at-photo.jpg";
 
 export const GRADE_8_LESSON_2: Lesson = {
   id: "g8-l2",
@@ -553,7 +554,13 @@ export const GRADE_8_LESSON_2: Lesson = {
         {
           kind: "exerciseGroup",
           title: "Speaking · Look at the photo",
-          intro: "Look at the photo in the Workbook and answer the questions.",
+          intro: "Look at the photo and answer the questions.",
+          /* The picture is on the page, so the Workbook stays closed. */
+          image: {
+            src: lookAtPhoto,
+            alt: "A schoolgirl stands alone against a corridor wall, looking down and unhappy, while four classmates talk and laugh together a short distance away.",
+            caption: "A student stands alone, apart from her classmates.",
+          },
           variant: "open",
           items: [
             {
@@ -1022,12 +1029,93 @@ export const GRADE_8_LESSON_2: Lesson = {
       title: "Lesson Test",
       blocks: [
         {
-          kind: "heading",
-          text: "Lesson Test status",
-        },
-        {
-          kind: "paragraph",
-          text: "The Lesson Test for Grade Eight · Unit 2 has not been supplied in the provided material yet, so no test content has been added here.",
+          kind: "quiz",
+          title: "Lesson Test · Unit 2 · A Challenge",
+          intro:
+            "Ten questions from this lesson — reading, vocabulary, grammar, pronunciation and physics. Choose one answer for each question, then check your score.",
+          questions: [
+            {
+              prompt: "According to the reading text, schools are good places for ______.",
+              options: [
+                "wasting time",
+                "meeting people",
+                "facing problems",
+                "avoiding lessons",
+              ],
+              answer: "meeting people",
+              explanation:
+                "The text says: “Schools are good places for socializing.”",
+            },
+            {
+              prompt: "To hesitate means to be slow to act because you feel ______.",
+              options: ["happy", "strong", "uncertain", "certain"],
+              answer: "uncertain",
+              explanation:
+                "Key word: “to hesitate” = to be slow to act because you feel uncertain.",
+            },
+            {
+              prompt:
+                "Self-esteem is the feeling of being happy with your own ______ and abilities.",
+              options: ["character", "marks", "friends", "school"],
+              answer: "character",
+              explanation:
+                "Key word: “self-esteem” = a feeling of being happy with your character and abilities.",
+            },
+            {
+              prompt:
+                "The golden rule in the Bullying text says: “Treat others the way you would want them to ______ you.”",
+              options: ["ignore", "bully", "avoid", "treat"],
+              answer: "treat",
+              explanation:
+                "The Workbook text ends with: “Treat others the way you would want them to treat you.”",
+            },
+            {
+              prompt: "I ______ down the street when suddenly a man came up to me.",
+              options: ["walk", "walked", "was walking", "am walking"],
+              answer: "was walking",
+              explanation:
+                "Past progressive for the longer action in progress; the past simple (came up) interrupts it.",
+            },
+            {
+              prompt: "My stereo ______ working last night.",
+              options: ["stops", "is stopping", "was stopping", "stopped"],
+              answer: "stopped",
+              explanation:
+                "“Last night” is a finished time in the past, so we use the past simple.",
+            },
+            {
+              prompt: "While we ______ the cake, John came.",
+              options: ["were eating", "eat", "ate", "are eating"],
+              answer: "were eating",
+              explanation:
+                "“While” introduces the longer action in progress: we + were eating.",
+            },
+            {
+              prompt: "In which word is the letter h silent?",
+              options: ["how", "honest", "school", "house"],
+              answer: "honest",
+              explanation:
+                "The h is not pronounced in “honest”. It is pronounced in “how” and “house”; in “school” it is part of the /sk/ sound.",
+            },
+            {
+              prompt: "In which word are the letters gh silent?",
+              options: ["thought", "tough", "laugh", "give"],
+              answer: "thought",
+              explanation:
+                "The gh is silent in “thought”. In “tough” and “laugh” it is pronounced /f/.",
+            },
+            {
+              prompt: "Newton's second law says that Force = ______.",
+              options: [
+                "mass + acceleration",
+                "mass ÷ acceleration",
+                "mass × acceleration",
+                "acceleration − mass",
+              ],
+              answer: "mass × acceleration",
+              explanation: "Newton's second law: Force = mass × acceleration.",
+            },
+          ],
         },
       ],
     },

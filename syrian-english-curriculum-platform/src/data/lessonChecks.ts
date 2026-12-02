@@ -1,0 +1,179 @@
+import type { Block, Grade, Lesson } from "./curriculum";
+
+/* =========================================================================
+   LESSON CHECKS — the two house rules, enforced automatically
+   -------------------------------------------------------------------------
+   1. A task that says "Look at the picture / photo / image" must have that
+      picture on the page. The lessons are meant to replace the printed book.
+   2. A Lesson Test must be an interactive quiz of exactly 10 multiple-choice
+      questions, each with a valid answer key.
+
+   The same function runs in three places, so a slip cannot reach the site:
+     • the dev server  — warnings in the browser console
+     • `npm run check:lessons` — exits non-zero (also a CI step)
+   ========================================================================= */
+
+/** "Look at the picture", "look at the photo", "Look at the photograph" … */
+const LOOK_AT_PICTURE = /\blook\s+at\s+the\s+(picture|photo|photograph|image)\b/i;
+
+/** Every Lesson Test has exactly this many questions. */
+export const LESSON_TEST_QUESTIONS = 10;
+
+export type LessonIssue = {
+  lessonId: string;
+  lessonTitle: string;
+  section: string;
+  block: string;
+  message: string;
+};
+
+/* The instruction lines of a block: the words a student is told to act on. */
+function instructionLines(block: Block): string[] {
+  switch (block.kind) {
+    case "exerciseGroup":
+      return [block.title, block.intro ?? "", ...block.items.map((i) => i.prompt)];
+    case "sceneGrid":
+      return [block.title, block.intro ?? "", ...block.exercises.map((i) => i.prompt)];
+    case "wordBankExercise":
+      return [block.title, block.intro ?? "", ...block.items.map((i) => i.prompt)];
+    case "matchingExercise":
+      return [block.title, block.intro ?? "", ...block.pairs.map((p) => p.left)];
+    case "grammarOverview":
+      return [
+        block.title,
+        block.intro ?? "",
+        ...block.exercises.map((e) => e.prompt),
+      ];
+    case "writingTask":
+      return [block.title, block.intro ?? "", ...(block.items ?? []).map((i) => i.prompt)];
+    case "readingPassage":
+      return [block.title, block.intro ?? ""];
+    case "glossary":
+      return [block.title];
+    case "quoteBoard":
+      return [block.title, block.subtitle ?? ""];
+    case "quiz":
+      return [block.title, block.intro ?? "", ...block.questions.map((q) => q.prompt)];
+    default:
+      return [];
+  }
+}
+
+function blockTitle(block: Block): string {
+  const title = (block as { title?: string }).title;
+  if (title) return title;
+  if (block.kind === "heading") return block.text;
+  if (block.kind === "image") return block.caption ?? "Picture";
+  return block.kind;
+}
+
+/** A block "has a picture" when it carries one itself, or when a stand-alone
+ *  picture block sits directly before or after it in the same section. */
+function hasPicture(block: Block, blocks: Block[], index: number): boolean {
+  if (block.kind === "exerciseGroup" && block.image?.src) return true;
+  const before = blocks[index - 1];
+  const after = blocks[index + 1];
+  return before?.kind === "image" || after?.kind === "image";
+}
+
+function checkPictures(lesson: Lesson, issues: LessonIssue[]) {
+  for (const section of lesson.sections ?? []) {
+    const blocks = section.blocks ?? [];
+    blocks.forEach((block, index) => {
+      const where = {
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        section: section.title,
+        block: blockTitle(block),
+      };
+
+      if (block.kind !== "image" && !hasPicture(block, blocks, index)) {
+        const asks = instructionLines(block).some((line) => LOOK_AT_PICTURE.test(line));
+        if (asks) {
+          issues.push({
+            ...where,
+            message:
+              "asks the student to look at a picture, but no picture is attached — add `image` to this block",
+          });
+        }
+      }
+
+      /* every picture needs words for students who cannot see it */
+      if (block.kind === "image" && !block.alt.trim()) {
+        issues.push({ ...where, message: "picture has no alt text" });
+      }
+      if (block.kind === "exerciseGroup" && block.image && !block.image.alt.trim()) {
+        issues.push({ ...where, message: "picture has no alt text" });
+      }
+    });
+  }
+}
+
+function checkTest(lesson: Lesson, issues: LessonIssue[]) {
+  const test = lesson.sections?.find((s) => s.key === "test");
+  if (!test) return;
+
+  const where = {
+    lessonId: lesson.id,
+    lessonTitle: lesson.title,
+    section: test.title,
+  };
+  const quizzes = (test.blocks ?? []).filter((b) => b.kind === "quiz");
+
+  if (quizzes.length === 0) {
+    issues.push({
+      ...where,
+      block: "Lesson Test",
+      message: `has no quiz — add one "quiz" block with ${LESSON_TEST_QUESTIONS} questions`,
+    });
+    return;
+  }
+  if (quizzes.length > 1) {
+    issues.push({
+      ...where,
+      block: "Lesson Test",
+      message: `has ${quizzes.length} quizzes — keep a single one`,
+    });
+  }
+
+  for (const quiz of quizzes) {
+    if (quiz.kind !== "quiz") continue;
+    const at = { ...where, block: quiz.title };
+
+    if (quiz.questions.length !== LESSON_TEST_QUESTIONS) {
+      issues.push({
+        ...at,
+        message: `has ${quiz.questions.length} questions — a lesson test must have exactly ${LESSON_TEST_QUESTIONS}`,
+      });
+    }
+
+    quiz.questions.forEach((q, i) => {
+      const n = `question ${i + 1}`;
+      if (!q.prompt.trim()) issues.push({ ...at, message: `${n} has no prompt` });
+      if (q.options.length < 2) {
+        issues.push({ ...at, message: `${n} needs at least two options` });
+      }
+      if (new Set(q.options).size !== q.options.length) {
+        issues.push({ ...at, message: `${n} repeats an option` });
+      }
+      if (!q.options.includes(q.answer)) {
+        issues.push({ ...at, message: `${n}: the answer is not one of the options` });
+      }
+    });
+  }
+}
+
+export function findLessonIssues(lesson: Lesson): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  checkPictures(lesson, issues);
+  checkTest(lesson, issues);
+  return issues;
+}
+
+export function findCurriculumIssues(grades: Grade[]): LessonIssue[] {
+  return grades.flatMap((grade) => grade.lessons.flatMap(findLessonIssues));
+}
+
+export function describeIssue(issue: LessonIssue): string {
+  return `[${issue.lessonId}] ${issue.section} › ${issue.block} — ${issue.message}`;
+}

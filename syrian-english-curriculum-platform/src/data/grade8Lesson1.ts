@@ -944,12 +944,97 @@ export const GRADE_8_LESSON_1: Lesson = {
       title: "Lesson Test",
       blocks: [
         {
-          kind: "heading",
-          text: "Lesson Test status",
-        },
-        {
-          kind: "paragraph",
-          text: "The Lesson Test for Grade Eight · Unit 1 has not been supplied in the provided material yet, so no test content has been added here.",
+          kind: "quiz",
+          title: "Lesson Test · Unit 1 · Future Plans",
+          intro:
+            "Ten questions from this lesson — reading, vocabulary and grammar. Choose one answer for each question, then check your score.",
+          questions: [
+            {
+              prompt:
+                "About 30 years ago, schools were not provided with technological ______.",
+              options: ["innovations", "problems", "activities", "exams"],
+              answer: "innovations",
+              explanation:
+                "The text says: “schools were not provided with technological innovations of our time.”",
+            },
+            {
+              prompt:
+                "A future school combines high-quality education with new technologies in order to ______ useful and practical knowledge.",
+              options: ["refuse", "convey", "hide", "forget"],
+              answer: "convey",
+              explanation: "Key word: “to convey” = to make ideas known to somebody.",
+            },
+            {
+              prompt: "If you rely on something, you ______ it.",
+              options: ["avoid", "give up", "forget", "depend on"],
+              answer: "depend on",
+              explanation: "Key word: “to rely on” = to depend on.",
+            },
+            {
+              prompt: "A flexible plan is one that can ______ to suit new situations.",
+              options: ["never change", "disappear", "change", "fail"],
+              answer: "change",
+              explanation:
+                "Key word: “flexible” = able to change or suit new situations.",
+            },
+            {
+              prompt: "A kindergarten is a sort of school for ______.",
+              options: [
+                "university students",
+                "little children at a very early age",
+                "teachers",
+                "workers",
+              ],
+              answer: "little children at a very early age",
+              explanation:
+                "The Workbook text: “Little kids go to a sort of school which is called kindergarten.”",
+            },
+            {
+              prompt:
+                "Soon the children become accustomed to the situation. “Accustomed to” means ______.",
+              options: ["used to", "afraid of", "angry with", "surprised at"],
+              answer: "used to",
+              explanation: "Key word: “accustomed to” = used to do something.",
+            },
+            {
+              prompt: "She is very good at English. She ______ English very well.",
+              options: [
+                "understand",
+                "is understanding",
+                "will understand",
+                "understands",
+              ],
+              answer: "understands",
+              explanation:
+                "A fact that is always true → present simple; he / she / it takes -s.",
+            },
+            {
+              prompt: "Mom ______ dinner now.",
+              options: ["makes", "made", "is making", "will make"],
+              answer: "is making",
+              explanation:
+                "“Now” means the action is happening at the moment → present progressive.",
+            },
+            {
+              prompt: "He ______ his vacation in Lattakia next summer.",
+              options: [
+                "is going to spend",
+                "spends",
+                "spent",
+                "was spending",
+              ],
+              answer: "is going to spend",
+              explanation:
+                "A plan decided before speaking, with a future time (next summer) → be going to.",
+            },
+            {
+              prompt: "In the writing model, exams can be done ______.",
+              options: ["by hand", "on paper", "electronically", "by post"],
+              answer: "electronically",
+              explanation:
+                "The model paragraph: “Exams can be done electronically.”",
+            },
+          ],
         },
       ],
     },

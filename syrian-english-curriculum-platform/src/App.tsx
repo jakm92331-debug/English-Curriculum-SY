@@ -461,14 +461,17 @@ export default function App() {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const grade = gradeNo !== null ? getGrade(gradeNo) : undefined;
 
+  /* A lesson is a full page: the site chrome steps aside while one is open. */
+  const lessonOpen = Boolean(grade && lesson);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [gradeNo, lesson?.id]);
 
   return (
     <div className="grain paper-ruled relative min-h-screen">
-      <ContactMarquee />
-      <Header onHome={() => setGradeNo(null)} gradeNo={gradeNo} />
+      {!lessonOpen && <ContactMarquee />}
+      {!lessonOpen && <Header onHome={() => setGradeNo(null)} gradeNo={gradeNo} />}
 
       <AnimatePresence mode="wait">
         {grade && lesson ? (
@@ -508,8 +511,8 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <Footer />
-      <FloatingWhatsApp />
+      {!lessonOpen && <Footer />}
+      {!lessonOpen && <FloatingWhatsApp />}
     </div>
   );
 }
