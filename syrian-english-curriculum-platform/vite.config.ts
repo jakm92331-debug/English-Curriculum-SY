@@ -16,6 +16,11 @@ export default defineConfig({
   // reference correct both there and when served from a plain root.
   base: "./",
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  server: {
+    host: "0.0.0.0",
+    // Arena's live preview is proxied through an e2b.app subdomain.
+    allowedHosts: [".e2b.app"],
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
