@@ -36,8 +36,8 @@ browser console, in `npm run check:lessons`, and in CI:
 4. Every word in a **Vocabulary** list should have a spoken recording, so the
    speaker button beside it always has sound. This rule reports a *warning*
    rather than blocking the build, so a new lesson can be published while its
-   last few words are still being recorded. Today: **198 of 198 words recorded
-   across grade 8 lessons 1–4**, and `check:voice` is clean.
+   last few words are still being recorded. Today: **265 of 265 words recorded
+   across grade 8 lessons 1–5**, and `check:voice` is clean.
 
 ## Pronunciation: a real voice for every word
 
@@ -46,7 +46,7 @@ natural human recording of it — not a browser text-to-speech voice, which
 sounds robotic and mispronounces names and phrases.
 
 - Recordings live in `src/assets/audio/<slug>.mp3` (about 3 KB each, mono
-  22 kHz, **192 files ≈ 550 KB** in total, inlined into the single HTML file so
+  22 kHz, **255 files ≈ 1.1 MB** in total, inlined into the single HTML file so
   they work offline from GitHub Pages). `<slug>` comes from `voiceKey()` in `src/utils/voiceKey.ts`, so
   `to provide` → `provide.mp3` and `High-quality education` →
   `high-quality-education.mp3`.
@@ -73,5 +73,5 @@ sounds robotic and mispronounces names and phrases.
 | Grade | Book | Lessons |
 | ----- | ---- | ------- |
 | 1 – 7 | Pupil's / Student's Book | awaiting content |
-| 8 | Student's Book | Units 1, 2, 3, 4 |
+| 8 | Student's Book | Units 1, 2, 3, 4, 5 |
 | 9 | Student's Book | awaiting content |

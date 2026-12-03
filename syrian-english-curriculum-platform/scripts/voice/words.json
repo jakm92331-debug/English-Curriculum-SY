@@ -958,5 +958,320 @@
   "display": "juice",
   "slug": "juice",
   "syllables": 2
+ },
+ {
+  "display": "social media",
+  "slug": "social-media",
+  "syllables": 4
+ },
+ {
+  "display": "to surf the net",
+  "slug": "surf-the-net",
+  "syllables": 4
+ },
+ {
+  "display": "comment",
+  "slug": "comment",
+  "syllables": 2
+ },
+ {
+  "display": "post",
+  "slug": "post",
+  "syllables": 1
+ },
+ {
+  "display": "cyberbullying",
+  "slug": "cyberbullying",
+  "syllables": 4
+ },
+ {
+  "display": "aggressive",
+  "slug": "aggressive",
+  "syllables": 4
+ },
+ {
+  "display": "constant",
+  "slug": "constant",
+  "syllables": 2
+ },
+ {
+  "display": "to humiliate",
+  "slug": "humiliate",
+  "syllables": 5
+ },
+ {
+  "display": "to retain",
+  "slug": "retain",
+  "syllables": 3
+ },
+ {
+  "display": "dignity",
+  "slug": "dignity",
+  "syllables": 3
+ },
+ {
+  "display": "to threaten",
+  "slug": "threaten",
+  "syllables": 3
+ },
+ {
+  "display": "to annoy",
+  "slug": "annoy",
+  "syllables": 3
+ },
+ {
+  "display": "behaviour",
+  "slug": "behaviour",
+  "syllables": 3
+ },
+ {
+  "display": "face-to-face",
+  "slug": "face-to-face",
+  "syllables": 5
+ },
+ {
+  "display": "digital technology",
+  "slug": "digital-technology",
+  "syllables": 7
+ },
+ {
+  "display": "smart phone",
+  "slug": "smart-phone",
+  "syllables": 3
+ },
+ {
+  "display": "counselor",
+  "slug": "counselor",
+  "syllables": 3
+ },
+ {
+  "display": "encouragement",
+  "slug": "encouragement",
+  "syllables": 5
+ },
+ {
+  "display": "support",
+  "slug": "support",
+  "syllables": 2
+ },
+ {
+  "display": "to blame",
+  "slug": "blame",
+  "syllables": 3
+ },
+ {
+  "display": "fault",
+  "slug": "fault",
+  "syllables": 1
+ },
+ {
+  "display": "to strike",
+  "slug": "strike",
+  "syllables": 3
+ },
+ {
+  "display": "appearance",
+  "slug": "appearance",
+  "syllables": 4
+ },
+ {
+  "display": "schoolmates",
+  "slug": "schoolmates",
+  "syllables": 3
+ },
+ {
+  "display": "upset",
+  "slug": "upset",
+  "syllables": 2
+ },
+ {
+  "display": "to promise",
+  "slug": "promise",
+  "syllables": 4
+ },
+ {
+  "display": "parent-teacher conference",
+  "slug": "parent-teacher-conference",
+  "syllables": 8
+ },
+ {
+  "display": "teenager",
+  "slug": "teenager",
+  "syllables": 3
+ },
+ {
+  "display": "pool",
+  "slug": "pool",
+  "syllables": 1
+ },
+ {
+  "display": "goose",
+  "slug": "goose",
+  "syllables": 2
+ },
+ {
+  "display": "wool",
+  "slug": "wool",
+  "syllables": 1
+ },
+ {
+  "display": "exam results",
+  "slug": "exam-results",
+  "syllables": 4
+ },
+ {
+  "display": "celebrity",
+  "slug": "celebrity",
+  "syllables": 4
+ },
+ {
+  "display": "to reflect",
+  "slug": "reflect",
+  "syllables": 3
+ },
+ {
+  "display": "grief",
+  "slug": "grief",
+  "syllables": 1
+ },
+ {
+  "display": "frustrated",
+  "slug": "frustrated",
+  "syllables": 3
+ },
+ {
+  "display": "to evaluate",
+  "slug": "evaluate",
+  "syllables": 5
+ },
+ {
+  "display": "emotions",
+  "slug": "emotions",
+  "syllables": 3
+ },
+ {
+  "display": "bored",
+  "slug": "bored",
+  "syllables": 2
+ },
+ {
+  "display": "boredom",
+  "slug": "boredom",
+  "syllables": 3
+ },
+ {
+  "display": "lonely",
+  "slug": "lonely",
+  "syllables": 3
+ },
+ {
+  "display": "loneliness",
+  "slug": "loneliness",
+  "syllables": 4
+ },
+ {
+  "display": "happiness",
+  "slug": "happiness",
+  "syllables": 3
+ },
+ {
+  "display": "happy",
+  "slug": "happy",
+  "syllables": 2
+ },
+ {
+  "display": "difficulties",
+  "slug": "difficulties",
+  "syllables": 4
+ },
+ {
+  "display": "frustrations",
+  "slug": "frustrations",
+  "syllables": 3
+ },
+ {
+  "display": "emotional",
+  "slug": "emotional",
+  "syllables": 4
+ },
+ {
+  "display": "to compare",
+  "slug": "compare",
+  "syllables": 4
+ },
+ {
+  "display": "to download",
+  "slug": "download",
+  "syllables": 3
+ },
+ {
+  "display": "video game",
+  "slug": "video-game",
+  "syllables": 4
+ },
+ {
+  "display": "application",
+  "slug": "application",
+  "syllables": 4
+ },
+ {
+  "display": "attractive",
+  "slug": "attractive",
+  "syllables": 4
+ },
+ {
+  "display": "excited",
+  "slug": "excited",
+  "syllables": 3
+ },
+ {
+  "display": "to manage time",
+  "slug": "manage-time",
+  "syllables": 6
+ },
+ {
+  "display": "to advise",
+  "slug": "advise",
+  "syllables": 4
+ },
+ {
+  "display": "beneficial",
+  "slug": "beneficial",
+  "syllables": 4
+ },
+ {
+  "display": "second conditional",
+  "slug": "second-conditional",
+  "syllables": 6
+ },
+ {
+  "display": "if clause",
+  "slug": "if-clause",
+  "syllables": 3
+ },
+ {
+  "display": "result clause",
+  "slug": "result-clause",
+  "syllables": 4
+ },
+ {
+  "display": "simple past",
+  "slug": "simple-past",
+  "syllables": 3
+ },
+ {
+  "display": "unreal",
+  "slug": "unreal",
+  "syllables": 2
+ },
+ {
+  "display": "imagined",
+  "slug": "imagined",
+  "syllables": 4
+ },
+ {
+  "display": "comma",
+  "slug": "comma",
+  "syllables": 2
  }
 ]

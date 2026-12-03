@@ -1,0 +1,127 @@
+[
+ {
+  "batch": 20,
+  "slugs": [
+   "social-media",
+   "surf-the-net",
+   "comment",
+   "post",
+   "cyberbullying",
+   "aggressive",
+   "constant"
+  ],
+  "text": "Social media.\nTo surf the net.\nComment.\nPost.\nCyberbullying.\nAggressive.\nConstant."
+ },
+ {
+  "batch": 21,
+  "slugs": [
+   "humiliate",
+   "retain",
+   "dignity",
+   "threaten",
+   "annoy",
+   "behaviour",
+   "face-to-face"
+  ],
+  "text": "To humiliate.\nTo retain.\nDignity.\nTo threaten.\nTo annoy.\nBehaviour.\nFace-to-face."
+ },
+ {
+  "batch": 22,
+  "slugs": [
+   "digital-technology",
+   "smart-phone",
+   "counselor",
+   "encouragement",
+   "support",
+   "blame",
+   "fault"
+  ],
+  "text": "Digital technology.\nSmart phone.\nCounselor.\nEncouragement.\nSupport.\nTo blame.\nFault."
+ },
+ {
+  "batch": 23,
+  "slugs": [
+   "strike",
+   "appearance",
+   "schoolmates",
+   "upset",
+   "promise",
+   "parent-teacher-conference",
+   "teenager"
+  ],
+  "text": "To strike.\nAppearance.\nSchoolmates.\nUpset.\nTo promise.\nParent-teacher conference.\nTeenager."
+ },
+ {
+  "batch": 24,
+  "slugs": [
+   "pool",
+   "goose",
+   "wool",
+   "exam-results",
+   "celebrity",
+   "reflect",
+   "grief"
+  ],
+  "text": "Pool.\nGoose.\nWool.\nExam results.\nCelebrity.\nTo reflect.\nGrief."
+ },
+ {
+  "batch": 25,
+  "slugs": [
+   "frustrated",
+   "evaluate",
+   "emotions",
+   "bored",
+   "boredom",
+   "lonely",
+   "loneliness"
+  ],
+  "text": "Frustrated.\nTo evaluate.\nEmotions.\nBored.\nBoredom.\nLonely.\nLoneliness."
+ },
+ {
+  "batch": 26,
+  "slugs": [
+   "happiness",
+   "happy",
+   "difficulties",
+   "frustrations",
+   "emotional",
+   "compare",
+   "download"
+  ],
+  "text": "Happiness.\nHappy.\nDifficulties.\nFrustrations.\nEmotional.\nTo compare.\nTo download."
+ },
+ {
+  "batch": 27,
+  "slugs": [
+   "video-game",
+   "application",
+   "attractive",
+   "excited",
+   "manage-time",
+   "advise",
+   "beneficial"
+  ],
+  "text": "Video game.\nApplication.\nAttractive.\nExcited.\nTo manage time.\nTo advise.\nBeneficial."
+ },
+ {
+  "batch": 28,
+  "slugs": [
+   "second-conditional",
+   "if-clause",
+   "result-clause",
+   "simple-past",
+   "unreal",
+   "imagined",
+   "comma"
+  ],
+  "text": "Second conditional.\nIf clause.\nResult clause.\nSimple past.\nUnreal.\nImagined.\nComma."
+ },
+ {
+  "batch": 29,
+  "slugs": [
+   "pool"
+  ],
+  "text": "Poooool.",
+  "note": "Re-records pool with a longer /u:/ so it contrasts with wool; processed after batch 24, so this clip is the one that is kept."
+ }
+]

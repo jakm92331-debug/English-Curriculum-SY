@@ -33,8 +33,12 @@ function blockTabLabel(b: Block): string {
     if (t.includes("pronunciation")) return "Pronunciation";
     return "Exercises";
   }
-  if (b.kind === "wordBankExercise") return "Vocabulary";
-  if (b.kind === "matchingExercise") return "Matching";
+  /* a matching or word-bank task printed on a Grammar page belongs with the
+     other Grammar tasks, like the grammar blocks of the earlier lessons */
+  if (b.kind === "wordBankExercise")
+    return /grammar/i.test(b.title) ? "Grammar" : "Vocabulary";
+  if (b.kind === "matchingExercise")
+    return /grammar/i.test(b.title) ? "Grammar" : "Matching";
   if (b.kind === "grammarOverview") return "Grammar";
   if (b.kind === "writingTask") return "Writing";
   if (b.kind === "quiz") return "Test";
