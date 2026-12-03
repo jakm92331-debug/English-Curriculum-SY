@@ -26,6 +26,9 @@ try {
   await build({
     absWorkingDir: root,
     entryPoints: ["src/data/curriculum.ts", "src/data/lessonChecks.ts"],
+    /* lessonChecks imports the audio manifest through Vite's import.meta.glob */
+    define: { "import.meta.glob": "__voiceGlob" },
+    inject: [path.join(root, "scripts/voice/manifest-shim.js")],
     outdir: outDir,
     outExtension: { ".js": ".mjs" },
     bundle: true,
@@ -44,16 +47,22 @@ try {
   const { CURRICULUM } = await import(
     pathToFileURL(path.join(outDir, "curriculum.mjs")).href
   );
-  const { describeIssue, findCurriculumIssues } = await import(
+  const { describeIssue, findCurriculumIssues, isError } = await import(
     pathToFileURL(path.join(outDir, "lessonChecks.mjs")).href
   );
 
   const lessons = CURRICULUM.flatMap((grade) => grade.lessons);
   const issues = findCurriculumIssues(CURRICULUM);
 
-  if (issues.length > 0) {
-    console.error(`✗ ${issues.length} lesson content issue(s):\n`);
-    for (const issue of issues) console.error(`  • ${describeIssue(issue)}`);
+  const errors = issues.filter(isError);
+  const warnings = issues.filter((issue) => !isError(issue));
+
+  for (const issue of warnings) console.warn(`  ! warning  ${describeIssue(issue)}`);
+  if (warnings.length) console.warn("");
+
+  if (errors.length > 0) {
+    console.error(`✗ ${errors.length} lesson content issue(s):\n`);
+    for (const issue of errors) console.error(`  • ${describeIssue(issue)}`);
     console.error("");
     process.exitCode = 1;
   } else {

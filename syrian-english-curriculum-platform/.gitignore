@@ -2,3 +2,6 @@ node_modules/
 dist/
 *.local
 .DS_Store
+
+# Scratch space for the voice build (raw recordings, temp bundles)
+.cache/

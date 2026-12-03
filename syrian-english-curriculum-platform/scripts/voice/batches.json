@@ -1,0 +1,148 @@
+[
+ {
+  "batch": 1,
+  "slugs": [
+   "provide",
+   "be-provided-with",
+   "innovation",
+   "innovations",
+   "technological-innovations",
+   "modern-technology",
+   "modern-technologies",
+   "major",
+   "major-role",
+   "rely-on",
+   "traditional-methods",
+   "concept"
+  ],
+  "text": "To provide.\nTo be provided with.\nInnovation.\nInnovations.\nTechnological innovations.\nModern technology.\nModern technologies.\nMajor.\nMajor role.\nTo rely on.\nTraditional methods.\nConcept.",
+  "chars": 185
+ },
+ {
+  "batch": 2,
+  "slugs": [
+   "future-school",
+   "high-quality-education",
+   "combine",
+   "convey",
+   "useful-knowledge",
+   "practical-knowledge",
+   "practical",
+   "flexible",
+   "personalized",
+   "personalize",
+   "personalized-format",
+   "format"
+  ],
+  "text": "Future school.\nHigh-quality education.\nTo combine.\nTo convey.\nUseful knowledge.\nPractical knowledge.\nPractical.\nFlexible.\nPersonalized.\nTo personalize.\nPersonalized format.\nFormat.",
+  "chars": 180
+ },
+ {
+  "batch": 3,
+  "slugs": [
+   "future-educator",
+   "technology-focused",
+   "technology-focused-classroom",
+   "learning-experience",
+   "academic-needs",
+   "future-career",
+   "kindergarten",
+   "learning-process",
+   "recognize",
+   "be-exposed-to"
+  ],
+  "text": "Future educator.\nTechnology-focused.\nTechnology-focused classroom.\nLearning experience.\nAcademic needs.\nFuture career.\nKindergarten.\nLearning process.\nTo recognize.\nTo be exposed to.",
+  "chars": 182
+ },
+ {
+  "batch": 4,
+  "slugs": [
+   "new-concepts",
+   "foreign",
+   "foreign-language",
+   "first-day-at-school",
+   "hold-somebodys-hand",
+   "strange-building",
+   "colourful-drawings",
+   "feel-depressed",
+   "accustomed-to",
+   "familiarity",
+   "grow-up",
+   "independently",
+   "remarkable"
+  ],
+  "text": "New concepts.\nForeign.\nForeign language.\nFirst day at school.\nTo hold somebody’s hand.\nStrange building.\nColourful drawings.\nTo feel depressed.\nAccustomed to.\nFamiliarity.\nTo grow up.\nIndependently.\nRemarkable.",
+  "chars": 210
+ },
+ {
+  "batch": 5,
+  "slugs": [
+   "remarkable-skills",
+   "limited",
+   "achievement",
+   "attitude",
+   "vary",
+   "process",
+   "higher-schools",
+   "aspects-of-life",
+   "virtual-reality-screens",
+   "health-and-well-being",
+   "be-done-electronically",
+   "major-concern",
+   "challenge",
+   "survey"
+  ],
+  "text": "Remarkable skills.\nLimited.\nAchievement.\nAttitude.\nTo vary.\nProcess.\nHigher schools.\nAspects of life.\nVirtual reality screens.\nHealth and well-being.\nTo be done electronically.\nMajor concern.\nChallenge.\nSurvey.",
+  "chars": 210
+ },
+ {
+  "batch": 6,
+  "slugs": [
+   "socialize",
+   "worry",
+   "stress",
+   "depressed",
+   "self-esteem",
+   "abilities",
+   "motivated",
+   "careless",
+   "results",
+   "hesitate",
+   "refuse",
+   "noisy",
+   "get-on-with-somebody",
+   "solve-a-problem",
+   "social-worker",
+   "bully"
+  ],
+  "text": "To socialize.\nTo worry.\nStress.\nDepressed.\nSelf-esteem.\nAbilities.\nMotivated.\nCareless.\nResults.\nTo hesitate.\nTo refuse.\nNoisy.\nTo get on with somebody.\nTo solve a problem.\nSocial worker.\nBully.",
+  "chars": 194
+ },
+ {
+  "batch": 7,
+  "slugs": [
+   "bullying",
+   "complicated",
+   "complex",
+   "overcome",
+   "difficulty",
+   "cruel",
+   "private",
+   "be-located-in",
+   "countryside",
+   "condition",
+   "excellent",
+   "dislike",
+   "silent-letter",
+   "neighbour",
+   "honest",
+   "honour",
+   "ideal",
+   "conjunction",
+   "physics",
+   "law"
+  ],
+  "text": "Bullying.\nComplicated.\nComplex.\nTo overcome.\nDifficulty.\nCruel.\nPrivate.\nTo be located in.\nCountryside.\nCondition.\nExcellent.\nTo dislike.\nSilent letter.\nNeighbour.\nHonest.\nHonour.\nIdeal.\nConjunction.\nPhysics.\nLaw.",
+  "chars": 213
+ }
+]

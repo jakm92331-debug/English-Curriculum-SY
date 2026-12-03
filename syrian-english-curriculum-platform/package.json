@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check:lessons": "node scripts/check-lessons.mjs"
+    "check:lessons": "node scripts/check-lessons.mjs",
+    "voice:manifest": "node scripts/voice/manifest.mjs",
+    "check:voice": "node scripts/check-voice.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
