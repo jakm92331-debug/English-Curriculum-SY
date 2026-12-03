@@ -85,10 +85,16 @@ export function speak(text: string): boolean {
   return true;
 }
 
-/** Fetch the clip ahead of the tap (pointerenter / pointerdown). */
+const warmed = new Set<string>();
+
+/** Pull the clip into the browser cache ahead of the tap.
+ *  It uses fetch, not the player, so touching a second word never
+ *  interrupts the word that is speaking. */
 export function warm(text: string): void {
   const src = voiceSrc(text);
-  if (src) player().src = src;
+  if (!src || warmed.has(src) || typeof fetch !== "function") return;
+  warmed.add(src);
+  void fetch(src, { cache: "force-cache" }).catch(() => {});
 }
 
 /** The word that is speaking right now, or null. */
