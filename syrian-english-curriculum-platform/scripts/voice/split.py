@@ -123,6 +123,12 @@ def fit_segments(e, syllables, lead=0.12, tail=0.15, pad=0.03, pause_bonus=0.6):
     first = pauses[0][1] if pauses and pauses[0][0] == 0 else 0
     last = pauses[-1][0] if pauses and pauses[-1][1] >= len(e) - 1 else len(e)
 
+    if n == 1:
+        # nothing to choose: the whole utterance is the one item
+        return ([[first, last, round(min(lead, first * HOP), 3),
+                  round(min(tail, (len(e) - last) * HOP), 3)]],
+                {'margin': 0.0, 'pauses': [], 'longest_left': 0.0, 'fit': 0.0})
+
     speech = (last - first) * HOP - sum((p[1] - p[0]) * HOP for p in inner)
     per_syllable = max((speech - n * 0.15) / sum(syllables), 0.05)
     expected = [per_syllable * s + 0.15 for s in syllables]
@@ -264,8 +270,10 @@ if __name__ == '__main__':
         if row['ok']:
             row['per_syllable'] = [round((seg[1] - seg[0]) * HOP / words[slug]['syllables'], 2)
                                    for slug, seg in zip(expect, segs)]
-            # a clip that is far too short or too long for its syllables is a bad split
-            row['plausible'] = all(0.06 <= v <= 0.70 for v in row['per_syllable'])
+            # a clip that is far too short or too long for its syllables is a bad split;
+            # a batch of one has nothing to split, so only its length is checked
+            row['plausible'] = (row['voiced_s'] <= 1.5 if len(expect) == 1
+                                else all(0.06 <= v <= 0.70 for v in row['per_syllable']))
             row['ok'] = row['plausible'] and row.get('confidence', MIN_CONFIDENCE) >= MIN_CONFIDENCE
         report.append(row)
         if row['ok']:
