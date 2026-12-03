@@ -728,5 +728,235 @@
   "display": "present perfect",
   "slug": "present-perfect",
   "syllables": 4
+ },
+ {
+  "display": "destination",
+  "slug": "destination",
+  "syllables": 4
+ },
+ {
+  "display": "monument",
+  "slug": "monument",
+  "syllables": 3
+ },
+ {
+  "display": "located",
+  "slug": "located",
+  "syllables": 3
+ },
+ {
+  "display": "border",
+  "slug": "border",
+  "syllables": 2
+ },
+ {
+  "display": "border zone",
+  "slug": "border-zone",
+  "syllables": 4
+ },
+ {
+  "display": "rental car",
+  "slug": "rental-car",
+  "syllables": 3
+ },
+ {
+  "display": "agency",
+  "slug": "agency",
+  "syllables": 3
+ },
+ {
+  "display": "trekking",
+  "slug": "trekking",
+  "syllables": 2
+ },
+ {
+  "display": "canoeing",
+  "slug": "canoeing",
+  "syllables": 2
+ },
+ {
+  "display": "waterfall",
+  "slug": "waterfall",
+  "syllables": 3
+ },
+ {
+  "display": "stew",
+  "slug": "stew",
+  "syllables": 1
+ },
+ {
+  "display": "seafood",
+  "slug": "seafood",
+  "syllables": 2
+ },
+ {
+  "display": "grilled",
+  "slug": "grilled",
+  "syllables": 2
+ },
+ {
+  "display": "expert",
+  "slug": "expert",
+  "syllables": 2
+ },
+ {
+  "display": "magnificent",
+  "slug": "magnificent",
+  "syllables": 4
+ },
+ {
+  "display": "landmark",
+  "slug": "landmark",
+  "syllables": 2
+ },
+ {
+  "display": "ruins",
+  "slug": "ruins",
+  "syllables": 1
+ },
+ {
+  "display": "fortress",
+  "slug": "fortress",
+  "syllables": 2
+ },
+ {
+  "display": "citadel",
+  "slug": "citadel",
+  "syllables": 3
+ },
+ {
+  "display": "tower",
+  "slug": "tower",
+  "syllables": 2
+ },
+ {
+  "display": "neighbourhood",
+  "slug": "neighbourhood",
+  "syllables": 3
+ },
+ {
+  "display": "boutique",
+  "slug": "boutique",
+  "syllables": 3
+ },
+ {
+  "display": "ski",
+  "slug": "ski",
+  "syllables": 1
+ },
+ {
+  "display": "climate",
+  "slug": "climate",
+  "syllables": 3
+ },
+ {
+  "display": "weather",
+  "slug": "weather",
+  "syllables": 2
+ },
+ {
+  "display": "humid",
+  "slug": "humid",
+  "syllables": 2
+ },
+ {
+  "display": "tropical",
+  "slug": "tropical",
+  "syllables": 3
+ },
+ {
+  "display": "temperate",
+  "slug": "temperate",
+  "syllables": 4
+ },
+ {
+  "display": "moderate",
+  "slug": "moderate",
+  "syllables": 4
+ },
+ {
+  "display": "rainforest",
+  "slug": "rainforest",
+  "syllables": 3
+ },
+ {
+  "display": "deaf",
+  "slug": "deaf",
+  "syllables": 1
+ },
+ {
+  "display": "blind",
+  "slug": "blind",
+  "syllables": 1
+ },
+ {
+  "display": "scarlet fever",
+  "slug": "scarlet-fever",
+  "syllables": 4
+ },
+ {
+  "display": "cooperate",
+  "slug": "cooperate",
+  "syllables": 4
+ },
+ {
+  "display": "giggle",
+  "slug": "giggle",
+  "syllables": 2
+ },
+ {
+  "display": "flushing",
+  "slug": "flushing",
+  "syllables": 2
+ },
+ {
+  "display": "educator",
+  "slug": "educator",
+  "syllables": 4
+ },
+ {
+  "display": "invitation",
+  "slug": "invitation",
+  "syllables": 4
+ },
+ {
+  "display": "in addition",
+  "slug": "in-addition",
+  "syllables": 4
+ },
+ {
+  "display": "therefore",
+  "slug": "therefore",
+  "syllables": 4
+ },
+ {
+  "display": "however",
+  "slug": "however",
+  "syllables": 3
+ },
+ {
+  "display": "on the other hand",
+  "slug": "on-the-other-hand",
+  "syllables": 5
+ },
+ {
+  "display": "past perfect",
+  "slug": "past-perfect",
+  "syllables": 3
+ },
+ {
+  "display": "pronunciation",
+  "slug": "pronunciation",
+  "syllables": 4
+ },
+ {
+  "display": "circle",
+  "slug": "circle",
+  "syllables": 2
+ },
+ {
+  "display": "juice",
+  "slug": "juice",
+  "syllables": 2
  }
 ]

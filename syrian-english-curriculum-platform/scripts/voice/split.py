@@ -84,6 +84,8 @@ if __name__ == '__main__':
     import os
     words = {w['slug']: w for w in json.load(open('scripts/voice/words.json'))}
     batches = json.load(open('scripts/voice/batches.json'))
+    # every word added to the curriculum after the first pass, in later batches
+    batches += json.load(open('scripts/voice/batches-2.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:

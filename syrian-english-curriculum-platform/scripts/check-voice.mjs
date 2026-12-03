@@ -11,12 +11,13 @@
    Exit code 1 means some words are still silent.
 -------------------------------------------------------------------------- */
 import { build } from "esbuild";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const audioDir = path.join(root, "src/assets/audio");
 const outDir = await mkdtemp(path.join(tmpdir(), "voice-check-"));
 
 try {
@@ -24,46 +25,32 @@ try {
     absWorkingDir: root,
     entryPoints: ["src/data/curriculum.ts", "src/utils/voiceKey.ts"],
     outdir: outDir,
+    outbase: "src",
     outExtension: { ".js": ".mjs" },
     bundle: true,
     platform: "node",
     format: "esm",
     logLevel: "warning",
-    loader: { ".jpg": "dataurl", ".jpeg": "dataurl", ".png": "dataurl", ".webp": "dataurl", ".svg": "dataurl" },
-    plugins: [
-      {
-        /* the audio manifest is a Vite glob, which Node cannot evaluate */
-        name: "voice-manifest",
-        setup(b) {
-          b.onResolve({ filter: /voiceManifest$/ }, () => ({
-            path: "voice-manifest",
-            namespace: "voice",
-          }));
-          b.onLoad({ filter: /.*/, namespace: "voice" }, async () => {
-            const { readdir } = await import("node:fs/promises");
-            const files = await readdir(path.join(root, "src/assets/audio"));
-            const slugs = files
-              .filter((f) => f.endsWith(".mp3"))
-              .map((f) => f.replace(/\.mp3$/, ""))
-              .sort();
-            return {
-              contents: `export const VOICE_FILES = Object.fromEntries(${JSON.stringify(
-                slugs.map((s) => [s, s + ".mp3"]),
-              )});`,
-              loader: "js",
-            };
-          });
-        },
-      },
-    ],
+    define: { "import.meta.glob": "__voiceGlob" },
+    inject: [path.join(root, "scripts/voice/manifest-shim.js")],
+    loader: {
+      ".jpg": "dataurl",
+      ".jpeg": "dataurl",
+      ".png": "dataurl",
+      ".webp": "dataurl",
+      ".svg": "dataurl",
+    },
   });
 
-  const { CURRICULUM } = await import(pathToFileURL(path.join(outDir, "curriculum.mjs")).href);
-  const { voiceKey } = await import(pathToFileURL(path.join(outDir, "voiceKey.mjs")).href);
+  const { CURRICULUM } = await import(
+    pathToFileURL(path.join(outDir, "data/curriculum.mjs")).href
+  );
+  const { voiceKey } = await import(
+    pathToFileURL(path.join(outDir, "utils/voiceKey.mjs")).href
+  );
 
-  const { readdir } = await import("node:fs/promises");
   const have = new Set(
-    (await readdir(path.join(root, "src/assets/audio")))
+    (await readdir(audioDir))
       .filter((f) => f.endsWith(".mp3"))
       .map((f) => f.replace(/\.mp3$/, "")),
   );
@@ -79,8 +66,12 @@ try {
         total += words.length;
         if (silent.length) {
           missing += silent.length;
-          console.error(`✗ ${lesson.id} · ${lesson.title} — ${silent.length} word(s) with no recording:`);
-          for (const w of silent) console.error(`    ${w.en}  →  ${voiceKey(w.en)}.mp3`);
+          console.error(
+            `✗ ${lesson.id} · ${lesson.title} — ${silent.length} word(s) with no recording:`,
+          );
+          for (const w of silent) {
+            console.error(`    ${w.en}  →  ${voiceKey(w.en)}.mp3`);
+          }
         }
       }
     }

@@ -1,0 +1,133 @@
+[
+ {
+  "batch": 14,
+  "slugs": [
+   "motion",
+   "force",
+   "acceleration",
+   "mass",
+   "action",
+   "reaction",
+   "equal",
+   "opposite",
+   "rate",
+   "name-calling",
+   "unpleasant",
+   "on-purpose",
+   "harm",
+   "damage",
+   "belongings",
+   "oblige",
+   "scare",
+   "popular"
+  ],
+  "text": "Motion.\nForce.\nAcceleration.\nMass.\nAction.\nReaction.\nEqual.\nOpposite.\nRate.\nName-calling.\nUnpleasant.\nOn purpose.\nTo harm.\nTo damage.\nBelongings.\nTo oblige.\nTo scare.\nPopular."
+ },
+ {
+  "batch": 15,
+  "slugs": [
+   "entertainment",
+   "centre-of-attention",
+   "jealous",
+   "self-confident",
+   "treat",
+   "misbehave",
+   "draw-somebodys-attention",
+   "attend",
+   "present",
+   "characteristic",
+   "adjective",
+   "noun",
+   "amusement"
+  ],
+  "text": "Entertainment.\nCentre of attention.\nJealous.\nSelf-confident.\nTo treat.\nTo misbehave.\nTo draw somebody's attention.\nTo attend.\nPresent.\nCharacteristic.\nAdjective.\nNoun.\nAmusement."
+ },
+ {
+  "batch": 16,
+  "slugs": [
+   "interaction",
+   "accompanied",
+   "confirm",
+   "arrival",
+   "souvenir",
+   "opportunity",
+   "continent",
+   "fascinated",
+   "hemisphere",
+   "exception",
+   "settled",
+   "traditional",
+   "ancient",
+   "nationality",
+   "culture"
+  ],
+  "text": "Interaction.\nAccompanied.\nConfirm.\nArrival.\nSouvenir.\nOpportunity.\nContinent.\nFascinated.\nHemisphere.\nException.\nSettled.\nTraditional.\nAncient.\nNationality.\nCulture."
+ },
+ {
+  "batch": 17,
+  "slugs": [
+   "sequencer",
+   "reported-speech",
+   "present-perfect",
+   "destination",
+   "monument",
+   "located",
+   "border",
+   "border-zone",
+   "rental-car",
+   "agency",
+   "trekking",
+   "canoeing",
+   "waterfall",
+   "stew",
+   "seafood",
+   "grilled",
+   "expert",
+   "magnificent"
+  ],
+  "text": "Sequencer.\nReported speech.\nPresent perfect.\nDestination.\nMonument.\nLocated.\nBorder.\nBorder zone.\nRental car.\nAgency.\nTrekking.\nCanoeing.\nWaterfall.\nStew.\nSeafood.\nGrilled.\nExpert.\nMagnificent."
+ },
+ {
+  "batch": 18,
+  "slugs": [
+   "landmark",
+   "ruins",
+   "fortress",
+   "citadel",
+   "tower",
+   "neighbourhood",
+   "boutique",
+   "ski",
+   "climate",
+   "weather",
+   "humid",
+   "tropical",
+   "temperate",
+   "moderate",
+   "rainforest",
+   "deaf",
+   "blind",
+   "scarlet-fever"
+  ],
+  "text": "Landmark.\nRuins.\nFortress.\nCitadel.\nTower.\nNeighbourhood.\nBoutique.\nSki.\nClimate.\nWeather.\nHumid.\nTropical.\nTemperate.\nModerate.\nRainforest.\nDeaf.\nBlind.\nScarlet fever."
+ },
+ {
+  "batch": 19,
+  "slugs": [
+   "cooperate",
+   "giggle",
+   "flushing",
+   "educator",
+   "invitation",
+   "in-addition",
+   "therefore",
+   "however",
+   "on-the-other-hand",
+   "past-perfect",
+   "pronunciation",
+   "circle",
+   "juice"
+  ],
+  "text": "Cooperate.\nGiggle.\nFlushing.\nEducator.\nInvitation.\nIn addition.\nTherefore.\nHowever.\nOn the other hand.\nPast perfect.\nPronunciation.\nCircle.\nJuice."
+ }
+]

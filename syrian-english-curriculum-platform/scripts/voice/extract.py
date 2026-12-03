@@ -1,6 +1,7 @@
 import re, json, unicodedata
 
-FILES = ['src/data/grade8Lesson1.ts','src/data/grade8Lesson2.ts','src/data/grade8Lesson3.ts']
+FILES = ['src/data/grade8Lesson1.ts','src/data/grade8Lesson2.ts',
+         'src/data/grade8Lesson3.ts','src/data/grade8Lesson4.ts']
 
 def slug(text: str) -> str:
     s = text.lower().replace('\u2019', "'").replace('\u2018', "'")
