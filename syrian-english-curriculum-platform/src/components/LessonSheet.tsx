@@ -20,7 +20,8 @@ import { SpeakButton, SpeakHint } from "./SpeakButton";
 function blockTabLabel(b: Block): string {
   if (b.kind === "quoteBoard") return "Opening";
   if (b.kind === "sceneGrid") return "Speaking";
-  if (b.kind === "readingPassage") return "Reading";
+  if (b.kind === "readingPassage")
+    return /transcript|listening/i.test(b.title) ? "Listening" : "Reading";
   if (b.kind === "glossary") return "Key Words";
   if (b.kind === "exerciseGroup") {
     const t = b.title.toLowerCase();
@@ -29,6 +30,7 @@ function blockTabLabel(b: Block): string {
     if (t.includes("vocabulary") || t.includes("vocab")) return "Vocabulary";
     if (t.includes("writing")) return "Writing";
     if (t.includes("speaking")) return "Speaking";
+    if (t.includes("pronunciation")) return "Pronunciation";
     return "Exercises";
   }
   if (b.kind === "wordBankExercise") return "Vocabulary";
