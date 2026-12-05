@@ -1,0 +1,154 @@
+[
+ {
+  "batch": 80,
+  "slugs": [
+   "house",
+   "apartment",
+   "flat",
+   "floor",
+   "room",
+   "living-room",
+   "bedroom",
+   "kitchen",
+   "bathroom",
+   "garden"
+  ],
+  "text": "House.\nApartment.\nFlat.\nFloor.\nRoom.\nLiving room.\nBedroom.\nKitchen.\nBathroom.\nGarden.",
+  "chars": 85,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 81,
+  "slugs": [
+   "garage",
+   "balcony",
+   "window",
+   "door",
+   "upstairs",
+   "downstairs",
+   "roof",
+   "sofa",
+   "armchair",
+   "wardrobe"
+  ],
+  "text": "Garage.\nBalcony.\nWindow.\nDoor.\nUpstairs.\nDownstairs.\nRoof.\nSofa.\nArmchair.\nWardrobe.",
+  "chars": 84,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 82,
+  "slugs": [
+   "refrigerator",
+   "sink",
+   "oven",
+   "lamp",
+   "phone",
+   "bed",
+   "dishes",
+   "soap",
+   "dream-house",
+   "huge"
+  ],
+  "text": "Refrigerator.\nSink.\nOven.\nLamp.\nPhone.\nBed.\nDishes.\nSoap.\nDream house.\nHuge.",
+  "chars": 76,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 83,
+  "slugs": [
+   "small",
+   "big",
+   "many",
+   "library",
+   "computer",
+   "sound-system",
+   "telescope",
+   "star",
+   "stars",
+   "night"
+  ],
+  "text": "Small.\nBig.\nMany.\nLibrary.\nComputer.\nSound system.\nTelescope.\nStar.\nStars.\nNight.",
+  "chars": 81,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 84,
+  "slugs": [
+   "there-is",
+   "there-are",
+   "there-isnt",
+   "there-arent",
+   "hour",
+   "white",
+   "vegetable",
+   "bridge",
+   "school-subject",
+   "favourite-subject"
+  ],
+  "text": "There is.\nThere are.\nThere isn't.\nThere aren't.\nHour.\nWhite.\nVegetable.\nBridge.\nSchool subject.\nFavourite subject.",
+  "chars": 114,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 85,
+  "slugs": [
+   "art",
+   "arabic",
+   "english",
+   "geography",
+   "history",
+   "maths",
+   "music",
+   "sports",
+   "science",
+   "easy"
+  ],
+  "text": "Art.\nArabic.\nEnglish.\nGeography.\nHistory.\nMaths.\nMusic.\nSports.\nScience.\nEasy.",
+  "chars": 78,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 86,
+  "slugs": [
+   "difficult",
+   "interesting",
+   "boring",
+   "useful",
+   "great",
+   "important",
+   "fun",
+   "good-at",
+   "laboratory",
+   "lab"
+  ],
+  "text": "Difficult.\nInteresting.\nBoring.\nUseful.\nGreat.\nImportant.\nFun.\nGood at.\nLaboratory.\nLab.",
+  "chars": 88,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 87,
+  "slugs": [
+   "experiment",
+   "scientist",
+   "grow-up",
+   "monday",
+   "thursday",
+   "map",
+   "country",
+   "plant",
+   "instrument",
+   "paint"
+  ],
+  "text": "Experiment.\nScientist.\nGrow up.\nMonday.\nThursday.\nMap.\nCountry.\nPlant.\nInstrument.\nPaint.",
+  "chars": 89,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ }
+]

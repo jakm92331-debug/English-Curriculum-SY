@@ -54,8 +54,8 @@ try {
   const { describeIssue, findCurriculumIssues, isError } = await import(
     pathToFileURL(path.join(outDir, "lessonChecks.mjs")).href
   );
-  /* the standing instructions: the Grade 8 Lesson 1 design, and an American
-     recording for every vocabulary word */
+  /* standing instructions: the Grade 8 Lesson 1 design, expanded Grammar,
+     every vocabulary recording in American English, and requested voice gender */
   const { checkHouseRules } = await import(
     pathToFileURL(path.join(outDir, "houseRules.mjs")).href
   );
@@ -79,7 +79,7 @@ try {
     console.log(
       `✓ ${lessons.length} lesson(s) checked against the house rules: each is built like Grade 8 Lesson 1, ` +
         `pictures are present, Grammar is expanded beyond the book, lesson tests have 10 valid questions, ` +
-        `writing tasks have two model answers of at least 85 words, and every vocabulary word is recorded in American English (en-US).`,
+        `writing tasks have two model answers of at least 85 words, every vocabulary word is recorded in American English (en-US), and requested voice genders are honored.`,
     );
   }
 } finally {
