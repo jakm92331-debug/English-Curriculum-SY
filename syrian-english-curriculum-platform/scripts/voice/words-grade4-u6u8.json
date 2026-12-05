@@ -1,0 +1,362 @@
+[
+ {
+  "display": "Village",
+  "slug": "village",
+  "syllables": 3
+ },
+ {
+  "display": "Sea",
+  "slug": "sea",
+  "syllables": 1
+ },
+ {
+  "display": "City",
+  "slug": "city",
+  "syllables": 2
+ },
+ {
+  "display": "Town",
+  "slug": "town",
+  "syllables": 1
+ },
+ {
+  "display": "Farm",
+  "slug": "farm",
+  "syllables": 1
+ },
+ {
+  "display": "Hill",
+  "slug": "hill",
+  "syllables": 1
+ },
+ {
+  "display": "River",
+  "slug": "river",
+  "syllables": 2
+ },
+ {
+  "display": "Mountains",
+  "slug": "mountains",
+  "syllables": 2
+ },
+ {
+  "display": "Live",
+  "slug": "live",
+  "syllables": 2
+ },
+ {
+  "display": "Damascus",
+  "slug": "damascus",
+  "syllables": 3
+ },
+ {
+  "display": "Middle East",
+  "slug": "middle-east",
+  "syllables": 3
+ },
+ {
+  "display": "Storey",
+  "slug": "storey",
+  "syllables": 2
+ },
+ {
+  "display": "Flat roof",
+  "slug": "flat-roof",
+  "syllables": 2
+ },
+ {
+  "display": "First floor",
+  "slug": "first-floor",
+  "syllables": 2
+ },
+ {
+  "display": "Dining room",
+  "slug": "dining-room",
+  "syllables": 3
+ },
+ {
+  "display": "Half",
+  "slug": "half",
+  "syllables": 1
+ },
+ {
+  "display": "Talk",
+  "slug": "talk",
+  "syllables": 1
+ },
+ {
+  "display": "Island",
+  "slug": "island",
+  "syllables": 2
+ },
+ {
+  "display": "Aisle",
+  "slug": "aisle",
+  "syllables": 2
+ },
+ {
+  "display": "Hobby",
+  "slug": "hobby",
+  "syllables": 2
+ },
+ {
+  "display": "Favorite hobby",
+  "slug": "favorite-hobby",
+  "syllables": 6
+ },
+ {
+  "display": "Dance",
+  "slug": "dance",
+  "syllables": 2
+ },
+ {
+  "display": "Dancing",
+  "slug": "dancing",
+  "syllables": 2
+ },
+ {
+  "display": "Practice",
+  "slug": "practice",
+  "syllables": 3
+ },
+ {
+  "display": "Play the piano",
+  "slug": "play-the-piano",
+  "syllables": 4
+ },
+ {
+  "display": "Play football",
+  "slug": "play-football",
+  "syllables": 3
+ },
+ {
+  "display": "Play chess",
+  "slug": "play-chess",
+  "syllables": 2
+ },
+ {
+  "display": "Farming",
+  "slug": "farming",
+  "syllables": 2
+ },
+ {
+  "display": "Painting",
+  "slug": "painting",
+  "syllables": 2
+ },
+ {
+  "display": "Drawing",
+  "slug": "drawing",
+  "syllables": 2
+ },
+ {
+  "display": "Listen to music",
+  "slug": "listen-to-music",
+  "syllables": 5
+ },
+ {
+  "display": "Read books",
+  "slug": "read-books",
+  "syllables": 2
+ },
+ {
+  "display": "Go swimming",
+  "slug": "go-swimming",
+  "syllables": 3
+ },
+ {
+  "display": "Running",
+  "slug": "running",
+  "syllables": 2
+ },
+ {
+  "display": "Strong",
+  "slug": "strong",
+  "syllables": 1
+ },
+ {
+  "display": "Fit",
+  "slug": "fit",
+  "syllables": 1
+ },
+ {
+  "display": "Free time",
+  "slug": "free-time",
+  "syllables": 3
+ },
+ {
+  "display": "Adventure book",
+  "slug": "adventure-book",
+  "syllables": 5
+ },
+ {
+  "display": "Take photos",
+  "slug": "take-photos",
+  "syllables": 4
+ },
+ {
+  "display": "Camera",
+  "slug": "camera",
+  "syllables": 3
+ },
+ {
+  "display": "At the weekend",
+  "slug": "at-the-weekend",
+  "syllables": 4
+ },
+ {
+  "display": "Fishing",
+  "slug": "fishing",
+  "syllables": 2
+ },
+ {
+  "display": "Singing",
+  "slug": "singing",
+  "syllables": 2
+ },
+ {
+  "display": "Rhino",
+  "slug": "rhino",
+  "syllables": 2
+ },
+ {
+  "display": "Rhombus",
+  "slug": "rhombus",
+  "syllables": 2
+ },
+ {
+  "display": "Castle",
+  "slug": "castle",
+  "syllables": 2
+ },
+ {
+  "display": "Whistle",
+  "slug": "whistle",
+  "syllables": 2
+ },
+ {
+  "display": "School",
+  "slug": "school",
+  "syllables": 1
+ },
+ {
+  "display": "Bank",
+  "slug": "bank",
+  "syllables": 1
+ },
+ {
+  "display": "Fire station",
+  "slug": "fire-station",
+  "syllables": 4
+ },
+ {
+  "display": "Post office",
+  "slug": "post-office",
+  "syllables": 4
+ },
+ {
+  "display": "Supermarket",
+  "slug": "supermarket",
+  "syllables": 4
+ },
+ {
+  "display": "Bakery",
+  "slug": "bakery",
+  "syllables": 3
+ },
+ {
+  "display": "Police station",
+  "slug": "police-station",
+  "syllables": 5
+ },
+ {
+  "display": "Museum",
+  "slug": "museum",
+  "syllables": 2
+ },
+ {
+  "display": "Cinema",
+  "slug": "cinema",
+  "syllables": 3
+ },
+ {
+  "display": "Park",
+  "slug": "park",
+  "syllables": 1
+ },
+ {
+  "display": "Restaurant",
+  "slug": "restaurant",
+  "syllables": 3
+ },
+ {
+  "display": "Market",
+  "slug": "market",
+  "syllables": 2
+ },
+ {
+  "display": "North",
+  "slug": "north",
+  "syllables": 1
+ },
+ {
+  "display": "South",
+  "slug": "south",
+  "syllables": 1
+ },
+ {
+  "display": "East",
+  "slug": "east",
+  "syllables": 1
+ },
+ {
+  "display": "West",
+  "slug": "west",
+  "syllables": 1
+ },
+ {
+  "display": "In front of",
+  "slug": "in-front-of",
+  "syllables": 3
+ },
+ {
+  "display": "Between",
+  "slug": "between",
+  "syllables": 2
+ },
+ {
+  "display": "Cash a check",
+  "slug": "cash-a-check",
+  "syllables": 3
+ },
+ {
+  "display": "Old things",
+  "slug": "old-things",
+  "syllables": 2
+ },
+ {
+  "display": "Calm",
+  "slug": "calm",
+  "syllables": 1
+ },
+ {
+  "display": "Friendly",
+  "slug": "friendly",
+  "syllables": 2
+ },
+ {
+  "display": "Hospital",
+  "slug": "hospital",
+  "syllables": 3
+ },
+ {
+  "display": "Opposite",
+  "slug": "opposite",
+  "syllables": 4
+ },
+ {
+  "display": "Borrow",
+  "slug": "borrow",
+  "syllables": 2
+ }
+]

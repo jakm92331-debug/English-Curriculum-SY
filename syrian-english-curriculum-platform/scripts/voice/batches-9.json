@@ -1,0 +1,26 @@
+[
+  {
+    "batch": 90,
+    "slugs": ["village", "sea", "city", "town", "farm", "hill", "river", "mountains", "live", "damascus", "middle-east", "storey", "flat-roof", "first-floor", "dining-room", "half", "talk", "island", "aisle"],
+    "text": "Village.\nSea.\nCity.\nTown.\nFarm.\nHill.\nRiver.\nMountains.\nLive.\nDamascus.\nMiddle East.\nStorey.\nFlat roof.\nFirst floor.\nDining room.\nHalf.\nTalk.\nIsland.\nAisle.",
+    "chars": 160,
+    "minConfidence": 0.05,
+    "maxPerSyllable": 1.0
+  },
+  {
+    "batch": 91,
+    "slugs": ["hobby", "favorite-hobby", "dance", "dancing", "practice", "play-the-piano", "play-football", "play-chess", "farming", "painting", "drawing", "listen-to-music", "read-books", "go-swimming", "running", "strong", "fit", "free-time", "adventure-book", "take-photos", "camera", "at-the-weekend", "fishing", "singing", "rhino", "rhombus", "castle", "whistle"],
+    "text": "Hobby.\nFavorite hobby.\nDance.\nDancing.\nPractice.\nPlay the piano.\nPlay football.\nPlay chess.\nFarming.\nPainting.\nDrawing.\nListen to music.\nRead books.\nGo swimming.\nRunning.\nStrong.\nFit.\nFree time.\nAdventure book.\nTake photos.\nCamera.\nAt the weekend.\nFishing.\nSinging.\nRhino.\nRhombus.\nCastle.\nWhistle.",
+    "chars": 239,
+    "minConfidence": 0.05,
+    "maxPerSyllable": 1.0
+  },
+  {
+    "batch": 92,
+    "slugs": ["school", "bank", "fire-station", "post-office", "supermarket", "bakery", "police-station", "museum", "cinema", "park", "restaurant", "market", "north", "south", "east", "west", "in-front-of", "between", "cash-a-check", "old-things", "calm", "friendly", "hospital", "opposite", "borrow"],
+    "text": "School.\nBank.\nFire station.\nPost office.\nSupermarket.\nBakery.\nPolice station.\nMuseum.\nCinema.\nPark.\nRestaurant.\nMarket.\nNorth.\nSouth.\nEast.\nWest.\nIn front of.\nBetween.\nCash a check.\nOld things.\nCalm.\nFriendly.\nHospital.\nOpposite.\nBorrow.",
+    "chars": 218,
+    "minConfidence": 0.05,
+    "maxPerSyllable": 1.0
+  }
+]
