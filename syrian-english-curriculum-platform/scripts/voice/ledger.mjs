@@ -23,7 +23,8 @@ const BATCHES = [
   { file: "batches-3.json", key: "legacy-3", voice: "curriculum voice", accent: "en-US", recordedAt: "2025-11", pipeline: "scripts/voice/split.py" },
   { file: "batches-5.json", key: "g5-2026-12", voice: "curriculum voice (US)", accent: "en-US", recordedAt: "2026-12-05", pipeline: "scripts/voice/batches-5.json" },
   { file: "batches-6.json", key: "g5-u3u4-2026-12", voice: "curriculum voice (US)", accent: "en-US", recordedAt: "2026-12-05", pipeline: "scripts/voice/batches-6.json" },
-  { file: "batches-7.json", key: "g4-u1u3-2026-12", voice: "female curriculum voice (US)", accent: "en-US", recordedAt: "2026-12-05", pipeline: "scripts/voice/batches-7.json" },
+  { file: "batches-7.json", key: "g4-u1u3-2026-12", voice: "female curriculum voice (US)", accent: "en-US", gender: "feminine", recordedAt: "2026-12-05", pipeline: "scripts/voice/batches-7.json" },
+  { file: "batches-8.json", key: "g4-u4u5-2026-12", voice: "female curriculum voice (US)", accent: "en-US", gender: "feminine", recordedAt: "2026-12-05", pipeline: "scripts/voice/batches-8.json" },
 ];
 
 const entries = new Map();
@@ -41,6 +42,7 @@ for (const b of BATCHES) {
         batch: b.key,
         accent: b.accent,
         voice: b.voice,
+        gender: b.gender,
         recordedAt: b.recordedAt,
         pipeline: b.pipeline,
       });
@@ -50,10 +52,10 @@ for (const b of BATCHES) {
 
 const body = [...entries.entries()]
   .sort(([a], [b]) => a.localeCompare(b))
-  .map(
-    ([slug, e]) =>
-      `  "${slug}": { batch: "${e.batch}", accent: "${e.accent}", voice: "${e.voice}", recordedAt: "${e.recordedAt}", pipeline: "${e.pipeline}" },`,
-  )
+  .map(([slug, e]) => {
+    const gender = e.gender ? `, gender: "${e.gender}"` : "";
+    return `  "${slug}": { batch: "${e.batch}", accent: "${e.accent}", voice: "${e.voice}"${gender}, recordedAt: "${e.recordedAt}", pipeline: "${e.pipeline}" },`;
+  })
   .join("\n");
 
 const file = path.join(root, "src/data/voiceLedger.ts");

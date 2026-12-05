@@ -11,12 +11,15 @@
 
    2. Every vocabulary word has a recording, and the recordings are in
       AMERICAN English (en-US). British spellings in the text are fine; the
-      voice a student hears is American.
+      voice a student hears is American. When a lesson requests a voice gender,
+      the ledger records it and the rule checks it (Grade 4 Lessons 4–5 request
+      a feminine voice).
 
    3. The Vocabulary and Grammar section always contains an expanded grammar
-      explanation, not only the short rule printed in the book. Every lesson
-      needs at least two detailed grammar points, each with a full explanation
-      and at least two examples.
+      explanation, not only the short rule printed in the book. This applies to
+      existing lessons as well as every future addition. Every lesson needs at
+      least two detailed grammar points, each with a full explanation and at
+      least two examples.
 
    `npm run check:lessons` runs these in CI, next to the content rules of
    `lessonChecks.ts`. A build that breaks either rule cannot reach main.
@@ -30,6 +33,9 @@ import { voiceKey } from "../utils/voiceKey";
 
 /** American English is the voice of the vocabulary. */
 export const VOICE_ACCENT = "en-US" as const;
+
+/** These lessons explicitly request a feminine speaker as well as en-US. */
+const FEMALE_VOICE_LESSONS = new Set(["g4-l4", "g4-l5"]);
 
 /** The block kinds that make a lesson follow the Grade 8 Lesson 1 design. */
 const DESIGN_TABS = [
@@ -222,6 +228,13 @@ export function checkVoice(lesson: Lesson): LessonIssue[] {
         issues.push({
           ...at,
           message: `is recorded in ${entry.accent}, but the vocabulary is ${VOICE_ACCENT} — re-record it in American English`,
+        });
+      }
+
+      if (FEMALE_VOICE_LESSONS.has(lesson.id) && entry.gender !== "feminine") {
+        issues.push({
+          ...at,
+          message: "needs a feminine speaker for this lesson — record the voice gender in the voice batch and ledger",
         });
       }
     }
