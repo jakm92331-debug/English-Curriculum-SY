@@ -72,6 +72,7 @@ sounds robotic and mispronounces names and phrases.
 
 | Grade | Book | Lessons |
 | ----- | ---- | ------- |
-| 1 – 7 | Pupil's / Student's Book | awaiting content |
+| 1 – 4, 6 – 7 | Pupil's / Student's Book | awaiting content |
+| 5 | Pupil's Book | Units 1, 2 |
 | 8 | Student's Book | Units 1, 2, 3, 4, 5 |
 | 9 | Student's Book | awaiting content |

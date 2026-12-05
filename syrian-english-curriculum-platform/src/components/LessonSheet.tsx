@@ -891,7 +891,7 @@ function RBasic({ b }: { b: Block }) {
         <img
           src={b.src}
           alt={b.alt}
-          className="w-full border border-ink/14 object-cover"
+          className="mx-auto block h-auto w-full max-w-[768px] border border-ink/14 object-contain"
           loading="lazy"
         />
         {b.caption && (
