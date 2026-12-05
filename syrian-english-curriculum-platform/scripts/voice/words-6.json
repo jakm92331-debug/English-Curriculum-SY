@@ -1,0 +1,397 @@
+[
+ {
+  "display": "Daily routine",
+  "slug": "daily-routine",
+  "syllables": 5
+ },
+ {
+  "display": "Get up",
+  "slug": "get-up",
+  "syllables": 2
+ },
+ {
+  "display": "Wake up",
+  "slug": "wake-up",
+  "syllables": 3
+ },
+ {
+  "display": "Have a shower",
+  "slug": "have-a-shower",
+  "syllables": 5
+ },
+ {
+  "display": "Get dressed",
+  "slug": "get-dressed",
+  "syllables": 3
+ },
+ {
+  "display": "Brush my teeth",
+  "slug": "brush-my-teeth",
+  "syllables": 3
+ },
+ {
+  "display": "Make my bed",
+  "slug": "make-my-bed",
+  "syllables": 4
+ },
+ {
+  "display": "Pack my bag",
+  "slug": "pack-my-bag",
+  "syllables": 3
+ },
+ {
+  "display": "Have breakfast",
+  "slug": "have-breakfast",
+  "syllables": 4
+ },
+ {
+  "display": "Have lunch",
+  "slug": "have-lunch",
+  "syllables": 3
+ },
+ {
+  "display": "Have dinner",
+  "slug": "have-dinner",
+  "syllables": 4
+ },
+ {
+  "display": "Set the table",
+  "slug": "set-the-table",
+  "syllables": 4
+ },
+ {
+  "display": "Cook dinner",
+  "slug": "cook-dinner",
+  "syllables": 3
+ },
+ {
+  "display": "Tidy my room",
+  "slug": "tidy-my-room",
+  "syllables": 4
+ },
+ {
+  "display": "Do homework",
+  "slug": "do-homework",
+  "syllables": 4
+ },
+ {
+  "display": "Chat online",
+  "slug": "chat-online",
+  "syllables": 4
+ },
+ {
+  "display": "Go to bed",
+  "slug": "go-to-bed",
+  "syllables": 3
+ },
+ {
+  "display": "On foot",
+  "slug": "on-foot",
+  "syllables": 2
+ },
+ {
+  "display": "Always",
+  "slug": "always",
+  "syllables": 2
+ },
+ {
+  "display": "Usually",
+  "slug": "usually",
+  "syllables": 3
+ },
+ {
+  "display": "Sometimes",
+  "slug": "sometimes",
+  "syllables": 4
+ },
+ {
+  "display": "Never",
+  "slug": "never",
+  "syllables": 2
+ },
+ {
+  "display": "Quarter past",
+  "slug": "quarter-past",
+  "syllables": 3
+ },
+ {
+  "display": "Half past",
+  "slug": "half-past",
+  "syllables": 2
+ },
+ {
+  "display": "Quarter to",
+  "slug": "quarter-to",
+  "syllables": 3
+ },
+ {
+  "display": "Holiday",
+  "slug": "holiday",
+  "syllables": 3
+ },
+ {
+  "display": "Weekend",
+  "slug": "weekend",
+  "syllables": 2
+ },
+ {
+  "display": "Picnic",
+  "slug": "picnic",
+  "syllables": 2
+ },
+ {
+  "display": "Garage",
+  "slug": "garage",
+  "syllables": 3
+ },
+ {
+  "display": "Nurse",
+  "slug": "nurse",
+  "syllables": 2
+ },
+ {
+  "display": "Hospital",
+  "slug": "hospital",
+  "syllables": 3
+ },
+ {
+  "display": "Not",
+  "slug": "not",
+  "syllables": 1
+ },
+ {
+  "display": "Bomb",
+  "slug": "bomb",
+  "syllables": 1
+ },
+ {
+  "display": "Horse",
+  "slug": "horse",
+  "syllables": 2
+ },
+ {
+  "display": "Caught",
+  "slug": "caught",
+  "syllables": 1
+ },
+ {
+  "display": "Five senses",
+  "slug": "five-senses",
+  "syllables": 4
+ },
+ {
+  "display": "Sight",
+  "slug": "sight",
+  "syllables": 1
+ },
+ {
+  "display": "Hearing",
+  "slug": "hearing",
+  "syllables": 2
+ },
+ {
+  "display": "Smell",
+  "slug": "smell",
+  "syllables": 1
+ },
+ {
+  "display": "Taste",
+  "slug": "taste",
+  "syllables": 2
+ },
+ {
+  "display": "Touch",
+  "slug": "touch",
+  "syllables": 1
+ },
+ {
+  "display": "Feel",
+  "slug": "feel",
+  "syllables": 1
+ },
+ {
+  "display": "See",
+  "slug": "see",
+  "syllables": 1
+ },
+ {
+  "display": "Hear",
+  "slug": "hear",
+  "syllables": 1
+ },
+ {
+  "display": "Sound",
+  "slug": "sound",
+  "syllables": 1
+ },
+ {
+  "display": "Look",
+  "slug": "look",
+  "syllables": 1
+ },
+ {
+  "display": "Eyes",
+  "slug": "eyes",
+  "syllables": 1
+ },
+ {
+  "display": "Nose",
+  "slug": "nose",
+  "syllables": 2
+ },
+ {
+  "display": "Ears",
+  "slug": "ears",
+  "syllables": 1
+ },
+ {
+  "display": "Tongue",
+  "slug": "tongue",
+  "syllables": 2
+ },
+ {
+  "display": "Skin",
+  "slug": "skin",
+  "syllables": 1
+ },
+ {
+  "display": "Hand",
+  "slug": "hand",
+  "syllables": 1
+ },
+ {
+  "display": "Sweet",
+  "slug": "sweet",
+  "syllables": 1
+ },
+ {
+  "display": "Sour",
+  "slug": "sour",
+  "syllables": 1
+ },
+ {
+  "display": "Bitter",
+  "slug": "bitter",
+  "syllables": 2
+ },
+ {
+  "display": "Salty",
+  "slug": "salty",
+  "syllables": 2
+ },
+ {
+  "display": "Bland",
+  "slug": "bland",
+  "syllables": 1
+ },
+ {
+  "display": "Spicy",
+  "slug": "spicy",
+  "syllables": 2
+ },
+ {
+  "display": "Delicious",
+  "slug": "delicious",
+  "syllables": 3
+ },
+ {
+  "display": "Soft",
+  "slug": "soft",
+  "syllables": 1
+ },
+ {
+  "display": "Hard",
+  "slug": "hard",
+  "syllables": 1
+ },
+ {
+  "display": "Hot",
+  "slug": "hot",
+  "syllables": 1
+ },
+ {
+  "display": "Cold",
+  "slug": "cold",
+  "syllables": 1
+ },
+ {
+  "display": "Wet",
+  "slug": "wet",
+  "syllables": 1
+ },
+ {
+  "display": "Dry",
+  "slug": "dry",
+  "syllables": 1
+ },
+ {
+  "display": "Loud",
+  "slug": "loud",
+  "syllables": 1
+ },
+ {
+  "display": "Quiet",
+  "slug": "quiet",
+  "syllables": 1
+ },
+ {
+  "display": "Bright",
+  "slug": "bright",
+  "syllables": 1
+ },
+ {
+  "display": "Perfume",
+  "slug": "perfume",
+  "syllables": 3
+ },
+ {
+  "display": "Fur",
+  "slug": "fur",
+  "syllables": 1
+ },
+ {
+  "display": "Protect",
+  "slug": "protect",
+  "syllables": 2
+ },
+ {
+  "display": "Lifestyle",
+  "slug": "lifestyle",
+  "syllables": 4
+ },
+ {
+  "display": "Sunglasses",
+  "slug": "sunglasses",
+  "syllables": 3
+ },
+ {
+  "display": "Sun cream",
+  "slug": "sun-cream",
+  "syllables": 2
+ },
+ {
+  "display": "Shade",
+  "slug": "shade",
+  "syllables": 2
+ },
+ {
+  "display": "Chemicals",
+  "slug": "chemicals",
+  "syllables": 3
+ },
+ {
+  "display": "Fruit",
+  "slug": "fruit",
+  "syllables": 1
+ },
+ {
+  "display": "Building",
+  "slug": "building",
+  "syllables": 2
+ },
+ {
+  "display": "Guitar",
+  "slug": "guitar",
+  "syllables": 2
+ }
+]
