@@ -73,13 +73,30 @@ function instructionLines(block: Block): string[] {
     case "writingTask":
       return [block.title, block.intro ?? "", ...(block.items ?? []).map((i) => i.prompt)];
     case "readingPassage":
-      return [block.title, block.intro ?? ""];
+      return [
+        block.title,
+        block.intro ?? "",
+        ...(block.tasks ?? []).map((i) => i.prompt),
+      ];
     case "glossary":
       return [block.title];
     case "quoteBoard":
       return [block.title, block.subtitle ?? ""];
     case "quiz":
       return [block.title, block.intro ?? "", ...block.questions.map((q) => q.prompt)];
+    case "referenceBoard":
+      return [block.title, block.intro ?? "", block.note ?? ""];
+    case "sortBoard":
+      return [block.title, block.intro ?? "", block.note ?? "", ...block.items.map((i) => i.prompt)];
+    case "choiceBoard":
+      return [
+        block.title,
+        block.intro ?? "",
+        block.note ?? "",
+        ...block.items.map((i) => [i.prompt ?? "", ...i.choices.map((c) => c.text)].join(" ")),
+      ];
+    case "soundBoard":
+      return [block.title, block.intro ?? "", ...(block.items ?? []).map((i) => i.prompt)];
     default:
       return [];
   }
@@ -189,6 +206,68 @@ function checkTest(lesson: Lesson, issues: LessonIssue[]) {
   }
 }
 
+/* The interactive boards of the newer lesson design carry their own answer
+   key inside the data, so a typo can silently make a task unanswerable. */
+function checkBoards(lesson: Lesson, issues: LessonIssue[]) {
+  for (const section of lesson.sections ?? []) {
+    for (const block of section.blocks ?? []) {
+      const at = {
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        section: section.title,
+        block: blockTitle(block),
+      };
+
+      if (block.kind === "choiceBoard") {
+        block.items.forEach((item, i) => {
+          const n = `item ${i + 1}`;
+          if (item.choices.length < 2) {
+            issues.push({ ...at, message: `${n} needs at least two choices` });
+          }
+          const shown = item.choices.map(
+            (choice, j) => `${choice.label || String.fromCharCode(97 + j)}. ${choice.text}`,
+          );
+          if (!shown.includes(item.answer)) {
+            issues.push({
+              ...at,
+              message: `${n}: the answer “${item.answer}” is not one of its choices (${shown.join(" / ")})`,
+            });
+          }
+        });
+      }
+
+      if (block.kind === "sortBoard") {
+        if (block.columns.length < 2) {
+          issues.push({ ...at, message: "a sorting board needs at least two columns" });
+        }
+        if (block.items.length === 0) {
+          issues.push({ ...at, message: "a sorting board needs at least one answer key" });
+        }
+      }
+
+      if (block.kind === "soundBoard") {
+        block.groups.forEach((group, i) => {
+          if (group.words.length === 0) {
+            issues.push({ ...at, message: `sound group ${i + 1} has no words` });
+          }
+        });
+      }
+
+      if (block.kind === "referenceBoard") {
+        const width = block.head?.length ?? 0;
+        block.rows?.forEach((row, i) => {
+          if (width > 1 && row.cells.length !== width - 1) {
+            issues.push({
+              ...at,
+              message: `row ${i + 1} has ${row.cells.length} cells — the head has ${width} column(s), so it needs ${width - 1}`,
+            });
+          }
+        });
+      }
+    }
+  }
+}
+
 function checkWriting(lesson: Lesson, issues: LessonIssue[]) {
   for (const section of lesson.sections ?? []) {
     for (const block of section.blocks ?? []) {
@@ -259,6 +338,7 @@ export function findLessonIssues(
 ): LessonIssue[] {
   const issues: LessonIssue[] = [];
   checkPictures(lesson, issues);
+  checkBoards(lesson, issues);
   checkTest(lesson, issues);
   checkWriting(lesson, issues);
   checkVocabulary(lesson, issues, has);

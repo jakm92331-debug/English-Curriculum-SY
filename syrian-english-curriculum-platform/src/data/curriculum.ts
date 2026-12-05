@@ -84,6 +84,30 @@ export type TensePanel = {
   notes?: string[];
 };
 
+/** A column of a `referenceBoard` (the book's "Let's learn" box) or of a
+ *  `sortBoard` (a sorting task). */
+export type ReferenceColumn = {
+  heading: string;
+  /** The rule as a formula: "I / we / you / they + have to". */
+  formula?: string;
+  lines?: string[];
+  examples?: { en: string; ar?: string }[];
+};
+
+export type SortColumn = {
+  label: string;
+  /** Small note under the column title. */
+  hint?: string;
+  tone?: "ink" | "vermilion" | "ochre" | "teal";
+};
+
+export type SoundGroup = {
+  /** The sound as shown to the student: /aʊ/, "silent h", "short i" … */
+  label: string;
+  hint?: string;
+  words: string[];
+};
+
 export type Block =
   | { kind: "heading"; text: string }
   | { kind: "paragraph"; text: string }
@@ -110,6 +134,9 @@ export type Block =
       paragraphs: string[];
       bullets?: string[];
       keyWords?: string[];
+      /** The book's own tasks for this text, printed under it. */
+      tasks?: AnswerItem[];
+      taskVariant?: "qa" | "tf" | "open" | "fill";
     }
   | {
       kind: "glossary";
@@ -161,6 +188,52 @@ export type Block =
       model?: string[];
       /** House rule 3: at least two model answers, each at least 85 words. */
       models?: { title: string; content: string[] }[];
+    }
+  | {
+      /** A table lifted from the book, filled in and explained — school
+       *  stages, family relationships, a comparison chart … */
+      kind: "referenceBoard";
+      title: string;
+      intro?: string;
+      /** Optional label row above the table, e.g. "School · Grade". */
+      head?: string[];
+      rows?: { label: string; cells: string[]; tone?: "ink" | "ochre" | "teal" }[];
+      columns?: ReferenceColumn[];
+      note?: string;
+    }
+  | {
+      /** A sorting task: family words into male / female / plural, or words
+       *  into the sound they share. The students drag nothing — they say the
+       *  word, then reveal the column it belongs to. */
+      kind: "sortBoard";
+      title: string;
+      intro?: string;
+      bank?: string[];
+      columns: SortColumn[];
+      items: AnswerItem[];
+      note?: string;
+    }
+  | {
+      /** A "choose a or b" picture task: two pictures per item, one answer. */
+      kind: "choiceBoard";
+      title: string;
+      intro?: string;
+      items: {
+        label?: string;
+        prompt?: string;
+        choices: { label: string; text: string }[];
+        answer: string;
+      }[];
+      note?: string;
+    }
+  | {
+      /** Pronunciation: words grouped by the sound they share. */
+      kind: "soundBoard";
+      title: string;
+      intro?: string;
+      groups: SoundGroup[];
+      /** Words to sort into the groups above. */
+      items?: AnswerItem[];
     }
   | {
       /** The interactive Lesson Test: exactly 10 questions, marked on the page. */

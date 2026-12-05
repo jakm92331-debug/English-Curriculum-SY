@@ -33,11 +33,19 @@ browser console, in `npm run check:lessons`, and in CI:
 3. Every Writing task has **at least two model answers**, each **at least 85
    words**. A writing frame or planning checklist is a scaffold, not a model
    answer, and does not count.
-4. Every word in a **Vocabulary** list should have a spoken recording, so the
+4. A lesson is **built**, never photocopied. The Grade 8 lesson design is the
+   reference — an opening board, speaking and listening with a printed script,
+   the book's charts as tables, its tasks written out as interactive blocks,
+   and a writing task with model answers. Page scans of the printed book are
+   not published.
+5. Every word in a **Vocabulary** list should have a spoken recording, so the
    speaker button beside it always has sound. This rule reports a *warning*
    rather than blocking the build, so a new lesson can be published while its
    last few words are still being recorded. Today: **265 of 265 words recorded
-   across grade 8 lessons 1–5**, and `check:voice` is clean.
+   across grade 8 lessons 1–5**, and `check:voice` is clean. Grade 5 lessons
+   1–2 have just been rebuilt, so their 62 new words are still silent and are
+   reported as a warning until they are recorded — `npm run check:voice`
+   prints the exact file name for each one.
 
 ## Pronunciation: a real voice for every word
 
@@ -73,6 +81,6 @@ sounds robotic and mispronounces names and phrases.
 | Grade | Book | Lessons |
 | ----- | ---- | ------- |
 | 1 – 4, 6 – 7 | Pupil's / Student's Book | awaiting content |
-| 5 | Pupil's Book | Units 1, 2 |
+| 5 | Pupil's Book | Units 1, 2 (rebuilt in the Grade 8 lesson design — no page scans) |
 | 8 | Student's Book | Units 1, 2, 3, 4, 5 |
 | 9 | Student's Book | awaiting content |
