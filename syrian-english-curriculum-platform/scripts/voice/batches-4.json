@@ -1,0 +1,120 @@
+[
+ {
+  "batch": 1,
+  "slugs": [
+   "classroom",
+   "science-lab",
+   "computer-lab",
+   "library",
+   "playground",
+   "bathroom",
+   "canteen",
+   "corridor"
+  ],
+  "text": "Classroom.\nScience lab.\nComputer lab.\nLibrary.\nPlayground.\nBathroom.\nCanteen.\nCorridor.",
+  "chars": 87
+ },
+ {
+  "batch": 2,
+  "slugs": [
+   "school-uniform",
+   "roll-call",
+   "classroom-rules",
+   "have-to",
+   "raise-your-hand",
+   "arrive-on-time",
+   "borrow",
+   "be-quiet"
+  ],
+  "text": "School uniform.\nRoll call.\nClassroom rules.\nHave to.\nRaise your hand.\nArrive on time.\nBorrow.\nBe quiet.",
+  "chars": 103
+ },
+ {
+  "batch": 3,
+  "slugs": [
+   "chemical-experiment",
+   "nursery-school",
+   "basic-school",
+   "primary-school",
+   "secondary-school",
+   "stage",
+   "grade",
+   "age"
+  ],
+  "text": "Chemical experiment.\nNursery school.\nBasic school.\nPrimary school.\nSecondary school.\nStage.\nGrade.\nAge.",
+  "chars": 103
+ },
+ {
+  "batch": 4,
+  "slugs": [
+   "university",
+   "exam",
+   "silent-h",
+   "hour",
+   "family",
+   "parents",
+   "father",
+   "mother"
+  ],
+  "text": "University.\nExam.\nSilent h.\nHour.\nFamily.\nParents.\nFather.\nMother.",
+  "chars": 66
+ },
+ {
+  "batch": 5,
+  "slugs": [
+   "brother",
+   "sister",
+   "son",
+   "daughter",
+   "children",
+   "grandfather",
+   "grandmother",
+   "grandparents"
+  ],
+  "text": "Brother.\nSister.\nSon.\nDaughter.\nChildren.\nGrandfather.\nGrandmother.\nGrandparents.",
+  "chars": 81
+ },
+ {
+  "batch": 6,
+  "slugs": [
+   "grandson",
+   "granddaughter",
+   "grandchildren",
+   "uncle",
+   "aunt",
+   "cousin",
+   "nephew",
+   "niece"
+  ],
+  "text": "Grandson.\nGranddaughter.\nGrandchildren.\nUncle.\nAunt.\nCousin.\nNephew.\nNiece.",
+  "chars": 75
+ },
+ {
+  "batch": 7,
+  "slugs": [
+   "husband",
+   "wife",
+   "only-child",
+   "family-tree",
+   "family-size",
+   "introduce",
+   "kind",
+   "funny"
+  ],
+  "text": "Husband.\nWife.\nOnly child.\nFamily tree.\nFamily size.\nIntroduce.\nKind.\nFunny.",
+  "chars": 76
+ },
+ {
+  "batch": 8,
+  "slugs": [
+   "housework",
+   "have-got",
+   "pet",
+   "possessive",
+   "plural",
+   "piece"
+  ],
+  "text": "Housework.\nHave got.\nPet.\nPossessive.\nPlural.\nPiece.",
+  "chars": 52
+ }
+]

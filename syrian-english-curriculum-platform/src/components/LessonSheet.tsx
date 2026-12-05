@@ -17,8 +17,37 @@ import { Micro, WhatsAppBadge } from "./ui";
 import { SpeakButton, SpeakHint } from "./SpeakButton";
 
 /* ─────────────────────────── sub-tab metadata ──────────────────────────── */
-function blockTabLabel(b: Block): string {
+/* Every block is named the way the lesson plan reads — "Reading · …",
+   "Grammar · …", "Writing · …". When a title carries that skill prefix, the
+   prefix is the tab, whatever the block kind is, so a reading table and a
+   reading text sit under the same Reading tab, like one page of a lesson. */
+const SKILL_LABELS = [
+  "Opening",
+  "Speaking",
+  "Reading",
+  "Listening",
+  "Vocabulary",
+  "Grammar",
+  "Pronunciation",
+  "Writing",
+  "Key Words",
+  "Matching",
+  "Exercises",
+  "Reading task",
+] as const;
+
+function skillPrefix(title: string | undefined): string | null {
+  if (!title) return null;
+  const [head] = title.split(" · ");
+  if (!head || head === title) return null;
+  return SKILL_LABELS.find((label) => label.toLowerCase() === head.trim().toLowerCase()) ?? null;
+}
+
+export function blockTabLabel(b: Block): string {
   if (b.kind === "quoteBoard") return "Opening";
+  /* an explicit skill prefix in the title wins over the kind */
+  const prefixed = skillPrefix((b as { title?: string }).title);
+  if (prefixed && b.kind !== "glossary" && b.kind !== "quiz") return prefixed;
   if (b.kind === "sceneGrid") return "Speaking";
   if (b.kind === "readingPassage")
     return /transcript|listening/i.test(b.title) ? "Listening" : "Reading";
@@ -41,6 +70,23 @@ function blockTabLabel(b: Block): string {
     return /grammar/i.test(b.title) ? "Grammar" : "Matching";
   if (b.kind === "grammarOverview") return "Grammar";
   if (b.kind === "writingTask") return "Writing";
+  if (b.kind === "referenceBoard") {
+    const t = b.title.toLowerCase();
+    if (t.includes("pronunciation") || t.includes("sound")) return "Pronunciation";
+    if (t.includes("before you read")) return "Reading";
+    if (t.includes("reading") || t.includes("read ·")) return "Reading";
+    if (t.includes("let's learn") || t.includes("grammar")) return "Grammar";
+    return "Speaking";
+  }
+  if (b.kind === "choiceBoard") {
+    return /pronunciation|sound/i.test(b.title) ? "Pronunciation" : "Exercises";
+  }
+  if (b.kind === "sortBoard") {
+    if (/sound|pronunciation/i.test(b.title)) return "Pronunciation";
+    if (/family|vocabulary|word|table/i.test(b.title)) return "Vocabulary";
+    return "Exercises";
+  }
+  if (b.kind === "soundBoard") return "Pronunciation";
   if (b.kind === "quiz") return "Test";
   return "Content";
 }
@@ -48,7 +94,7 @@ function blockTabLabel(b: Block): string {
 /* merge blocks that share the same label into the same sub-tab */
 type SubTab = { label: string; blocks: Block[] };
 
-function buildSubTabs(blocks: Block[]): SubTab[] {
+export function buildSubTabs(blocks: Block[]): SubTab[] {
   const tabs: SubTab[] = [];
   for (const block of blocks) {
     const label = blockTabLabel(block);
@@ -401,6 +447,11 @@ function RReadingPassage({ b }: { b: Extract<Block, { kind: "readingPassage" }> 
           ))}
         </div>
       )}
+      {b.tasks && b.tasks.length > 0 && (
+        <div className="pt-1">
+          <ExerciseList items={b.tasks} variant={b.taskVariant ?? "qa"} />
+        </div>
+      )}
     </section>
   );
 }
@@ -427,6 +478,274 @@ function RGlossary({ b }: { b: Extract<Block, { kind: "glossary" }> }) {
   );
 }
 
+/* ───────────────────── reference board (a table from the book) ─────────── */
+const TONES: Record<"ink" | "ochre" | "teal" | "vermilion", string> = {
+  ink: "bg-paper",
+  ochre: "bg-[#f3d79a]/55",
+  teal: "bg-[#c9e8ee]/55",
+  vermilion: "bg-vermilion/[0.07]",
+};
+
+function RReferenceBoard({ b }: { b: Extract<Block, { kind: "referenceBoard" }> }) {
+  const head = b.head ?? [];
+  return (
+    <section className="space-y-5">
+      {b.intro && (
+        <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">{b.intro}</p>
+      )}
+
+      {b.rows && b.rows.length > 0 && (
+        <div className="overflow-x-auto border border-ink/16 bg-paper shadow-[6px_6px_0_rgba(20,33,58,0.07)]">
+          <table className="w-full min-w-[520px] border-collapse text-left">
+            {head.length > 0 && (
+              <thead>
+                <tr className="bg-ink text-paper">
+                  {head.map((cell, i) => (
+                    <th
+                      key={i}
+                      className="border-l border-paper/20 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.28em] last:border-l-0 first:border-l-0"
+                    >
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
+            <tbody>
+              {b.rows.map((row, i) => (
+                <tr
+                  key={i}
+                  className={`border-t border-ink/12 ${TONES[row.tone ?? "ink"]}`}
+                >
+                  <th
+                    scope="row"
+                    className="whitespace-nowrap border-r border-ink/12 px-4 py-3.5 font-display text-[15px] font-bold text-ink"
+                  >
+                    {row.label}
+                  </th>
+                  {row.cells.map((cell, j) => (
+                    <td
+                      key={j}
+                      className="px-4 py-3.5 text-[15.5px] leading-snug text-ink/85"
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {b.columns && b.columns.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {b.columns.map((col, i) => (
+            <article
+              key={i}
+              className="relative border border-ink/14 bg-paper p-5 shadow-[5px_5px_0_rgba(20,33,58,0.07)] sm:p-6"
+            >
+              <span className="absolute -top-3 left-5 bg-ink px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.24em] text-paper">
+                {col.heading}
+              </span>
+              {col.formula && (
+                <p className="mt-3 font-display text-[1.1rem] font-bold leading-snug text-vermilion">
+                  {col.formula}
+                </p>
+              )}
+              {col.lines && col.lines.length > 0 && (
+                <ul className="mt-4 space-y-2 text-[15px] leading-[1.7] text-ink/85">
+                  {col.lines.map((line, j) => (
+                    <li key={j} className="flex gap-2.5">
+                      <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {col.examples && col.examples.length > 0 && (
+                <ul className="mt-4 space-y-2 border-t border-dashed border-ink/20 pt-3.5">
+                  {col.examples.map((ex, j) => (
+                    <li key={j} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+                      <span className="text-[15px] font-semibold text-ink">
+                        <span className="mr-2 text-vermilion">›</span>
+                        {ex.en}
+                      </span>
+                      {ex.ar && (
+                        <span dir="rtl" lang="ar" className="font-arabic text-[16.5px] text-ink-2">
+                          {ex.ar}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+
+      {b.note && (
+        <p className="border-l-2 border-ochre bg-ochre/10 px-4 py-3 text-[14.5px] leading-relaxed text-ink/85">
+          {b.note}
+        </p>
+      )}
+    </section>
+  );
+}
+
+/* ───────────────────────── sorting board (male / female / plural) ──────── */
+const SORT_TONES: Record<"ink" | "vermilion" | "ochre" | "teal", string> = {
+  ink: "border-ink/25 bg-paper",
+  vermilion: "border-vermilion/40 bg-vermilion/[0.06]",
+  ochre: "border-ochre/60 bg-ochre/15",
+  teal: "border-[#1f6f6b]/35 bg-[#c9e8ee]/45",
+};
+
+function RSortBoard({ b }: { b: Extract<Block, { kind: "sortBoard" }> }) {
+  /* The empty column is where the student "puts" the word; the answer key of
+   * each column is revealed with the tasks, never written in the column
+   * itself, so the page does not give the answer away on first sight. */
+  const answers = b.items.map((item) => [item.label, item.answer] as const);
+  return (
+    <section className="space-y-5">
+      {b.intro && (
+        <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">{b.intro}</p>
+      )}
+      {b.bank && b.bank.length > 0 && (
+        <div className="border border-ink/14 bg-paper-2 p-4 shadow-[4px_4px_0_rgba(20,33,58,0.05)]">
+          <Micro className="text-vermilion">Words to sort</Micro>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {b.bank.map((word, i) => (
+              <span
+                key={i}
+                className="rounded-full border border-ink/14 bg-paper px-3.5 py-1.5 text-[12.5px] font-semibold text-ink"
+              >
+                {word}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {b.columns.map((col, i) => (
+          <article
+            key={i}
+            className={`border-2 p-4 shadow-[4px_4px_0_rgba(20,33,58,0.05)] ${SORT_TONES[col.tone ?? "ink"]}`}
+          >
+            <h4 className="font-display text-[1.15rem] font-bold leading-tight">
+              {col.label}
+            </h4>
+            {col.hint && (
+              <p className="mt-1.5 text-[13px] leading-snug text-ink-2">{col.hint}</p>
+            )}
+            <div className="mt-3 space-y-1.5 border-t border-dashed border-ink/25 pt-3">
+              {[0, 1, 2].map((line) => (
+                <span
+                  key={line}
+                  aria-hidden
+                  className="block h-0 w-full border-b border-dotted border-ink/30 pb-3"
+                />
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="border border-ink/14 bg-paper p-4 shadow-[4px_4px_0_rgba(20,33,58,0.05)] sm:p-5">
+        <AnswerReveal
+          answer={answers.map(([label, answer]) => `${label}: ${answer}`)}
+          answerLabel="Answer key"
+        />
+      </div>
+      {b.note && <p className="text-[14px] leading-relaxed text-ink-2">{b.note}</p>}
+    </section>
+  );
+}
+
+/* ──────────────────── choose a or b (picture choices) ──────────────────── */
+function RChoiceBoard({ b }: { b: Extract<Block, { kind: "choiceBoard" }> }) {
+  return (
+    <section className="space-y-5">
+      {b.intro && (
+        <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">{b.intro}</p>
+      )}
+      {b.items.map((item, i) => (
+        <article
+          key={i}
+          className="border border-ink/14 bg-paper p-4 shadow-[5px_5px_0_rgba(20,33,58,0.06)] sm:p-5"
+        >
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink font-display text-[12px] font-bold tabular text-paper">
+              {item.label ?? i + 1}
+            </span>
+            <div className="min-w-0 flex-1">
+              {item.prompt && (
+                <p className="text-[16px] leading-[1.7] text-ink">{item.prompt}</p>
+              )}
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {item.choices.map((choice, j) => (
+                  <div
+                    key={j}
+                    className="flex items-center gap-3 border border-ink/12 bg-paper-2/60 px-3 py-2.5"
+                  >
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-ink/25 bg-paper font-display text-[12px] font-bold uppercase text-vermilion">
+                      {choice.label || String.fromCharCode(97 + j)}
+                    </span>
+                    <span className="text-[15px] font-semibold leading-snug text-ink">
+                      {choice.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <AnswerReveal answer={item.answer} />
+            </div>
+          </div>
+        </article>
+      ))}
+      {b.note && <p className="text-[14px] leading-relaxed text-ink-2">{b.note}</p>}
+    </section>
+  );
+}
+
+/* ─────────────────────────── pronunciation groups ──────────────────────── */
+function RSoundBoard({ b }: { b: Extract<Block, { kind: "soundBoard" }> }) {
+  return (
+    <section className="space-y-5">
+      {b.intro && (
+        <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">{b.intro}</p>
+      )}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {b.groups.map((group, i) => (
+          <article
+            key={i}
+            className="border border-ink/14 bg-[#c9e8ee]/45 p-5 shadow-[5px_5px_0_rgba(20,33,58,0.06)]"
+          >
+            <Micro className="text-vermilion">Sound</Micro>
+            <h4 className="mt-2 font-display text-[1.3rem] font-bold leading-none">
+              {group.label}
+            </h4>
+            {group.hint && (
+              <p className="mt-2 text-[13px] leading-snug text-ink-2">{group.hint}</p>
+            )}
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {group.words.map((word, j) => (
+                <li
+                  key={j}
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/14 bg-paper px-3 py-1.5"
+                >
+                  <span className="text-[14px] font-semibold text-ink">{word}</span>
+                  <SpeakButton word={word} size="sm" />
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+      {b.items && b.items.length > 0 && <ExerciseList items={b.items} variant="fill" />}
+    </section>
+  );
+}
+
 function RExerciseGroup({ b }: { b: Extract<Block, { kind: "exerciseGroup" }> }) {
   return (
     <section className="space-y-5">
@@ -437,6 +756,9 @@ function RExerciseGroup({ b }: { b: Extract<Block, { kind: "exerciseGroup" }> })
       )}
       {b.image && <LessonPicture image={b.image} />}
       <ExerciseList items={b.items} variant={b.variant} />
+      {b.note && (
+        <p className="text-[14px] leading-relaxed text-ink-2">{b.note}</p>
+      )}
     </section>
   );
 }
@@ -914,6 +1236,10 @@ function RenderBlock({ b }: { b: Block }) {
   if (b.kind === "matchingExercise") return <RMatching b={b} />;
   if (b.kind === "grammarOverview") return <RGrammarOverview b={b} />;
   if (b.kind === "writingTask") return <RWritingTask b={b} />;
+  if (b.kind === "referenceBoard") return <RReferenceBoard b={b} />;
+  if (b.kind === "sortBoard") return <RSortBoard b={b} />;
+  if (b.kind === "choiceBoard") return <RChoiceBoard b={b} />;
+  if (b.kind === "soundBoard") return <RSoundBoard b={b} />;
   if (b.kind === "quiz") return <RQuiz b={b} />;
   return <RBasic b={b} />;
 }

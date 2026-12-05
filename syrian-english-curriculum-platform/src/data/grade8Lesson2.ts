@@ -495,7 +495,8 @@ export const GRADE_8_LESSON_2: Lesson = {
         {
           kind: "matchingExercise",
           title: "Focus on Physics · Match column A with B",
-          intro: "Match each of Newton's laws with the statement that expresses it.",
+          intro:
+            "Match each of Newton's laws with the statement that expresses it. The right-hand list has extra statements (distractors) that describe the same laws in other words — they are not needed.",
           rightPool: [
             "An object will not change its motion unless a force acts on it.",
             "The more force, the more acceleration.",
