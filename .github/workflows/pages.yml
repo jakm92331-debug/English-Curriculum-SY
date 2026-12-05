@@ -56,11 +56,15 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit
 
-      # House rules for lesson content: every "Look at the picture" task has
-      # its picture, every Lesson Test has 10 valid questions, and every
-      # Writing task has at least two model answers of at least 85 words.
-      - name: Check lesson content
+      # House rules: every lesson is built like Grade 8 Lesson 1 (never a
+      # page scan), every vocabulary word is recorded, and every recording
+      # is American English (en-US) according to src/data/voiceLedger.ts.
+      - name: Check the house rules
         run: npm run check:lessons
+
+      # The clips on disk must match the manifest the app loads.
+      - name: Check the recordings
+        run: npm run check:voice
 
       - name: Build
         run: npm run build

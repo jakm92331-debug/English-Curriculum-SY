@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "check:lessons": "node scripts/check-lessons.mjs",
     "voice:manifest": "node scripts/voice/manifest.mjs",
+    "voice:ledger": "node scripts/voice/ledger.mjs",
     "check:voice": "node scripts/check-voice.mjs"
   },
   "dependencies": {
