@@ -83,7 +83,7 @@ export function blockTabLabel(b: Block): string {
   }
   if (b.kind === "sortBoard") {
     if (/sound|pronunciation/i.test(b.title)) return "Pronunciation";
-    if (/family|vocabulary|word/i.test(b.title)) return "Vocabulary";
+    if (/family|vocabulary|word|table/i.test(b.title)) return "Vocabulary";
     return "Exercises";
   }
   if (b.kind === "soundBoard") return "Pronunciation";
@@ -479,10 +479,11 @@ function RGlossary({ b }: { b: Extract<Block, { kind: "glossary" }> }) {
 }
 
 /* ───────────────────── reference board (a table from the book) ─────────── */
-const TONES: Record<"ink" | "ochre" | "teal", string> = {
+const TONES: Record<"ink" | "ochre" | "teal" | "vermilion", string> = {
   ink: "bg-paper",
   ochre: "bg-[#f3d79a]/55",
   teal: "bg-[#c9e8ee]/55",
+  vermilion: "bg-vermilion/[0.07]",
 };
 
 function RReferenceBoard({ b }: { b: Extract<Block, { kind: "referenceBoard" }> }) {
@@ -755,6 +756,9 @@ function RExerciseGroup({ b }: { b: Extract<Block, { kind: "exerciseGroup" }> })
       )}
       {b.image && <LessonPicture image={b.image} />}
       <ExerciseList items={b.items} variant={b.variant} />
+      {b.note && (
+        <p className="text-[14px] leading-relaxed text-ink-2">{b.note}</p>
+      )}
     </section>
   );
 }

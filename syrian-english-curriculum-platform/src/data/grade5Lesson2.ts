@@ -53,7 +53,7 @@ export const GRADE_5_LESSON_2: Lesson = {
           kind: "readingPassage",
           title: "Listening · Nina's family",
           intro:
-            "The book's recording is not part of this site, so the platform prints the text that is read out in class. Read it (or listen to your teacher), then do the two listening tasks.",
+            "The book's own recording is not reproduced on this site. This is the platform's practice script: read it (or listen to your teacher read it), then do the two listening tasks, which follow this script word for word.",
           paragraphs: [
             "Hello! This is my family. My name is Nina. This is my mother, Sue — she is forty-five, and she works in a hospital. My grandparents are John and Lucy; they live in Aleppo, and they come to see us every Friday.",
             "I have two brothers. Clark is twenty and he is a student, and Ben is twelve — he is still at school. So Ben is Clark's brother, and they are both my mother's sons.",
@@ -164,39 +164,35 @@ export const GRADE_5_LESSON_2: Lesson = {
           ],
         },
         {
-          kind: "sortBoard",
+          kind: "referenceBoard",
           title: "Reading · Before you read: family relationships",
           intro:
-            "Before you read, sort the family words into the right column. Male words describe men and boys; female words describe women and girls.",
-          columns: [
-            { label: "Male", hint: "father · son · uncle · nephew", tone: "teal" },
-            { label: "Female", hint: "sister · wife · cousin · grandmother", tone: "vermilion" },
-          ],
-          items: [
+            "Pupil's Book page 7, exercise 5. The book gives a table with two rows and six spaces; some of them are already filled in. Complete the table, then use the words in the reading.",
+          head: ["", "1", "2", "3", "4", "5", "6"],
+          rows: [
             {
-              label: "Male",
-              prompt: "… and equally, aunt · daughter · granddaughter · mother",
-              answer: "Neither — these are female words.",
+              label: "male",
+              cells: ["father", "………………", "uncle", "son", "nephew", "………………"],
+              tone: "teal",
             },
             {
-              label: "Both",
-              prompt: "cousin · grandchild · parent · child",
-              answer:
-                "These words can describe a male or a female person, so they belong to neither column.",
+              label: "female",
+              cells: ["………………", "sister", "wife", "cousin", "………………", "grandmother"],
+              tone: "vermilion",
             },
           ],
           note:
-            "Cousin and child are neutral: my cousin Amir is male, my cousin Lina is female. The book puts cousin in the female column, but in real English it can be both.",
+            "Six words from the box of page 8 complete the table. The book prints these spaces empty for the pupil to fill; the answer is in the Vocabulary tab of this lesson.",
         },
         {
           kind: "sortBoard",
-          title: "Reading · Sort the family words (male, female, plural)",
+          title: "Vocabulary · Complete the table (male, female, plural)",
           intro:
-            "Complete the table with the right family member. Each word belongs in exactly one column.",
+            "Pupil's Book page 8, exercise 8. Put the words in the box into the three columns of the table. Careful: cousin can be male or female.",
           columns: [
-            { label: "Male", hint: "men and boys", tone: "teal" },
-            { label: "Female", hint: "women and girls", tone: "vermilion" },
-            { label: "Plural", hint: "more than one", tone: "ochre" },
+            { label: "male", tone: "teal" },
+            { label: "female", tone: "vermilion" },
+            { label: "plural", tone: "ochre" },
           ],
           bank: [
             "aunt", "brother", "children", "cousins", "daughter", "father",
@@ -206,23 +202,25 @@ export const GRADE_5_LESSON_2: Lesson = {
           ],
           items: [
             {
-              label: "Male",
+              label: "male",
               prompt: "Write the male words from the box.",
               answer:
-                "brother · father · grandfather · grandson · husband · nephew · son · uncle",
+                "brother · father · grandfather · grandson · husband · nephew · son · uncle · cousins (cousins can be male)",
             },
             {
-              label: "Female",
+              label: "female",
               prompt: "Write the female words from the box.",
               answer:
                 "aunt · daughter · granddaughter · grandmother · mother · niece · sister · wife",
             },
             {
-              label: "Plural",
+              label: "plural",
               prompt: "Write the plural words from the box.",
               answer: "children · cousins · grandchildren · grandparents · parents",
             },
           ],
+          note:
+            "The box has 21 words and the table has 20 places, because cousin can go in either of two columns. That is the one word the book leaves open.",
         },
         {
           kind: "readingPassage",
@@ -322,7 +320,8 @@ export const GRADE_5_LESSON_2: Lesson = {
             {
               label: "4",
               prompt: "(Giraffes / necks) are very long.",
-              answer: "Giraffes' necks",
+              answer:
+                "Giraffes' necks — here the giraffes are plural, so the apostrophe comes after the s.",
             },
           ],
         },
@@ -330,25 +329,26 @@ export const GRADE_5_LESSON_2: Lesson = {
           kind: "writingTask",
           title: "Writing · Complete the text about you",
           intro:
-            "Write a short text about yourself and your family. Use the frame, then add two sentences of your own about your pet or your cousins.",
-          modelTitle: "Writing frame",
+            "Pupil's Book page 8, exercise 9. The frame has fourteen gaps. In each model answer below, every gap is filled in bold between square brackets, so you can see the kind of word each one needs: a name, an age, a job, a pet.",
+          modelTitle: "The frame from the book",
           model: [
-            "My name is ………………. I'm ……………… years old. My mother's name is ……………… She is a / an ……………….",
-            "My father's name is ……………… He is a / an ………………. My grandmother's name is ………………. My grandfather's name is ……………….",
-            "My sister's name is ……………… She is a / an ………………. My brother's name is ………………",
-            "I have a pet. It is a ………………. My pet's name is ……………….",
+            "My name is [………………]. I'm [………………] years old. My mother's name is [………………]. She is a / an [………………].",
+            "My father's name is [………………]. He is a / an [………………]. My grandmother's name is [………………]. My grandfather's name is [………………].",
+            "My sister's name is [………………]. She is a / an [………………]. My brother's name is [………………]. He is a / an [………………].",
+            "I have a pet. It is a [………………]. My pet's name is [………………].",
           ],
           models: [
             {
-              title: "Model Answer 1",
+              title: "Model Answer 1 — the frame completed",
               content: [
-                "My name is Sami and I am eleven years old. My mother's name is Huda and she is a teacher in a primary school near our house. My father's name is Nabil and he is an engineer. My grandmother's name is Fatima and my grandfather's name is Ahmad; they live in the same street as us, so I see them every day. My sister's name is Rana and she is a nurse. My brother's name is Omar and he is still at university. I have a pet. It is a small grey cat, and my pet's name is Simba. He sleeps on my bed every night, and in the morning he waits for me at the door when I come home from school. I love my family very much.",
+                "My name is Sami. I'm eleven years old. My mother's name is Huda. She is a teacher. My father's name is Nabil. He is an engineer. My grandmother's name is Fatima. My grandfather's name is Ahmad. My sister's name is Rana. She is a nurse. My brother's name is Omar. He is a student. I have a pet. It is a cat. My pet's name is Simba.",
+                "Now the same text with the details joined up: My name is Sami and I am eleven years old. My mother, Huda, is a teacher in a primary school near our house, and my father, Nabil, is an engineer. My grandmother Fatima and my grandfather Ahmad live in the same street, so I see them every day. My sister Rana is a nurse, and my brother Omar is still at university. Our pet is a small grey cat called Simba. He sleeps on my bed every night, and in the morning he waits for me at the door when I come home from school. I love my family very much.",
               ],
             },
             {
-              title: "Model Answer 2",
+              title: "Model Answer 2 — a big family",
               content: [
-                "My name is Lina, and I am ten years old. I come from a big family: there are seven people in our house. My mother's name is Amal and she works in a hospital; she is a doctor. My father's name is Khaled and he is a bus driver. My grandmother's name is Salma and she cooks the best food in the world. My grandfather's name is Yousef; he tells us stories about his village in the evening. I have two sisters, Dima and Nour, and one little brother called Zaid. We have got two pets: a parrot and a rabbit. The parrot's name is Kuku and the rabbit's name is Snow. I am very happy with my family, and I think a big family is never boring.",
+                "My name is Lina, and I am ten years old. My mother's name is Amal and she is a doctor in a hospital. My father's name is Khaled and he is a bus driver. My grandmother's name is Salma and my grandfather's name is Yousef; they live in the same building, and my grandfather tells us stories about his village in the evening. I have two sisters, Dima and Nour, and one little brother called Zaid. There are seven people in our house, so it is never quiet. We have got two pets: a parrot and a rabbit. The parrot's name is Kuku and the rabbit's name is Snow. I am very happy with my family, and I think a big family is never boring, because there is always somebody to talk to and somebody to help you with your homework.",
               ],
             },
           ],
@@ -411,63 +411,65 @@ export const GRADE_5_LESSON_2: Lesson = {
           kind: "referenceBoard",
           title: "Vocabulary · The family chart",
           intro:
-            "Look at the family chart in the workbook, then complete the words. Anais and Henry are married; Robin and Elsa are their children.",
-          head: ["Person", "Relationship"],
+            "Workbook page 8, exercise 2. The book draws Anais and Henry with their two children and writes four words on the chart — Mother, Brother, Daughter, Husband — with dotted boxes beside them. Complete each pair: the printed word, and the person it describes.",
+          head: ["Printed word", "Who it describes", "The word from the other side"],
           rows: [
-            { label: "Anais", cells: ["mother — she is Henry's wife"], tone: "ochre" },
-            { label: "Henry", cells: ["husband — he is Anais's ………………"] },
-            { label: "Robin", cells: ["brother — he is Elsa's ………………"] },
-            { label: "Elsa", cells: ["daughter — she is Anais's ………………"] },
-            { label: "Robin and Elsa", cells: ["children — they are Anais and Henry's ………………"] },
+            {
+              label: "Mother",
+              cells: ["Anais", "daughter / son — Anais is Elsa's and Robin's mother"],
+              tone: "vermilion",
+            },
+            {
+              label: "Brother",
+              cells: ["Robin", "son — Robin is Anais and Henry's son; Elsa's brother"],
+              tone: "teal",
+            },
+            {
+              label: "Daughter",
+              cells: ["Elsa", "daughter — Elsa is Anais and Henry's daughter; Robin's sister"],
+              tone: "vermilion",
+            },
+            {
+              label: "Husband",
+              cells: ["Henry", "father — Henry is Anais's husband and the children's father"],
+              tone: "teal",
+            },
+            {
+              label: "Children",
+              cells: ["Robin and Elsa", "brother and sister — the two children of Anais and Henry"],
+              tone: "ochre",
+            },
+            { label: "My family", cells: ["the whole chart", "the heading; Anais introduces her family"] },
           ],
           note:
-            "Henry is Anais's husband. Robin is Elsa's brother. Elsa is Anais's daughter. Robin and Elsa are children of Anais and Henry.",
+            "In one sentence: Anais is Henry's wife, Henry is her husband, Robin is their son and Elsa is their daughter — so Robin and Elsa are brother and sister, and they are the children of the family.",
         },
         {
           kind: "exerciseGroup",
           title: "Vocabulary · Guess who?",
-          intro: "Read each sentence and write the missing family word.",
+          intro:
+            "Workbook page 9, exercise 3. Read each clue and write the family word it describes. Clue 2 asks for the word the speaker's son uses for her.",
           variant: "fill",
           items: [
-            {
-              label: "1",
-              prompt: "My mother has a baby girl. She is her ……………….",
-              answer: "daughter",
-            },
+            { label: "1", prompt: "My mother has a baby girl. She is her ……………….", answer: "daughter" },
             { label: "2", prompt: "My son calls me ……………….", answer: "mother" },
             { label: "3", prompt: "My mother is my father's ……………….", answer: "wife" },
             { label: "4", prompt: "My father is my mother's ……………….", answer: "husband" },
-            {
-              label: "5",
-              prompt: "My father has got one sister. She is my ……………….",
-              answer: "aunt",
-            },
-            {
-              label: "6",
-              prompt: "My mother has got a brother. He's my ……………….",
-              answer: "uncle",
-            },
-            {
-              label: "7",
-              prompt: "My grandfather is married to my ……………….",
-              answer: "grandmother",
-            },
+            { label: "5", prompt: "My father has got one sister. She is my ……………….", answer: "aunt" },
+            { label: "6", prompt: "My mother has got a brother. He's my ……………….", answer: "uncle" },
+            { label: "7", prompt: "My grandfather is married to my ……………….", answer: "grandmother" },
             {
               label: "8",
-              prompt: "My grandparents call me their ……………….",
+              prompt: "My grandparents call me their ………………. (a boy / a girl)",
               answer: "grandson / granddaughter",
             },
             {
               label: "9",
               prompt:
-                "My sister has two children, a boy and a girl. Her son is my ……………… Her daughter is my ………………",
+                "My sister has two children, a boy and a girl. Her son is my ………………. Her daughter is my ……………….",
               answer: "nephew · niece",
             },
-            {
-              label: "10",
-              prompt: "My uncle and aunt's children are my ……………….",
-              answer: "cousins",
-            },
+            { label: "10", prompt: "My uncle and aunt's children are my ……………….", answer: "cousins" },
           ],
         },
         {
@@ -523,20 +525,22 @@ export const GRADE_5_LESSON_2: Lesson = {
           kind: "exerciseGroup",
           title: "Grammar · Look and say: Molly's and Fred's things",
           intro:
-            "In the workbook, Molly's things are a doll, crayons, a bicycle, a dress and books. Fred's things are a football, a skateboard, a helmet, a laptop and a bag. Write ten short sentences with 's.",
+            "Workbook page 10, exercise 6. The book draws Molly with five things and Fred with five things, and the task is to say each one with 's. Use the lists below.",
           variant: "fill",
           items: [
-            { label: "1", prompt: "Molly's ……………….", answer: "doll is on the chair." },
-            { label: "2", prompt: "Molly's ……………….", answer: "crayons are in the box." },
-            { label: "3", prompt: "Molly's ……………….", answer: "bicycle is new." },
-            { label: "4", prompt: "Molly's ……………….", answer: "dress is blue." },
-            { label: "5", prompt: "Molly's ……………….", answer: "books are on the shelf." },
-            { label: "6", prompt: "Fred's ……………….", answer: "football is under the bed." },
-            { label: "7", prompt: "Fred's ……………….", answer: "skateboard is next to the door." },
-            { label: "8", prompt: "Fred's ……………….", answer: "helmet is on his head." },
-            { label: "9", prompt: "Fred's ……………….", answer: "laptop is on the table." },
-            { label: "10", prompt: "Fred's ……………….", answer: "bag is full of books." },
+            { label: "1", prompt: "Molly's ………………. (a doll)", answer: "Molly's doll" },
+            { label: "2", prompt: "Molly's ………………. (crayons)", answer: "Molly's crayons" },
+            { label: "3", prompt: "Molly's ………………. (a bicycle)", answer: "Molly's bicycle" },
+            { label: "4", prompt: "Molly's ………………. (a dress)", answer: "Molly's dress" },
+            { label: "5", prompt: "Molly's ………………. (books)", answer: "Molly's books" },
+            { label: "6", prompt: "Fred's ………………. (a football)", answer: "Fred's football" },
+            { label: "7", prompt: "Fred's ………………. (a skateboard)", answer: "Fred's skateboard" },
+            { label: "8", prompt: "Fred's ………………. (a helmet)", answer: "Fred's helmet" },
+            { label: "9", prompt: "Fred's ………………. (a laptop)", answer: "Fred's laptop" },
+            { label: "10", prompt: "Fred's ………………. (a bag)", answer: "Fred's bag" },
           ],
+          note:
+            "Alternative: for two things you can also say Molly's crayons are new, Fred's books are in his bag — the possessive 's is the same for one thing and for several.",
         },
         {
           kind: "exerciseGroup",

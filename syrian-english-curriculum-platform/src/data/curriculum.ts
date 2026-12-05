@@ -151,6 +151,8 @@ export type Block =
       image?: LessonImage;
       variant?: "open" | "qa" | "mcq" | "tf" | "fill";
       items: AnswerItem[];
+      /** A closing remark under the answers: a hint, a note from the book. */
+      note?: string;
     }
   | {
       kind: "wordBankExercise";
@@ -197,7 +199,7 @@ export type Block =
       intro?: string;
       /** Optional label row above the table, e.g. "School · Grade". */
       head?: string[];
-      rows?: { label: string; cells: string[]; tone?: "ink" | "ochre" | "teal" }[];
+      rows?: { label: string; cells: string[]; tone?: "ink" | "ochre" | "teal" | "vermilion" }[];
       columns?: ReferenceColumn[];
       note?: string;
     }

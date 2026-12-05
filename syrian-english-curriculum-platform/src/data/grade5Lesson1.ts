@@ -91,24 +91,33 @@ export const GRADE_5_LESSON_1: Lesson = {
           kind: "exerciseGroup",
           title: "Speaking · Don't run in the corridor",
           intro:
-            "Practise with a partner. The rules are the ones you have just listened to: walking in the corridor, wearing a uniform, raising your hand and leaving your mobile at home.",
-          variant: "qa",
+            "Pupil's Book page 4, exercise 4. Work with a partner: look at the four pictures of the book and say the rule for each one. Picture 1 is a library with pupils reading; picture 2 is two pupils in school uniform; picture 3 is a messy classroom; picture 4 is children running in the classroom. The speech bubble says: “Don't run in the corridor, you have to walk.”",
+          variant: "open",
           items: [
             {
-              prompt: "What do you have to do in the corridor?",
-              answer: "Don't run in the corridor — you have to walk.",
+              prompt: "Picture 1: What do you have to do in the library?",
+              answerLabel: "Suggested answer",
+              answer: "We have to be quiet in the library.",
             },
             {
-              prompt: "What do you have to wear at school?",
+              prompt: "Picture 2: What do you have to wear at school?",
+              answerLabel: "Suggested answer",
               answer: "We have to wear a school uniform.",
             },
             {
-              prompt: "What do you have to do before you speak in class?",
-              answer: "You have to raise your hand.",
+              prompt: "Picture 3: What do you have to do with your classroom?",
+              answerLabel: "Suggested answer",
+              answer: "We have to keep our classroom clean and tidy.",
             },
             {
-              prompt: "What do you have to do with your mobile phone at school?",
-              answer: "You have to leave it at home.",
+              prompt: "Picture 4: Do you have to run in the classroom?",
+              answerLabel: "Suggested answer",
+              answer: "No, we don't. We have to walk and be careful.",
+            },
+            {
+              prompt: "And in the corridor, what do you have to do?",
+              answerLabel: "Suggested answer",
+              answer: "We don't have to run in the corridor — we have to walk.",
             },
           ],
         },
@@ -174,39 +183,54 @@ export const GRADE_5_LESSON_1: Lesson = {
           kind: "matchingExercise",
           title: "Listening · Match the rules with the pictures",
           intro:
-            "Number the rules from 1 to 6 in the order you hear them, then match each rule with what the picture in the book shows. If you cannot listen, the six rules are printed here.",
+            "Pupil's Book page 3, exercise 2. The book plays a recording and the pupils number six pictures: a pupil raising a hand at a desk, a mobile phone with a red line across it, a pupil answering a question, a pupil shouting, a girl saying “Shhh” and a pupil putting paper in the bin. The audio is not on this site, so match each rule with its picture. In class, your teacher numbers them in the order you hear.",
           rightPool: [
-            "a boy and a girl writing at a desk",
-            "a mobile phone with a red line across it",
-            "a boy raising his hand",
-            "a circular sign with children running",
-            "a girl saying “Shhh”",
-            "a boy putting paper in the bin",
+            "1. a pupil raising a hand at a desk",
+            "2. a mobile phone with a red line across it",
+            "3. a pupil standing up and answering",
+            "4. a pupil shouting across the room",
+            "5. a girl saying “Shhh”",
+            "6. a pupil putting paper in the bin",
           ],
           pairs: [
+            { left: "a. Raise your hand before you speak.", answer: "1. a pupil raising a hand at a desk" },
+            { left: "b. Don't bring your mobile phone to school.", answer: "2. a mobile phone with a red line across it" },
+            { left: "c. Answer the question, please.", answer: "3. a pupil standing up and answering" },
+            { left: "d. Don't shout in the classroom.", answer: "4. a pupil shouting across the room" },
+            { left: "e. Be quiet, please.", answer: "5. a girl saying “Shhh”" },
+            { left: "f. Keep your classroom clean.", answer: "6. a pupil putting paper in the bin" },
+          ],
+        },
+        {
+          kind: "soundBoard",
+          title: "Pronunciation · Silent h",
+          intro:
+            "Pupil's Book page 3, the pronunciation box. In what, when and why the letters wh are pronounced /w/ — so the h is not heard. In hour, honest and honour the h is silent too, and the word begins with a vowel sound, which is why we say an hour.",
+          groups: [
             {
-              left: "1. Do your homework in the classroom.",
-              answer: "a boy and a girl writing at a desk",
+              label: "wh- = /w/",
+              hint: "the h disappears: /wɒt/, /wen/, /waɪ/",
+              words: ["what", "when", "why"],
             },
             {
-              left: "2. Don't bring your mobile phone to school.",
-              answer: "a mobile phone with a red line across it",
+              label: "silent h",
+              hint: "the word starts with a vowel sound: an hour, an honest man",
+              words: ["hour", "honest", "honour"],
+            },
+          ],
+          items: [
+            {
+              label: "Say it",
+              prompt: "Which words have a silent h: hat · hour · home · honest · honour · behind?",
+              answer: [
+                "Silent h: hour, honest, honour.",
+                "The h is pronounced in hat, home and behind.",
+              ],
             },
             {
-              left: "3. Raise your hand before you speak.",
-              answer: "a boy raising his hand",
-            },
-            {
-              left: "4. Don't run in the corridor.",
-              answer: "a circular sign with children running",
-            },
-            {
-              left: "5. Be quiet in the classroom.",
-              answer: "a girl saying “Shhh”",
-            },
-            {
-              left: "6. Keep your classroom clean.",
-              answer: "a boy putting paper in the bin",
+              label: "a / an",
+              prompt: "Complete: ……… hour · ……… honest boy · ……… honour · ……… hat",
+              answer: "an hour · an honest boy · an honour · a hat",
             },
           ],
         },
@@ -389,12 +413,12 @@ export const GRADE_5_LESSON_1: Lesson = {
           items: [
             {
               label: "1",
-              prompt: "We / please / have / say / to / thank / and / you.",
+              prompt: "We / please / have / say / to / thank / and / you",
               answer: "We have to say please and thank you.",
             },
             {
               label: "2",
-              prompt: "don't / to / We / have / homework / at / do / school.",
+              prompt: "don't / to / We / have / homework / at / do / school",
               answer: "We don't have to do homework at school.",
             },
             {
@@ -470,14 +494,46 @@ export const GRADE_5_LESSON_1: Lesson = {
             },
             { label: "f", prompt: "We play games in the ……………….", answer: "playground" },
           ],
-          note: "The extra word from the box: none — every word in the box is used once.",
+          note: "All six words in the box are used, each one once. Note that answer c is “library” even though the sentence has “from”: we borrow books from the library.",
         },
         {
           kind: "matchingExercise",
-          title: "Vocabulary · Read and match",
-          intro: "Match the beginning of each sentence with its end.",
+          title: "Vocabulary · Read and match the rules with the pictures",
+          intro:
+            "Page 5, exercise 2. The book has six pictures in a column: a pupil raising a hand at a desk, a pupil putting paper in the bin, a mobile phone with a red line across it, a girl saying “Shhh”, a circular sign with a child running, and a boy saying “please” and “thank you”. Match each rule with its picture.",
           rightPool: [
-            "a. you have to come to class on time.",
+            "1. a pupil raising a hand at a desk",
+            "2. a pupil putting paper in the bin",
+            "3. a mobile phone with a red line across it",
+            "4. a girl saying “Shhh”",
+            "5. a circular sign with a child running",
+            "6. a boy saying “please” and “thank you”",
+          ],
+          pairs: [
+            {
+              left: "a. I have to leave my mobile phone at home.",
+              answer: "3. a mobile phone with a red line across it",
+            },
+            {
+              left: "b. I have to raise my hand before speaking.",
+              answer: "1. a pupil raising a hand at a desk",
+            },
+            { left: "c. I have to arrive on time.", answer: "5. a circular sign with a child running" },
+            { left: "d. I have to be quiet in the classroom.", answer: "4. a girl saying “Shhh”" },
+            { left: "e. I have to keep my classroom clean.", answer: "2. a pupil putting paper in the bin" },
+            {
+              left: "f. I have to say “please” and “thank you”.",
+              answer: "6. a boy saying “please” and “thank you”",
+            },
+          ],
+        },
+        {
+          kind: "matchingExercise",
+          title: "Grammar · Read and match",
+          intro:
+            "Page 6, exercise 4. Match the beginning of each sentence with its end.",
+          rightPool: [
+            "a. You have to come to class on time.",
             "b. you have to say please and thank you.",
             "c. you have to raise your hand.",
             "d. you don't have to bring a sandwich with you.",
@@ -492,31 +548,32 @@ export const GRADE_5_LESSON_1: Lesson = {
               left: "3. There's a canteen in the school,",
               answer: "d. you don't have to bring a sandwich with you.",
             },
-            { left: "4. Don't be late.", answer: "a. you have to come to class on time." },
+            { left: "4. Don't be late.", answer: "a. You have to come to class on time." },
           ],
         },
         {
           kind: "exerciseGroup",
           title: "Listening · Where are they?",
           intro:
-            "Your teacher reads five short situations. Match each name with the place he or she is in. The suggested key below is a model: if your teacher reads a different situation, any sensible place is correct.",
+            "Workbook page 6, exercise 3. The book plays five short situations and the pupils match each name with a place. The audio is not on this site, so the platform writes its own script, printed in each answer: read it, then say where the pupil is.",
           variant: "fill",
           items: [
-            { label: "1", prompt: "Nader", answer: "computer lab — he is working on a computer." },
-            { label: "2", prompt: "Majed", answer: "playground — he is playing football." },
-            { label: "3", prompt: "Maha", answer: "library — she is reading a book." },
-            { label: "4", prompt: "Dana", answer: "classroom — she is writing at her desk." },
+            { label: "1", prompt: "Nader", answer: "science lab — “I am wearing a white coat and looking at a plant.”" },
+            { label: "2", prompt: "Majed", answer: "computer lab — “I am typing on a computer.”" },
+            { label: "3", prompt: "Maha", answer: "playground — “I am running and playing with my friends.”" },
+            { label: "4", prompt: "Dana", answer: "library — “I am reading a story book quietly.”" },
             {
               label: "5",
               prompt: "Lama",
-              answer: "science lab — she is doing an experiment.",
+              answer: "classroom — “I am writing at my desk and the teacher is talking.”",
             },
           ],
         },
         {
           kind: "exerciseGroup",
-          title: "Listening · Put the stages in the right order",
-          intro: "Which stage comes first, second and third?",
+          title: "Vocabulary · Put the stages in the right order",
+          intro:
+            "Workbook page 6, exercise 5. The box gives three stages out of order — Basic, Secondary, Nursery — and the task is to put them in the order a pupil goes through them. This task has no recording: it follows the chart of Pupil's Book page 4.",
           variant: "fill",
           items: [
             { label: "1", prompt: "first stage", answer: "Nursery" },
@@ -535,7 +592,12 @@ export const GRADE_5_LESSON_1: Lesson = {
           keyWords: ["roll call", "corridor", "canteen", "uniform"],
           tasks: [
             { label: "1", prompt: "teacher have to → ?", answer: "has to" },
-            { label: "2", prompt: "and tells us → ?", answer: "tells (correct — no change)" },
+            {
+              label: "2",
+              prompt: "and tells us → ?",
+              answer:
+                "tell — after has to, both verbs stay in the base form: has to read … and tell us …",
+            },
             { label: "3", prompt: "we has to wear → ?", answer: "have to" },
             { label: "4", prompt: "have to arrives → ?", answer: "arrive" },
             { label: "5", prompt: "we have walk → ?", answer: "have to walk" },
@@ -565,7 +627,12 @@ export const GRADE_5_LESSON_1: Lesson = {
           variant: "fill",
           items: [
             { label: "1", prompt: "They don't have to ……………….", answer: "do their homework at school." },
-            { label: "2", prompt: "They ……………….", answer: "don't have to run — they can walk in the corridors." },
+            {
+              label: "2",
+              prompt: "They ………………. (a second sentence of your own, in the same pattern)",
+              answer:
+                "Model: They don't have to keep their bags in the classroom. Ameer's text gives only one clear example — homework — so the second sentence is open.",
+            },
           ],
         },
         {

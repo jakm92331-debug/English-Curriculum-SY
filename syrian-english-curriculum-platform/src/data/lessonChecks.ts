@@ -57,7 +57,7 @@ export type LessonIssue = {
 function instructionLines(block: Block): string[] {
   switch (block.kind) {
     case "exerciseGroup":
-      return [block.title, block.intro ?? "", ...block.items.map((i) => i.prompt)];
+      return [block.title, block.intro ?? "", block.note ?? "", ...block.items.map((i) => i.prompt)];
     case "sceneGrid":
       return [block.title, block.intro ?? "", ...block.exercises.map((i) => i.prompt)];
     case "wordBankExercise":
@@ -268,6 +268,92 @@ function checkBoards(lesson: Lesson, issues: LessonIssue[]) {
   }
 }
 
+/** A matching task whose right-hand pool has an item nobody uses, or an
+ *  answer that is not in the pool, cannot be marked. A listening task whose
+ *  answers come from a recording that the page does not carry cannot be
+ *  checked by the student at home. Both are "the page does not say what the
+ *  task asks" — the same failure as a missing picture. */
+function checkMatching(lesson: Lesson, issues: LessonIssue[]) {
+  for (const section of lesson.sections ?? []) {
+    for (const block of section.blocks ?? []) {
+      if (block.kind !== "matchingExercise") continue;
+
+      const at = {
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        section: section.title,
+        block: block.title,
+      };
+
+      const pool = new Set(block.rightPool);
+      block.pairs.forEach((pair, i) => {
+        if (!pool.has(pair.answer)) {
+          issues.push({
+            ...at,
+            message: `pair ${i + 1}: the answer “${pair.answer}” is not in the right-hand list`,
+          });
+        }
+      });
+
+      /* A pool may deliberately hold distractors (several tasks in the book
+       * do), so this is a note, not an error — but the intro should say so. */
+      const used = new Set(block.pairs.map((p) => p.answer));
+      const unused = block.rightPool.filter((item) => !used.has(item));
+      if (unused.length > 0 && !/distractor|extra|unused/i.test(block.intro ?? "")) {
+        issues.push({
+          ...at,
+          level: "warning",
+          message: `${unused.length} item(s) of the right-hand list are never used: ${unused.join(" · ")} — say so in the intro if they are deliberate distractors`,
+        });
+      }
+    }
+  }
+}
+
+/** A listening task must carry the words that are "heard", because the site
+ *  does not ship the book's audio. The script can be printed in the task
+ *  itself, in an intro, or in a "Listening transcript · …" block next to it
+ *  (that is the pattern Grade 8 lessons 4–5 use).
+ *
+ *  This is reported as a *warning*: it is real debt in the lessons that came
+ *  before the rule (Grade 8 lessons 1–3), and a task cannot be checked at home
+ *  until its transcript is written — but it should not stop a build. */
+function checkListening(lesson: Lesson, issues: LessonIssue[]) {
+  for (const section of lesson.sections ?? []) {
+    const blocks = section.blocks ?? [];
+    const transcript = blocks.some(
+      (b) =>
+        /transcript/i.test((b as { title?: string }).title ?? "") ||
+        (b.kind === "readingPassage" && /transcript/i.test(b.title)),
+    );
+
+    blocks.forEach((block, index) => {
+      const title = (block as { title?: string }).title ?? "";
+
+      /* Only a task whose own title says Listening is affected: a
+       * pronunciation block may mention "listen" in passing. */
+      if (!/^listening\b/i.test(title)) return;
+      if ((block as { items?: unknown[] }).items === undefined) return;
+
+      const own = instructionLines(block).join(" ");
+      const hasOwnScript = /script|“|transcript|teacher reads|your teacher reads/i.test(own);
+      const nextIsTranscript =
+        /transcript/i.test((blocks[index + 1] as { title?: string } | undefined)?.title ?? "");
+      if (hasOwnScript || transcript || nextIsTranscript) return;
+
+      issues.push({
+        level: "warning",
+        lessonId: lesson.id,
+        lessonTitle: lesson.title,
+        section: section.title,
+        block: blockTitle(block),
+        message:
+          "is a listening task and the words that are heard are nowhere on the page — print the script so the task can be checked without the audio",
+      });
+    });
+  }
+}
+
 function checkWriting(lesson: Lesson, issues: LessonIssue[]) {
   for (const section of lesson.sections ?? []) {
     for (const block of section.blocks ?? []) {
@@ -339,6 +425,8 @@ export function findLessonIssues(
   const issues: LessonIssue[] = [];
   checkPictures(lesson, issues);
   checkBoards(lesson, issues);
+  checkMatching(lesson, issues);
+  checkListening(lesson, issues);
   checkTest(lesson, issues);
   checkWriting(lesson, issues);
   checkVocabulary(lesson, issues, has);

@@ -38,7 +38,13 @@ browser console, in `npm run check:lessons`, and in CI:
    the book's charts as tables, its tasks written out as interactive blocks,
    and a writing task with model answers. Page scans of the printed book are
    not published.
-5. Every word in a **Vocabulary** list should have a spoken recording, so the
+5. A **listening** task must print the words that are heard, because the site
+   does not carry the book's audio — otherwise the task cannot be checked at
+   home. This is a *warning*: Grade 8 lessons 1–3 still need their transcripts.
+6. A **matching** task's answer must appear in its right-hand list, and any
+   deliberate distractor in that list must be announced in the intro. An
+   unused item with no explanation is a warning.
+7. Every word in a **Vocabulary** list should have a spoken recording, so the
    speaker button beside it always has sound. This rule reports a *warning*
    rather than blocking the build, so a new lesson can be published while its
    last few words are still being recorded. Today: **265 of 265 words recorded
