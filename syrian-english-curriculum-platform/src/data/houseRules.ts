@@ -1,7 +1,7 @@
 /* =========================================================================
    HOUSE RULES — the project's standing instructions, as code
    -------------------------------------------------------------------------
-   Two rules the platform must keep, on every lesson, forever:
+   Three rules the platform must keep, on every lesson, forever:
 
    1. A lesson is built like GRADE 8 LESSON 1 — never a copy of the book.
       Opening board, speaking, listening with its script, reading with its
@@ -12,6 +12,11 @@
    2. Every vocabulary word has a recording, and the recordings are in
       AMERICAN English (en-US). British spellings in the text are fine; the
       voice a student hears is American.
+
+   3. The Vocabulary and Grammar section always contains an expanded grammar
+      explanation, not only the short rule printed in the book. Every lesson
+      needs at least two detailed grammar points, each with a full explanation
+      and at least two examples.
 
    `npm run check:lessons` runs these in CI, next to the content rules of
    `lessonChecks.ts`. A build that breaks either rule cannot reach main.
@@ -130,6 +135,58 @@ export function checkDesign(lesson: Lesson): LessonIssue[] {
   return issues;
 }
 
+/** The expanded-grammar rule: every lesson teaches more than the book's box. */
+export const GRAMMAR_MIN_POINTS = 2;
+export const GRAMMAR_MIN_EXPLANATION_CHARS = 120;
+export const GRAMMAR_MIN_EXAMPLES = 2;
+
+export function checkExpandedGrammar(lesson: Lesson): LessonIssue[] {
+  const issues: LessonIssue[] = [];
+  const section = lesson.sections?.find((s) => s.key === "vocabGrammar");
+  const where = {
+    lessonId: lesson.id,
+    lessonTitle: lesson.title,
+    section: section?.title ?? "Vocabulary and Grammar",
+    block: "Grammar",
+  };
+
+  if (!section) {
+    return [
+      {
+        ...where,
+        message:
+          "has no Vocabulary and Grammar section — the expanded Grammar explanation is a standing rule",
+      },
+    ];
+  }
+
+  const grammar = section.grammar ?? [];
+  if (grammar.length < GRAMMAR_MIN_POINTS) {
+    issues.push({
+      ...where,
+      message: `has ${grammar.length} grammar point(s) — add at least ${GRAMMAR_MIN_POINTS} detailed points, not only the book's short rule`,
+    });
+  }
+
+  grammar.forEach((point, index) => {
+    const at = { ...where, block: point.title || `grammar point ${index + 1}` };
+    if (point.explanation.trim().length < GRAMMAR_MIN_EXPLANATION_CHARS) {
+      issues.push({
+        ...at,
+        message: `explanation is only ${point.explanation.trim().length} characters — expand it beyond the textbook box (at least ${GRAMMAR_MIN_EXPLANATION_CHARS})`,
+      });
+    }
+    if ((point.examples?.length ?? 0) < GRAMMAR_MIN_EXAMPLES) {
+      issues.push({
+        ...at,
+        message: `has ${point.examples?.length ?? 0} example(s) — an expanded grammar point needs at least ${GRAMMAR_MIN_EXAMPLES}`,
+      });
+    }
+  });
+
+  return issues;
+}
+
 /** The voice rule: every vocabulary word is recorded, in American English. */
 export function checkVoice(lesson: Lesson): LessonIssue[] {
   const issues: LessonIssue[] = [];
@@ -175,6 +232,7 @@ export function checkVoice(lesson: Lesson): LessonIssue[] {
 
 export type HouseRuleReport = {
   design: LessonIssue[];
+  grammar: LessonIssue[];
   voice: LessonIssue[];
   content: LessonIssue[];
 };
@@ -187,6 +245,7 @@ export function checkHouseRules(
   const lessons = grades.flatMap((g) => g.lessons);
   return {
     design: lessons.flatMap(checkDesign),
+    grammar: lessons.flatMap(checkExpandedGrammar),
     voice: lessons.flatMap(checkVoice),
     content: contentIssues,
   };

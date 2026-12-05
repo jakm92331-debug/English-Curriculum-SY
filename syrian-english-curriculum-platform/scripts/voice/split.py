@@ -243,7 +243,8 @@ if __name__ == '__main__':
     import os
     # words added after the first extract pass keep their own list
     words = {w['slug']: w for w in json.load(open('scripts/voice/words.json'))}
-    for extra in ('scripts/voice/words-4.json', 'scripts/voice/words-6.json'):
+    for extra in ('scripts/voice/words-4.json', 'scripts/voice/words-6.json',
+                  'scripts/voice/words-grade4.json'):
         if os.path.exists(extra):
             words.update({w['slug']: w for w in json.load(open(extra))})
     batches = json.load(open('scripts/voice/batches.json'))
@@ -255,6 +256,9 @@ if __name__ == '__main__':
     # Grade 5 lessons 3-4 (Unit 3 Daily Routines, Unit 4 The Five Senses)
     if os.path.exists('scripts/voice/batches-6.json'):
         batches += json.load(open('scripts/voice/batches-6.json'))
+    # Grade 4 lessons 1-3 — recorded with the selected female US voice.
+    if os.path.exists('scripts/voice/batches-7.json'):
+        batches += json.load(open('scripts/voice/batches-7.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:
@@ -264,6 +268,8 @@ if __name__ == '__main__':
         a = load(path); e = envelope(a)
         expect = b['slugs']
         segs = segments(e)
+        min_confidence = b.get('minConfidence', MIN_CONFIDENCE)
+        max_per_syllable = b.get('maxPerSyllable', 0.85)
         row = {'batch': b['batch'], 'words': len(expect), 'found': len(segs),
                'strategy': 'fixed-threshold'}
         if len(segs) != len(expect):
@@ -283,8 +289,8 @@ if __name__ == '__main__':
             # a batch of one has nothing to split, so only its length is checked;
             # single-syllable words with consonant clusters (e.g. "bland", 0.75 s) can reach ~0.85 s
             row['plausible'] = (row['voiced_s'] <= 1.5 if len(expect) == 1
-                                else all(0.06 <= v <= 0.85 for v in row['per_syllable']))
-            row['ok'] = row['plausible'] and row.get('confidence', MIN_CONFIDENCE) >= MIN_CONFIDENCE
+                                else all(0.06 <= v <= max_per_syllable for v in row['per_syllable']))
+            row['ok'] = row['plausible'] and row.get('confidence', min_confidence) >= min_confidence
         report.append(row)
         if row['ok']:
             for slug, seg in zip(expect, cut(a, segs)):

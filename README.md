@@ -21,7 +21,7 @@ npm run voice:manifest   # regenerate src/data/voiceManifest.ts after recording
 npm run build            # single-file build in dist/
 ```
 
-## The two standing rules
+## The three standing rules
 
 These come from the teacher, and every future lesson follows them:
 
@@ -31,13 +31,17 @@ These come from the teacher, and every future lesson follows them:
    the book's charts as reference tables, grammar as boards, pronunciation as
    sound boards, writing with two model answers, and a ten-question test.
    A lesson is *built* — page scans of the printed book are never published.
-2. **Record every vocabulary word, in American English.** British spellings
+2. **Always write an expanded Grammar section.** The platform must not stop at
+   the short explanation printed in the textbook. Every lesson includes at
+   least two detailed grammar points, each with a full explanation and at
+   least two examples.
+3. **Record every vocabulary word, in American English.** British spellings
    may appear in the text (`colour`, `centre`, `neighbour`), but the voice a
    student hears is `en-US`. Each clip's accent is on the record in
    `src/data/voiceLedger.ts`, and CI fails if a word has no recording, no
    ledger entry, or a non-American accent.
 
-Both are code, not advice: `src/data/houseRules.ts` and
+All three are code, not advice: `src/data/houseRules.ts` and
 `src/data/lessonChecks.ts` run in `npm run check:lessons` and in CI.
 
 ## House rules (enforced, not suggestions)
@@ -66,9 +70,10 @@ browser console, in `npm run check:lessons`, and in CI:
 7. Every word in a **Vocabulary** list should have a spoken recording, so the
    speaker button beside it always has sound. This rule reports a *warning*
    rather than blocking the build, so a new lesson can be published while its
-   last few words are still being recorded. Today: **411 of 411 words recorded
-   across grade 8 lessons 1–5 and grade 5 lessons 1–4** (396 clips — some
-   words are shared between lessons), and `check:voice` is clean.
+   last few words are still being recorded. Today: **558 of 558 vocabulary
+   entries recorded across grade 4 lessons 1–3, grade 5 lessons 1–4 and grade
+   8 lessons 1–5** (504 clips — some words are shared between lessons), and
+   `check:voice` is clean.
 
 ## Pronunciation: a real voice for every word
 
@@ -77,7 +82,7 @@ natural human recording of it — not a browser text-to-speech voice, which
 sounds robotic and mispronounces names and phrases.
 
 - Recordings live in `src/assets/audio/<slug>.mp3` (about 3 KB each, mono
-  22 kHz, **396 files ≈ 1.1 MB** in total, inlined into the single HTML file so
+  22 kHz, **504 files ≈ 2.2 MB** in total, inlined into the single HTML file so
   they work offline from GitHub Pages). `<slug>` comes from `voiceKey()` in `src/utils/voiceKey.ts`, so
   `to provide` → `provide.mp3` and `High-quality education` →
   `high-quality-education.mp3`.
@@ -117,7 +122,9 @@ changing that batch's line in `scripts/voice/ledger.mjs` and re-running it.
 
 | Grade | Book | Lessons |
 | ----- | ---- | ------- |
-| 1 – 4, 6 – 7 | Pupil's / Student's Book | awaiting content |
+| 1 – 3, 6 | Pupil's Book | awaiting content |
+| 4 | Pupil's Book | Units 1, 2, 3 (Nice to Meet You, My Family, Daily Routine) |
 | 5 | Pupil's Book | Units 1, 2, 3, 4 (rebuilt in the Grade 8 lesson design — no page scans) |
+| 7 | Student's Book | awaiting content |
 | 8 | Student's Book | Units 1, 2, 3, 4, 5 |
 | 9 | Student's Book | awaiting content |

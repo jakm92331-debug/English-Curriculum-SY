@@ -3,6 +3,9 @@ import { GRADE_8_LESSON_2 } from "./grade8Lesson2";
 import { GRADE_8_LESSON_3 } from "./grade8Lesson3";
 import { GRADE_8_LESSON_4 } from "./grade8Lesson4";
 import { GRADE_8_LESSON_5 } from "./grade8Lesson5";
+import { GRADE_4_LESSON_1 } from "./grade4Lesson1";
+import { GRADE_4_LESSON_2 } from "./grade4Lesson2";
+import { GRADE_4_LESSON_3 } from "./grade4Lesson3";
 import { GRADE_5_LESSON_1 } from "./grade5Lesson1";
 import { GRADE_5_LESSON_2 } from "./grade5Lesson2";
 import { GRADE_5_LESSON_3 } from "./grade5Lesson3";
@@ -203,6 +206,8 @@ export type Block =
       head?: string[];
       rows?: { label: string; cells: string[]; tone?: "ink" | "ochre" | "teal" | "vermilion" }[];
       columns?: ReferenceColumn[];
+      /** Optional illustration attached to a reference table. */
+      image?: LessonImage;
       note?: string;
     }
   | {
@@ -332,7 +337,12 @@ export const CURRICULUM: Grade[] = [
   { grade: 1, word: "One", bookTitle: "Pupil's Book", lessons: [] },
   { grade: 2, word: "Two", bookTitle: "Pupil's Book", lessons: [] },
   { grade: 3, word: "Three", bookTitle: "Pupil's Book", lessons: [] },
-  { grade: 4, word: "Four", bookTitle: "Pupil's Book", lessons: [] },
+  {
+    grade: 4,
+    word: "Four",
+    bookTitle: "Pupil's Book",
+    lessons: [GRADE_4_LESSON_1, GRADE_4_LESSON_2, GRADE_4_LESSON_3],
+  },
   {
     grade: 5,
     word: "Five",

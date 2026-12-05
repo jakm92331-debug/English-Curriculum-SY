@@ -538,6 +538,8 @@ function RReferenceBoard({ b }: { b: Extract<Block, { kind: "referenceBoard" }> 
         </div>
       )}
 
+      {b.image && <LessonPicture image={b.image} />}
+
       {b.columns && b.columns.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-2">
           {b.columns.map((col, i) => (
