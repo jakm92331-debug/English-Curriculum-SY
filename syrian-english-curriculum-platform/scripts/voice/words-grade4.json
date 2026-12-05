@@ -1,0 +1,697 @@
+[
+ {
+  "slug": "hello",
+  "en": "hello",
+  "syllables": 2
+ },
+ {
+  "slug": "good-morning",
+  "en": "good morning",
+  "syllables": 3
+ },
+ {
+  "slug": "nice-to-meet-you",
+  "en": "nice to meet you",
+  "syllables": 4
+ },
+ {
+  "slug": "how-are-you",
+  "en": "how are you?",
+  "syllables": 3
+ },
+ {
+  "slug": "im-fine",
+  "en": "I'm fine",
+  "syllables": 2
+ },
+ {
+  "slug": "thank-you",
+  "en": "thank you",
+  "syllables": 2
+ },
+ {
+  "slug": "and-you",
+  "en": "and you?",
+  "syllables": 2
+ },
+ {
+  "slug": "name",
+  "en": "name",
+  "syllables": 1
+ },
+ {
+  "slug": "my-name-is",
+  "en": "my name is",
+  "syllables": 3
+ },
+ {
+  "slug": "whats-your-name",
+  "en": "what's your name?",
+  "syllables": 3
+ },
+ {
+  "slug": "friend",
+  "en": "friend",
+  "syllables": 1
+ },
+ {
+  "slug": "new-student",
+  "en": "new student",
+  "syllables": 3
+ },
+ {
+  "slug": "this-is-my-friend",
+  "en": "this is my friend",
+  "syllables": 4
+ },
+ {
+  "slug": "where-are-you-from",
+  "en": "where are you from?",
+  "syllables": 4
+ },
+ {
+  "slug": "im-from",
+  "en": "I'm from",
+  "syllables": 2
+ },
+ {
+  "slug": "country",
+  "en": "country",
+  "syllables": 2
+ },
+ {
+  "slug": "syria",
+  "en": "Syria",
+  "syllables": 2
+ },
+ {
+  "slug": "lebanon",
+  "en": "Lebanon",
+  "syllables": 3
+ },
+ {
+  "slug": "jordan",
+  "en": "Jordan",
+  "syllables": 2
+ },
+ {
+  "slug": "libya",
+  "en": "Libya",
+  "syllables": 2
+ },
+ {
+  "slug": "tunisia",
+  "en": "Tunisia",
+  "syllables": 3
+ },
+ {
+  "slug": "sudan",
+  "en": "Sudan",
+  "syllables": 2
+ },
+ {
+  "slug": "palestine",
+  "en": "Palestine",
+  "syllables": 3
+ },
+ {
+  "slug": "ten-years-old",
+  "en": "ten years old",
+  "syllables": 3
+ },
+ {
+  "slug": "grade-four",
+  "en": "grade four",
+  "syllables": 2
+ },
+ {
+  "slug": "doctor",
+  "en": "doctor",
+  "syllables": 2
+ },
+ {
+  "slug": "teacher",
+  "en": "teacher",
+  "syllables": 2
+ },
+ {
+  "slug": "twins",
+  "en": "twins",
+  "syllables": 1
+ },
+ {
+  "slug": "the-same-school",
+  "en": "the same school",
+  "syllables": 3
+ },
+ {
+  "slug": "student",
+  "en": "student",
+  "syllables": 2
+ },
+ {
+  "slug": "pupil",
+  "en": "pupil",
+  "syllables": 2
+ },
+ {
+  "slug": "family",
+  "en": "family",
+  "syllables": 3
+ },
+ {
+  "slug": "father",
+  "en": "father",
+  "syllables": 2
+ },
+ {
+  "slug": "mother",
+  "en": "mother",
+  "syllables": 2
+ },
+ {
+  "slug": "brother",
+  "en": "brother",
+  "syllables": 2
+ },
+ {
+  "slug": "sister",
+  "en": "sister",
+  "syllables": 2
+ },
+ {
+  "slug": "one",
+  "en": "one",
+  "syllables": 1
+ },
+ {
+  "slug": "two",
+  "en": "two",
+  "syllables": 1
+ },
+ {
+  "slug": "three",
+  "en": "three",
+  "syllables": 1
+ },
+ {
+  "slug": "four",
+  "en": "four",
+  "syllables": 1
+ },
+ {
+  "slug": "five",
+  "en": "five",
+  "syllables": 1
+ },
+ {
+  "slug": "six",
+  "en": "six",
+  "syllables": 1
+ },
+ {
+  "slug": "seven",
+  "en": "seven",
+  "syllables": 2
+ },
+ {
+  "slug": "eight",
+  "en": "eight",
+  "syllables": 1
+ },
+ {
+  "slug": "nine",
+  "en": "nine",
+  "syllables": 1
+ },
+ {
+  "slug": "eleven",
+  "en": "eleven",
+  "syllables": 3
+ },
+ {
+  "slug": "twelve",
+  "en": "twelve",
+  "syllables": 1
+ },
+ {
+  "slug": "thirteen",
+  "en": "thirteen",
+  "syllables": 2
+ },
+ {
+  "slug": "fourteen",
+  "en": "fourteen",
+  "syllables": 2
+ },
+ {
+  "slug": "fifteen",
+  "en": "fifteen",
+  "syllables": 2
+ },
+ {
+  "slug": "sixteen",
+  "en": "sixteen",
+  "syllables": 2
+ },
+ {
+  "slug": "seventeen",
+  "en": "seventeen",
+  "syllables": 3
+ },
+ {
+  "slug": "eighteen",
+  "en": "eighteen",
+  "syllables": 2
+ },
+ {
+  "slug": "nineteen",
+  "en": "nineteen",
+  "syllables": 3
+ },
+ {
+  "slug": "twenty",
+  "en": "twenty",
+  "syllables": 2
+ },
+ {
+  "slug": "grandfather",
+  "en": "grandfather",
+  "syllables": 3
+ },
+ {
+  "slug": "grandmother",
+  "en": "grandmother",
+  "syllables": 3
+ },
+ {
+  "slug": "parents",
+  "en": "parents",
+  "syllables": 2
+ },
+ {
+  "slug": "son",
+  "en": "son",
+  "syllables": 1
+ },
+ {
+  "slug": "daughter",
+  "en": "daughter",
+  "syllables": 2
+ },
+ {
+  "slug": "children",
+  "en": "children",
+  "syllables": 2
+ },
+ {
+  "slug": "family-photo",
+  "en": "family photo",
+  "syllables": 5
+ },
+ {
+  "slug": "look-like",
+  "en": "look like",
+  "syllables": 2
+ },
+ {
+  "slug": "tall",
+  "en": "tall",
+  "syllables": 1
+ },
+ {
+  "slug": "short",
+  "en": "short",
+  "syllables": 1
+ },
+ {
+  "slug": "thin",
+  "en": "thin",
+  "syllables": 1
+ },
+ {
+  "slug": "long-hair",
+  "en": "long hair",
+  "syllables": 2
+ },
+ {
+  "slug": "short-hair",
+  "en": "short hair",
+  "syllables": 2
+ },
+ {
+  "slug": "blond-hair",
+  "en": "blond hair",
+  "syllables": 2
+ },
+ {
+  "slug": "black-hair",
+  "en": "black hair",
+  "syllables": 2
+ },
+ {
+  "slug": "brown-hair",
+  "en": "brown hair",
+  "syllables": 2
+ },
+ {
+  "slug": "white-hair",
+  "en": "white hair",
+  "syllables": 2
+ },
+ {
+  "slug": "brown-eyes",
+  "en": "brown eyes",
+  "syllables": 2
+ },
+ {
+  "slug": "green-eyes",
+  "en": "green eyes",
+  "syllables": 2
+ },
+ {
+  "slug": "blue-eyes",
+  "en": "blue eyes",
+  "syllables": 2
+ },
+ {
+  "slug": "big-eyes",
+  "en": "big eyes",
+  "syllables": 2
+ },
+ {
+  "slug": "glasses",
+  "en": "glasses",
+  "syllables": 2
+ },
+ {
+  "slug": "have-got",
+  "en": "have got",
+  "syllables": 2
+ },
+ {
+  "slug": "has-got",
+  "en": "has got",
+  "syllables": 2
+ },
+ {
+  "slug": "possessive-s",
+  "en": "possessive 's",
+  "syllables": 4
+ },
+ {
+  "slug": "lovely",
+  "en": "lovely",
+  "syllables": 3
+ },
+ {
+  "slug": "next-to",
+  "en": "next to",
+  "syllables": 2
+ },
+ {
+  "slug": "behind",
+  "en": "behind",
+  "syllables": 2
+ },
+ {
+  "slug": "carrying",
+  "en": "carrying",
+  "syllables": 2
+ },
+ {
+  "slug": "blouse",
+  "en": "blouse",
+  "syllables": 1
+ },
+ {
+  "slug": "skirt",
+  "en": "skirt",
+  "syllables": 1
+ },
+ {
+  "slug": "usually",
+  "en": "usually",
+  "syllables": 3
+ },
+ {
+  "slug": "stories",
+  "en": "stories",
+  "syllables": 1
+ },
+ {
+  "slug": "happy-family",
+  "en": "happy family",
+  "syllables": 5
+ },
+ {
+  "slug": "what-colour",
+  "en": "what colour",
+  "syllables": 3
+ },
+ {
+  "slug": "pilot",
+  "en": "pilot",
+  "syllables": 2
+ },
+ {
+  "slug": "daily-routine",
+  "en": "daily routine",
+  "syllables": 4
+ },
+ {
+  "slug": "wake-up",
+  "en": "wake up",
+  "syllables": 2
+ },
+ {
+  "slug": "get-up",
+  "en": "get up",
+  "syllables": 2
+ },
+ {
+  "slug": "wash-my-face",
+  "en": "wash my face",
+  "syllables": 3
+ },
+ {
+  "slug": "brush-my-teeth",
+  "en": "brush my teeth",
+  "syllables": 3
+ },
+ {
+  "slug": "comb-my-hair",
+  "en": "comb my hair",
+  "syllables": 3
+ },
+ {
+  "slug": "make-my-bed",
+  "en": "make my bed",
+  "syllables": 3
+ },
+ {
+  "slug": "get-dressed",
+  "en": "get dressed",
+  "syllables": 2
+ },
+ {
+  "slug": "have-breakfast",
+  "en": "have breakfast",
+  "syllables": 3
+ },
+ {
+  "slug": "make-breakfast",
+  "en": "make breakfast",
+  "syllables": 3
+ },
+ {
+  "slug": "go-to-school",
+  "en": "go to school",
+  "syllables": 3
+ },
+ {
+  "slug": "go-to-work",
+  "en": "go to work",
+  "syllables": 3
+ },
+ {
+  "slug": "do-homework",
+  "en": "do homework",
+  "syllables": 4
+ },
+ {
+  "slug": "watch-tv",
+  "en": "watch TV",
+  "syllables": 2
+ },
+ {
+  "slug": "go-to-bed",
+  "en": "go to bed",
+  "syllables": 3
+ },
+ {
+  "slug": "morning",
+  "en": "morning",
+  "syllables": 2
+ },
+ {
+  "slug": "afternoon",
+  "en": "afternoon",
+  "syllables": 3
+ },
+ {
+  "slug": "evening",
+  "en": "evening",
+  "syllables": 3
+ },
+ {
+  "slug": "always",
+  "en": "always",
+  "syllables": 2
+ },
+ {
+  "slug": "sometimes",
+  "en": "sometimes",
+  "syllables": 3
+ },
+ {
+  "slug": "never",
+  "en": "never",
+  "syllables": 2
+ },
+ {
+  "slug": "oclock",
+  "en": "o'clock",
+  "syllables": 2
+ },
+ {
+  "slug": "quarter-past",
+  "en": "quarter past",
+  "syllables": 3
+ },
+ {
+  "slug": "half-past",
+  "en": "half past",
+  "syllables": 2
+ },
+ {
+  "slug": "quarter-to",
+  "en": "quarter to",
+  "syllables": 3
+ },
+ {
+  "slug": "study",
+  "en": "study",
+  "syllables": 2
+ },
+ {
+  "slug": "finish",
+  "en": "finish",
+  "syllables": 2
+ },
+ {
+  "slug": "leave",
+  "en": "leave",
+  "syllables": 1
+ },
+ {
+  "slug": "clean",
+  "en": "clean",
+  "syllables": 1
+ },
+ {
+  "slug": "prepare",
+  "en": "prepare",
+  "syllables": 2
+ },
+ {
+  "slug": "have-lunch",
+  "en": "have lunch",
+  "syllables": 2
+ },
+ {
+  "slug": "have-dinner",
+  "en": "have dinner",
+  "syllables": 3
+ },
+ {
+  "slug": "enjoy",
+  "en": "enjoy",
+  "syllables": 2
+ },
+ {
+  "slug": "by-car",
+  "en": "by car",
+  "syllables": 2
+ },
+ {
+  "slug": "on-foot",
+  "en": "on foot",
+  "syllables": 2
+ },
+ {
+  "slug": "school-day",
+  "en": "school day",
+  "syllables": 2
+ },
+ {
+  "slug": "working-day",
+  "en": "working day",
+  "syllables": 3
+ },
+ {
+  "slug": "timetable",
+  "en": "timetable",
+  "syllables": 4
+ },
+ {
+  "slug": "time",
+  "en": "time",
+  "syllables": 1
+ },
+ {
+  "slug": "what-time",
+  "en": "what time",
+  "syllables": 2
+ },
+ {
+  "slug": "gets",
+  "en": "gets",
+  "syllables": 1
+ },
+ {
+  "slug": "goes",
+  "en": "goes",
+  "syllables": 1
+ },
+ {
+  "slug": "watches",
+  "en": "watches",
+  "syllables": 2
+ },
+ {
+  "slug": "washes",
+  "en": "washes",
+  "syllables": 2
+ },
+ {
+  "slug": "studies",
+  "en": "studies",
+  "syllables": 1
+ },
+ {
+  "slug": "makes",
+  "en": "makes",
+  "syllables": 1
+ },
+ {
+  "slug": "plays",
+  "en": "plays",
+  "syllables": 1
+ },
+ {
+  "slug": "stops",
+  "en": "stops",
+  "syllables": 1
+ }
+]

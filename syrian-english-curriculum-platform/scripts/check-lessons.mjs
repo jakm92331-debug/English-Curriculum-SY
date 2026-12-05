@@ -62,7 +62,7 @@ try {
 
   const lessons = CURRICULUM.flatMap((grade) => grade.lessons);
   const report = checkHouseRules(CURRICULUM, findCurriculumIssues(CURRICULUM));
-  const issues = [...report.design, ...report.voice, ...report.content];
+  const issues = [...report.design, ...report.grammar, ...report.voice, ...report.content];
 
   const errors = issues.filter(isError);
   const warnings = issues.filter((issue) => !isError(issue));
@@ -78,8 +78,8 @@ try {
   } else {
     console.log(
       `✓ ${lessons.length} lesson(s) checked against the house rules: each is built like Grade 8 Lesson 1, ` +
-        `pictures are present, lesson tests have 10 valid questions, writing tasks have two model answers of at least 85 words, ` +
-        `and every vocabulary word is recorded in American English (en-US).`,
+        `pictures are present, Grammar is expanded beyond the book, lesson tests have 10 valid questions, ` +
+        `writing tasks have two model answers of at least 85 words, and every vocabulary word is recorded in American English (en-US).`,
     );
   }
 } finally {
