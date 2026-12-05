@@ -241,11 +241,17 @@ def to_mp3(x, bitrate=24):
 
 if __name__ == '__main__':
     import os
+    # words added after the first extract pass keep their own list
     words = {w['slug']: w for w in json.load(open('scripts/voice/words.json'))}
+    for extra in ('scripts/voice/words-4.json',):
+        if os.path.exists(extra):
+            words.update({w['slug']: w for w in json.load(open(extra))})
     batches = json.load(open('scripts/voice/batches.json'))
     # every word added to the curriculum after the first pass, in later batches
     batches += json.load(open('scripts/voice/batches-2.json'))
     batches += json.load(open('scripts/voice/batches-3.json'))
+    # Grade 5 lessons 1-2 (Unit 1 At School, Unit 2 Family)
+    batches += json.load(open('scripts/voice/batches-4.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:

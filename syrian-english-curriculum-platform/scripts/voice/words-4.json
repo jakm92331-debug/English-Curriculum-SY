@@ -1,0 +1,312 @@
+[
+ {
+  "display": "Classroom",
+  "slug": "classroom",
+  "syllables": 2
+ },
+ {
+  "display": "Science lab",
+  "slug": "science-lab",
+  "syllables": 3
+ },
+ {
+  "display": "Computer lab",
+  "slug": "computer-lab",
+  "syllables": 4
+ },
+ {
+  "display": "Library",
+  "slug": "library",
+  "syllables": 3
+ },
+ {
+  "display": "Playground",
+  "slug": "playground",
+  "syllables": 2
+ },
+ {
+  "display": "Bathroom",
+  "slug": "bathroom",
+  "syllables": 2
+ },
+ {
+  "display": "Canteen",
+  "slug": "canteen",
+  "syllables": 2
+ },
+ {
+  "display": "Corridor",
+  "slug": "corridor",
+  "syllables": 3
+ },
+ {
+  "display": "School uniform",
+  "slug": "school-uniform",
+  "syllables": 4
+ },
+ {
+  "display": "Roll call",
+  "slug": "roll-call",
+  "syllables": 2
+ },
+ {
+  "display": "Classroom rules",
+  "slug": "classroom-rules",
+  "syllables": 4
+ },
+ {
+  "display": "Have to",
+  "slug": "have-to",
+  "syllables": 3
+ },
+ {
+  "display": "Raise your hand",
+  "slug": "raise-your-hand",
+  "syllables": 4
+ },
+ {
+  "display": "Arrive on time",
+  "slug": "arrive-on-time",
+  "syllables": 6
+ },
+ {
+  "display": "Borrow",
+  "slug": "borrow",
+  "syllables": 2
+ },
+ {
+  "display": "Be quiet",
+  "slug": "be-quiet",
+  "syllables": 2
+ },
+ {
+  "display": "Chemical experiment",
+  "slug": "chemical-experiment",
+  "syllables": 7
+ },
+ {
+  "display": "Nursery school",
+  "slug": "nursery-school",
+  "syllables": 4
+ },
+ {
+  "display": "Basic school",
+  "slug": "basic-school",
+  "syllables": 3
+ },
+ {
+  "display": "Primary school",
+  "slug": "primary-school",
+  "syllables": 4
+ },
+ {
+  "display": "Secondary school",
+  "slug": "secondary-school",
+  "syllables": 5
+ },
+ {
+  "display": "Stage",
+  "slug": "stage",
+  "syllables": 2
+ },
+ {
+  "display": "Grade",
+  "slug": "grade",
+  "syllables": 2
+ },
+ {
+  "display": "Age",
+  "slug": "age",
+  "syllables": 2
+ },
+ {
+  "display": "University",
+  "slug": "university",
+  "syllables": 5
+ },
+ {
+  "display": "Exam",
+  "slug": "exam",
+  "syllables": 2
+ },
+ {
+  "display": "Silent h",
+  "slug": "silent-h",
+  "syllables": 3
+ },
+ {
+  "display": "Hour",
+  "slug": "hour",
+  "syllables": 1
+ },
+ {
+  "display": "Family",
+  "slug": "family",
+  "syllables": 3
+ },
+ {
+  "display": "Parents",
+  "slug": "parents",
+  "syllables": 2
+ },
+ {
+  "display": "Father",
+  "slug": "father",
+  "syllables": 2
+ },
+ {
+  "display": "Mother",
+  "slug": "mother",
+  "syllables": 2
+ },
+ {
+  "display": "Brother",
+  "slug": "brother",
+  "syllables": 2
+ },
+ {
+  "display": "Sister",
+  "slug": "sister",
+  "syllables": 2
+ },
+ {
+  "display": "Son",
+  "slug": "son",
+  "syllables": 1
+ },
+ {
+  "display": "Daughter",
+  "slug": "daughter",
+  "syllables": 2
+ },
+ {
+  "display": "Children",
+  "slug": "children",
+  "syllables": 2
+ },
+ {
+  "display": "Grandfather",
+  "slug": "grandfather",
+  "syllables": 3
+ },
+ {
+  "display": "Grandmother",
+  "slug": "grandmother",
+  "syllables": 3
+ },
+ {
+  "display": "Grandparents",
+  "slug": "grandparents",
+  "syllables": 3
+ },
+ {
+  "display": "Grandson",
+  "slug": "grandson",
+  "syllables": 2
+ },
+ {
+  "display": "Granddaughter",
+  "slug": "granddaughter",
+  "syllables": 3
+ },
+ {
+  "display": "Grandchildren",
+  "slug": "grandchildren",
+  "syllables": 3
+ },
+ {
+  "display": "Uncle",
+  "slug": "uncle",
+  "syllables": 2
+ },
+ {
+  "display": "Aunt",
+  "slug": "aunt",
+  "syllables": 1
+ },
+ {
+  "display": "Cousin",
+  "slug": "cousin",
+  "syllables": 2
+ },
+ {
+  "display": "Nephew",
+  "slug": "nephew",
+  "syllables": 2
+ },
+ {
+  "display": "Niece",
+  "slug": "niece",
+  "syllables": 2
+ },
+ {
+  "display": "Husband",
+  "slug": "husband",
+  "syllables": 2
+ },
+ {
+  "display": "Wife",
+  "slug": "wife",
+  "syllables": 2
+ },
+ {
+  "display": "Only child",
+  "slug": "only-child",
+  "syllables": 3
+ },
+ {
+  "display": "Family tree",
+  "slug": "family-tree",
+  "syllables": 4
+ },
+ {
+  "display": "Family size",
+  "slug": "family-size",
+  "syllables": 5
+ },
+ {
+  "display": "Introduce",
+  "slug": "introduce",
+  "syllables": 4
+ },
+ {
+  "display": "Kind",
+  "slug": "kind",
+  "syllables": 1
+ },
+ {
+  "display": "Funny",
+  "slug": "funny",
+  "syllables": 2
+ },
+ {
+  "display": "Housework",
+  "slug": "housework",
+  "syllables": 3
+ },
+ {
+  "display": "Have got",
+  "slug": "have-got",
+  "syllables": 3
+ },
+ {
+  "display": "Pet",
+  "slug": "pet",
+  "syllables": 1
+ },
+ {
+  "display": "Possessive",
+  "slug": "possessive",
+  "syllables": 4
+ },
+ {
+  "display": "Plural",
+  "slug": "plural",
+  "syllables": 2
+ },
+ {
+  "display": "Piece",
+  "slug": "piece",
+  "syllables": 2
+ }
+]
