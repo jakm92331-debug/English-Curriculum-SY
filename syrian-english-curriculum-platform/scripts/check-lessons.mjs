@@ -25,7 +25,11 @@ const outDir = await mkdtemp(path.join(tmpdir(), "lesson-check-"));
 try {
   await build({
     absWorkingDir: root,
-    entryPoints: ["src/data/curriculum.ts", "src/data/lessonChecks.ts"],
+    entryPoints: [
+      "src/data/curriculum.ts",
+      "src/data/lessonChecks.ts",
+      "src/data/houseRules.ts",
+    ],
     /* lessonChecks imports the audio manifest through Vite's import.meta.glob */
     define: { "import.meta.glob": "__voiceGlob" },
     inject: [path.join(root, "scripts/voice/manifest-shim.js")],
@@ -50,9 +54,15 @@ try {
   const { describeIssue, findCurriculumIssues, isError } = await import(
     pathToFileURL(path.join(outDir, "lessonChecks.mjs")).href
   );
+  /* the standing instructions: the Grade 8 Lesson 1 design, and an American
+     recording for every vocabulary word */
+  const { checkHouseRules } = await import(
+    pathToFileURL(path.join(outDir, "houseRules.mjs")).href
+  );
 
   const lessons = CURRICULUM.flatMap((grade) => grade.lessons);
-  const issues = findCurriculumIssues(CURRICULUM);
+  const report = checkHouseRules(CURRICULUM, findCurriculumIssues(CURRICULUM));
+  const issues = [...report.design, ...report.voice, ...report.content];
 
   const errors = issues.filter(isError);
   const warnings = issues.filter((issue) => !isError(issue));
@@ -67,7 +77,9 @@ try {
     process.exitCode = 1;
   } else {
     console.log(
-      `✓ ${lessons.length} lesson(s) checked: pictures are present, lesson tests have 10 valid questions, and writing tasks have two model answers of at least 85 words.`,
+      `✓ ${lessons.length} lesson(s) checked against the house rules: each is built like Grade 8 Lesson 1, ` +
+        `pictures are present, lesson tests have 10 valid questions, writing tasks have two model answers of at least 85 words, ` +
+        `and every vocabulary word is recorded in American English (en-US).`,
     );
   }
 } finally {

@@ -21,6 +21,25 @@ npm run voice:manifest   # regenerate src/data/voiceManifest.ts after recording
 npm run build            # single-file build in dist/
 ```
 
+## The two standing rules
+
+These come from the teacher, and every future lesson follows them:
+
+1. **Build every lesson like Grade 8 Lesson 1.** That lesson
+   (`src/data/grade8Lesson1.ts`) is the reference: an opening board, speaking,
+   listening with its printed script, reading with its own tasks and glossary,
+   the book's charts as reference tables, grammar as boards, pronunciation as
+   sound boards, writing with two model answers, and a ten-question test.
+   A lesson is *built* — page scans of the printed book are never published.
+2. **Record every vocabulary word, in American English.** British spellings
+   may appear in the text (`colour`, `centre`, `neighbour`), but the voice a
+   student hears is `en-US`. Each clip's accent is on the record in
+   `src/data/voiceLedger.ts`, and CI fails if a word has no recording, no
+   ledger entry, or a non-American accent.
+
+Both are code, not advice: `src/data/houseRules.ts` and
+`src/data/lessonChecks.ts` run in `npm run check:lessons` and in CI.
+
 ## House rules (enforced, not suggestions)
 
 `src/data/lessonChecks.ts` holds the rules; the same function runs in the
@@ -67,6 +86,20 @@ sounds robotic and mispronounces names and phrases.
 - `src/components/SpeakButton.tsx` + `src/utils/pronunciation.ts` do the
   playing: one shared audio element, warmed on `pointerdown` so the sound
   starts on the same tap, and only one word speaking at a time.
+
+### The accent of the recordings
+
+The vocabulary is **American English**. `src/data/voiceLedger.ts` is the
+record of every clip — which batch made it, in which accent, on which date:
+
+```bash
+npm run voice:ledger     # regenerate the ledger from scripts/voice/batches*.json
+```
+
+The ledger is the only place an accent is declared; `npm run check:lessons`
+fails when a vocabulary word has a recording whose entry says anything other
+than `en-US`, or no entry at all. Re-recording a batch in a new accent means
+changing that batch's line in `scripts/voice/ledger.mjs` and re-running it.
 
 ### Adding the voice for a new lesson
 
