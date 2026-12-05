@@ -1,0 +1,151 @@
+[
+ {
+  "batch": 30,
+  "slugs": [
+   "daily-routine",
+   "get-up",
+   "wake-up",
+   "have-a-shower",
+   "get-dressed",
+   "brush-my-teeth",
+   "make-my-bed",
+   "pack-my-bag"
+  ],
+  "text": "Daily routine.\nGet up.\nWake up.\nHave a shower.\nGet dressed.\nBrush my teeth.\nMake my bed.\nPack my bag.",
+  "chars": 101
+ },
+ {
+  "batch": 31,
+  "slugs": [
+   "have-breakfast",
+   "have-lunch",
+   "have-dinner",
+   "set-the-table",
+   "cook-dinner",
+   "tidy-my-room",
+   "do-homework",
+   "chat-online"
+  ],
+  "text": "Have breakfast.\nHave lunch.\nHave dinner.\nSet the table.\nCook dinner.\nTidy my room.\nDo homework.\nChat online.",
+  "chars": 108
+ },
+ {
+  "batch": 32,
+  "slugs": [
+   "go-to-bed",
+   "on-foot",
+   "always",
+   "usually",
+   "sometimes",
+   "never",
+   "quarter-past",
+   "half-past"
+  ],
+  "text": "Go to bed.\nOn foot.\nAlways.\nUsually.\nSometimes.\nNever.\nQuarter past.\nHalf past.",
+  "chars": 79
+ },
+ {
+  "batch": 33,
+  "slugs": [
+   "quarter-to",
+   "holiday",
+   "weekend",
+   "picnic",
+   "garage",
+   "nurse",
+   "hospital",
+   "not"
+  ],
+  "text": "Quarter to.\nHoliday.\nWeekend.\nPicnic.\nGarage.\nNurse.\nHospital.\nNot.",
+  "chars": 67
+ },
+ {
+  "batch": 34,
+  "slugs": [
+   "bomb",
+   "horse",
+   "caught",
+   "five-senses",
+   "sight",
+   "hearing",
+   "smell",
+   "taste"
+  ],
+  "text": "Bomb.\nHorse.\nCaught.\nFive senses.\nSight.\nHearing.\nSmell.\nTaste.",
+  "chars": 63
+ },
+ {
+  "batch": 35,
+  "slugs": [
+   "touch",
+   "feel",
+   "see",
+   "hear",
+   "sound",
+   "look",
+   "eyes",
+   "nose"
+  ],
+  "text": "Touch.\nFeel.\nSee.\nHear.\nSound.\nLook.\nEyes.\nNose.",
+  "chars": 48
+ },
+ {
+  "batch": 36,
+  "slugs": [
+   "ears",
+   "tongue",
+   "skin",
+   "hand",
+   "sweet",
+   "sour",
+   "bitter",
+   "salty"
+  ],
+  "text": "Ears.\nTongue.\nSkin.\nHand.\nSweet.\nSour.\nBitter.\nSalty.",
+  "chars": 53
+ },
+ {
+  "batch": 37,
+  "slugs": [
+   "bland",
+   "spicy",
+   "delicious",
+   "soft",
+   "hard",
+   "hot",
+   "cold",
+   "wet"
+  ],
+  "text": "Bland.\nSpicy.\nDelicious.\nSoft.\nHard.\nHot.\nCold.\nWet.",
+  "chars": 52
+ },
+ {
+  "batch": 38,
+  "slugs": [
+   "dry",
+   "loud",
+   "quiet",
+   "bright",
+   "perfume",
+   "fur",
+   "protect",
+   "lifestyle"
+  ],
+  "text": "Dry.\nLoud.\nQuiet.\nBright.\nPerfume.\nFur.\nProtect.\nLifestyle.",
+  "chars": 59
+ },
+ {
+  "batch": 39,
+  "slugs": [
+   "sunglasses",
+   "sun-cream",
+   "shade",
+   "chemicals",
+   "fruit",
+   "building",
+   "guitar"
+  ],
+  "text": "Sunglasses.\nSun cream.\nShade.\nChemicals.\nFruit.\nBuilding.\nGuitar.",
+  "chars": 65
+ }
+]

@@ -243,7 +243,7 @@ if __name__ == '__main__':
     import os
     # words added after the first extract pass keep their own list
     words = {w['slug']: w for w in json.load(open('scripts/voice/words.json'))}
-    for extra in ('scripts/voice/words-4.json',):
+    for extra in ('scripts/voice/words-4.json', 'scripts/voice/words-6.json'):
         if os.path.exists(extra):
             words.update({w['slug']: w for w in json.load(open(extra))})
     batches = json.load(open('scripts/voice/batches.json'))
@@ -252,6 +252,9 @@ if __name__ == '__main__':
     batches += json.load(open('scripts/voice/batches-3.json'))
     # Grade 5 lessons 1-2 (Unit 1 At School, Unit 2 Family)
     batches += json.load(open('scripts/voice/batches-5.json'))
+    # Grade 5 lessons 3-4 (Unit 3 Daily Routines, Unit 4 The Five Senses)
+    if os.path.exists('scripts/voice/batches-6.json'):
+        batches += json.load(open('scripts/voice/batches-6.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:
@@ -277,9 +280,10 @@ if __name__ == '__main__':
             row['per_syllable'] = [round((seg[1] - seg[0]) * HOP / words[slug]['syllables'], 2)
                                    for slug, seg in zip(expect, segs)]
             # a clip that is far too short or too long for its syllables is a bad split;
-            # a batch of one has nothing to split, so only its length is checked
+            # a batch of one has nothing to split, so only its length is checked;
+            # single-syllable words with consonant clusters (e.g. "bland", 0.75 s) can reach ~0.85 s
             row['plausible'] = (row['voiced_s'] <= 1.5 if len(expect) == 1
-                                else all(0.06 <= v <= 0.70 for v in row['per_syllable']))
+                                else all(0.06 <= v <= 0.85 for v in row['per_syllable']))
             row['ok'] = row['plausible'] and row.get('confidence', MIN_CONFIDENCE) >= MIN_CONFIDENCE
         report.append(row)
         if row['ok']:
