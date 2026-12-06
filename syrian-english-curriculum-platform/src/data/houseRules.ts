@@ -34,8 +34,12 @@ import { voiceKey } from "../utils/voiceKey";
 /** American English is the voice of the vocabulary. */
 export const VOICE_ACCENT = "en-US" as const;
 
-/** These lessons explicitly request a feminine speaker as well as en-US. */
+/** These lessons explicitly request a feminine speaker as well as en-US
+ *  (Grade 3 Lessons 1–3 and Grade 4 Lessons 4–8). */
 const FEMALE_VOICE_LESSONS = new Set([
+  "g3-l1",
+  "g3-l2",
+  "g3-l3",
   "g4-l4",
   "g4-l5",
   "g4-l6",

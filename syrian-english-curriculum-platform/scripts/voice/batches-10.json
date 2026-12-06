@@ -1,0 +1,79 @@
+[
+ {
+  "batch": 100,
+  "slugs": [
+   "ready",
+   "excited",
+   "meet",
+   "first-day-at-school",
+   "little-brother",
+   "ball",
+   "welcome",
+   "grade",
+   "broom",
+   "zoo"
+  ],
+  "text": "Ready. Excited. Meet. First day at school. Little brother. Ball. Welcome. Grade. Broom. Zoo.",
+  "chars": 92,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 101,
+  "slugs": [
+   "twenty-one",
+   "twenty-two",
+   "twenty-three",
+   "twenty-four",
+   "twenty-five",
+   "twenty-six",
+   "twenty-seven",
+   "twenty-eight",
+   "twenty-nine",
+   "thirty"
+  ],
+  "text": "Twenty-one. Twenty-two. Twenty-three. Twenty-four. Twenty-five. Twenty-six. Twenty-seven. Twenty-eight. Twenty-nine. Thirty.",
+  "chars": 124,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 102,
+  "slugs": [
+   "lesson",
+   "subject",
+   "favourite",
+   "social-studies",
+   "crayons",
+   "today",
+   "tomorrow",
+   "mouse"
+  ],
+  "text": "Lesson. Subject. Favourite. Social studies. Crayons. Today. Tomorrow. Mouse.",
+  "chars": 76,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 103,
+  "slugs": [
+   "classroom",
+   "playground",
+   "gym",
+   "music-room",
+   "art-room",
+   "left",
+   "right",
+   "prefer",
+   "cafeteria",
+   "poster",
+   "desk",
+   "meat",
+   "eat"
+  ],
+  "text": "Classroom. Playground. Gym. Music room. Art room. Left. Right. Prefer. Cafeteria. Poster. Desk. Meat. Eat.",
+  "chars": 106,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ }
+]
