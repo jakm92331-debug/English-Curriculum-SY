@@ -246,7 +246,8 @@ if __name__ == '__main__':
     for extra in ('scripts/voice/words-4.json', 'scripts/voice/words-6.json',
                   'scripts/voice/words-grade4.json',
                   'scripts/voice/words-grade4-u4u5.json',
-                  'scripts/voice/words-grade4-u6u8.json'):
+                  'scripts/voice/words-grade4-u6u8.json',
+                  'scripts/voice/words-grade3.json'):
         if os.path.exists(extra):
             words.update({w['slug']: w for w in json.load(open(extra))})
     batches = json.load(open('scripts/voice/batches.json'))
@@ -267,6 +268,9 @@ if __name__ == '__main__':
     # Grade 4 lessons 6–8 — recorded with the selected feminine US voice.
     if os.path.exists('scripts/voice/batches-9.json'):
         batches += json.load(open('scripts/voice/batches-9.json'))
+    # Grade 3 lessons 1-3 — recorded with the selected feminine US voice.
+    if os.path.exists('scripts/voice/batches-10.json'):
+        batches += json.load(open('scripts/voice/batches-10.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:

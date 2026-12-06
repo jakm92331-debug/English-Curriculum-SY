@@ -15,6 +15,9 @@ import { GRADE_5_LESSON_1 } from "./grade5Lesson1";
 import { GRADE_5_LESSON_2 } from "./grade5Lesson2";
 import { GRADE_5_LESSON_3 } from "./grade5Lesson3";
 import { GRADE_5_LESSON_4 } from "./grade5Lesson4";
+import { GRADE_3_LESSON_1 } from "./grade3Lesson1";
+import { GRADE_3_LESSON_2 } from "./grade3Lesson2";
+import { GRADE_3_LESSON_3 } from "./grade3Lesson3";
 
 /* =========================================================================
    CURRICULUM — GRADES 1 TO 9
@@ -341,7 +344,12 @@ export function sectionTitlesFor(grade: number): { key: SectionKey; title: strin
 export const CURRICULUM: Grade[] = [
   { grade: 1, word: "One", bookTitle: "Pupil's Book", lessons: [] },
   { grade: 2, word: "Two", bookTitle: "Pupil's Book", lessons: [] },
-  { grade: 3, word: "Three", bookTitle: "Pupil's Book", lessons: [] },
+  {
+    grade: 3,
+    word: "Three",
+    bookTitle: "Pupil's Book",
+    lessons: [GRADE_3_LESSON_1, GRADE_3_LESSON_2, GRADE_3_LESSON_3],
+  },
   {
     grade: 4,
     word: "Four",
