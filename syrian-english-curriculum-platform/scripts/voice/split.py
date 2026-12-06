@@ -274,6 +274,9 @@ if __name__ == '__main__':
     # Grade 3 lessons 4-6 — recorded with the selected feminine US voice.
     if os.path.exists('scripts/voice/batches-11.json'):
         batches += json.load(open('scripts/voice/batches-11.json'))
+    # Grade 3 lessons 7-9 — recorded with the selected feminine US voice.
+    if os.path.exists('scripts/voice/batches-12.json'):
+        batches += json.load(open('scripts/voice/batches-12.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:

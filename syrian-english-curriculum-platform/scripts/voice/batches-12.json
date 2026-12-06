@@ -1,0 +1,72 @@
+[
+ {
+  "batch": 116,
+  "slugs": [
+   "tv-programme",
+   "football-match",
+   "cartoons",
+   "quiz-show",
+   "cooking-programme",
+   "animals-programme",
+   "film",
+   "tonight",
+   "start",
+   "sleep",
+   "slide"
+  ],
+  "text": "TV programme. Football match. Cartoons. Quiz show. Cooking programme. Animals programme. Film. Tonight. Start. Sleep. Slide.",
+  "chars": 124,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 117,
+  "slugs": [
+   "water-skiing",
+   "collecting-shells",
+   "playing-the-guitar",
+   "playing-the-piano",
+   "playing-chess",
+   "listening-to-music",
+   "swimming-in-the-sea",
+   "playing-basketball",
+   "playing-tennis",
+   "watching-tv",
+   "reading-books",
+   "collecting-stamps"
+  ],
+  "text": "Water skiing. Collecting shells. Playing the guitar. Playing the piano. Playing chess. Listening to music. Swimming in the sea. Playing basketball. Playing tennis. Watching TV. Reading books. Collecting stamps.",
+  "chars": 210,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 118,
+  "slugs": [
+   "crayon",
+   "crow",
+   "amusement-park",
+   "ferris-wheel",
+   "swimming-pool",
+   "bumper-cars",
+   "beach",
+   "would-like",
+   "bread",
+   "brain"
+  ],
+  "text": "Crayon. Crow. Amusement park. Ferris wheel. Swimming pool. Bumper cars. Beach. Would like. Bread. Brain.",
+  "chars": 104,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 119,
+  "slugs": [
+   "weekend"
+  ],
+  "text": "Weekend.",
+  "chars": 9,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ }
+]

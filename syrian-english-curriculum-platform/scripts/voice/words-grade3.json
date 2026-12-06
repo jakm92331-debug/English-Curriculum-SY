@@ -493,5 +493,170 @@
   "display": "Basketball",
   "slug": "basketball",
   "syllables": 3
+ },
+ {
+  "display": "TV programme",
+  "slug": "tv-programme",
+  "syllables": 4
+ },
+ {
+  "display": "Football match",
+  "slug": "football-match",
+  "syllables": 3
+ },
+ {
+  "display": "Cartoons",
+  "slug": "cartoons",
+  "syllables": 2
+ },
+ {
+  "display": "Quiz show",
+  "slug": "quiz-show",
+  "syllables": 2
+ },
+ {
+  "display": "Cooking programme",
+  "slug": "cooking-programme",
+  "syllables": 5
+ },
+ {
+  "display": "Animals programme",
+  "slug": "animals-programme",
+  "syllables": 6
+ },
+ {
+  "display": "Film",
+  "slug": "film",
+  "syllables": 1
+ },
+ {
+  "display": "Tonight",
+  "slug": "tonight",
+  "syllables": 2
+ },
+ {
+  "display": "Start",
+  "slug": "start",
+  "syllables": 1
+ },
+ {
+  "display": "Sleep",
+  "slug": "sleep",
+  "syllables": 1
+ },
+ {
+  "display": "Slide",
+  "slug": "slide",
+  "syllables": 2
+ },
+ {
+  "display": "Water skiing",
+  "slug": "water-skiing",
+  "syllables": 3
+ },
+ {
+  "display": "Collecting shells",
+  "slug": "collecting-shells",
+  "syllables": 4
+ },
+ {
+  "display": "Playing the guitar",
+  "slug": "playing-the-guitar",
+  "syllables": 4
+ },
+ {
+  "display": "Playing the piano",
+  "slug": "playing-the-piano",
+  "syllables": 4
+ },
+ {
+  "display": "Playing chess",
+  "slug": "playing-chess",
+  "syllables": 2
+ },
+ {
+  "display": "Listening to music",
+  "slug": "listening-to-music",
+  "syllables": 6
+ },
+ {
+  "display": "Swimming in the sea",
+  "slug": "swimming-in-the-sea",
+  "syllables": 5
+ },
+ {
+  "display": "Playing basketball",
+  "slug": "playing-basketball",
+  "syllables": 4
+ },
+ {
+  "display": "Playing tennis",
+  "slug": "playing-tennis",
+  "syllables": 3
+ },
+ {
+  "display": "Watching TV",
+  "slug": "watching-tv",
+  "syllables": 3
+ },
+ {
+  "display": "Reading books",
+  "slug": "reading-books",
+  "syllables": 3
+ },
+ {
+  "display": "Collecting stamps",
+  "slug": "collecting-stamps",
+  "syllables": 4
+ },
+ {
+  "display": "Crayon",
+  "slug": "crayon",
+  "syllables": 1
+ },
+ {
+  "display": "Crow",
+  "slug": "crow",
+  "syllables": 1
+ },
+ {
+  "display": "Amusement park",
+  "slug": "amusement-park",
+  "syllables": 5
+ },
+ {
+  "display": "Ferris wheel",
+  "slug": "ferris-wheel",
+  "syllables": 3
+ },
+ {
+  "display": "Swimming pool",
+  "slug": "swimming-pool",
+  "syllables": 3
+ },
+ {
+  "display": "Bumper cars",
+  "slug": "bumper-cars",
+  "syllables": 3
+ },
+ {
+  "display": "Beach",
+  "slug": "beach",
+  "syllables": 1
+ },
+ {
+  "display": "Would like",
+  "slug": "would-like",
+  "syllables": 3
+ },
+ {
+  "display": "Bread",
+  "slug": "bread",
+  "syllables": 1
+ },
+ {
+  "display": "Brain",
+  "slug": "brain",
+  "syllables": 1
  }
 ]
