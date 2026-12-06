@@ -1,6 +1,12 @@
 import type { Lesson } from "./curriculum";
 import dialogue from "../assets/g3/g3-l3-p1-dialogue.jpg";
 import stairs from "../assets/g3/g3-l3-p2-stairs.jpg";
+import schoolMap from "../assets/g3/g3-l3-p3-school-map.jpg";
+import matchCards from "../assets/g3/g3-l3-p4-match.jpg";
+import songScene from "../assets/g3/g3-l3-p5-song.jpg";
+import rooms from "../assets/g3/g3-l3-w1-rooms.jpg";
+import gymClassroom from "../assets/g3/g3-l3-w2-gym-classroom.jpg";
+import shops from "../assets/g3/g3-l3-w3-shops.jpg";
 
 /* =========================================================================
    GRADE 3 · LESSON 3 — UNIT 3 · MY LOVELY SCHOOL
@@ -8,12 +14,6 @@ import stairs from "../assets/g3/g3-l3-p2-stairs.jpg";
    Built from the supplied pages: the printed tasks are recreated as answerable
    lesson blocks, listening scripts are printed in full, and only cropped task
    illustrations are used (never a scan of a book page).
-
-   Note: five task illustrations for this lesson (the school map, the three
-   picture cards of the matching task, the song scene, the gym/classroom
-   pictures and the three shops) are still to be drawn — their tasks are
-   written out as self-contained speaking and reading blocks so nothing is
-   missing from the page meanwhile.
    ========================================================================= */
 
 export const GRADE_3_LESSON_3: Lesson = {
@@ -141,7 +141,12 @@ export const GRADE_3_LESSON_3: Lesson = {
           kind: "exerciseGroup",
           title: "Speaking · Ask and answer: our school",
           intro:
-            "Ask and answer with a partner about Joe's school tour in the comic panels above — the answers come from the dialogue. Then say the last sentences about the school places; they are the sentences of the book's matching task, so learn them by heart.",
+            "Look at the picture of the school: the music room and the gym downstairs, the posters on the wall, and the stairs up to the art room and the classroom. Ask and answer with a partner — the answers come from Joe's tour in the dialogue above.",
+          image: {
+            src: schoolMap,
+            alt: "A school interior: a music room door to the left of a gym with wall bars, colourful posters on the wall, and a staircase leading up to an art room and a classroom.",
+            caption: "Joe's school · the gym, the music room and the posters",
+          },
           variant: "qa",
           items: [
             {
@@ -164,26 +169,48 @@ export const GRADE_3_LESSON_3: Lesson = {
               prompt: "How many posters are there?",
               answer: "There are twenty posters.",
             },
+          ],
+        },
+        {
+          kind: "exerciseGroup",
+          title: "Reading · Look at the picture, read and match",
+          intro:
+            "Look at the picture with the three cards: a teacher standing between two pupils, the cafeteria, and a corridor with the gym and the music room. Read each sentence and say which card it describes.",
+          image: {
+            src: matchCards,
+            alt: "Three picture cards: a female teacher standing between a girl and a boy at a blackboard; a school cafeteria with tables and a food counter; a corridor where the gym door stands to the right of the music room door.",
+            caption: "Card 1 · Card 2 · Card 3 — which card does each sentence describe?",
+          },
+          variant: "fill",
+          items: [
             {
-              label: "5",
-              prompt: "Say where the cafeteria is.",
-              answerLabel: "Book sentence",
-              answer: "The cafeteria is downstairs.",
+              label: "1",
+              prompt: "The gym is on the right of the music room.",
+              answer: "Card 3 — the corridor with the gym and the music room",
             },
             {
-              label: "6",
-              prompt: "Say where Miss Emma is.",
-              answerLabel: "Book sentence",
-              answer: "Miss Emma is between Sarah and Tim.",
+              label: "2",
+              prompt: "The cafeteria is downstairs.",
+              answer: "Card 2 — the cafeteria with the tables and the food counter",
+            },
+            {
+              label: "3",
+              prompt: "Miss Emma is between Sarah and Tim.",
+              answer: "Card 1 — the teacher standing between the two pupils",
             },
           ],
-          note: "Use between for a person in the middle of two people, and next to for two doors beside each other.",
+          note: "Say each sentence aloud after you match it: use between for a person in the middle of two people.",
         },
         {
           kind: "exerciseGroup",
           title: "Listening · Sing: My school is fun",
           intro:
             "The full song is printed here — that is the script, so you can sing it at home. “My school is fun. We sing, we dance. We play with balls and blocks. My school is fun. We read, we count. We are going so smart. My school is fun. We play, we share. We make many friends.”",
+          image: {
+            src: songScene,
+            alt: "Happy children at school: two singing with musical notes above, a boy in a wheelchair clapping, children playing with balls and blocks, and two children reading a book at a table.",
+            caption: "My school is fun · we sing, we play, we share",
+          },
           variant: "qa",
           items: [
             {
@@ -269,6 +296,11 @@ export const GRADE_3_LESSON_3: Lesson = {
           title: "Listening · Listen and number the rooms",
           intro:
             "The picture shows a house with six rooms: a bedroom and a kitchen on the top floor; a living room, a hall with the stairs and a bathroom on the middle floor; and a playroom at the bottom. Your teacher reads this new platform script; the script is printed here so you can number the rooms at home. Script: “Number one: We cook our food in this room. It is the kitchen. Number two: I sleep in this room with my teddy bear. It is the bedroom. Number three: We sit on the sofa and watch television here. It is the living room. Number four: We run up and down here. This is the hall with the stairs. Number five: We wash our hands and face in this room. It is the bathroom. Number six: The children play with their toys and balls here. It is the playroom.” Write the number of each room.",
+          image: {
+            src: rooms,
+            alt: "A line-art cutaway house with six rooms: a bedroom and a kitchen on the top floor; a living room, a hall with the stairs and a bathroom on the middle floor; and a playroom at the bottom. Each room has an empty blue circle for numbering.",
+            caption: "Number the rooms 1–6",
+          },
           variant: "fill",
           items: [
             { label: "1", prompt: "We cook our food in this room.", answer: "Number 1 — the kitchen" },
@@ -283,7 +315,12 @@ export const GRADE_3_LESSON_3: Lesson = {
           kind: "exerciseGroup",
           title: "Reading · Look, read and write",
           intro:
-            "Sarah and Mary are talking about their school. In the book's picture, the gym door stands next to the art room door, and Mary's classroom has twelve desks. Complete the dialogue.",
+            "Sarah and Mary are talking about their school. Look at the picture: the gym door stands next to the art room door, and Mary's classroom has twelve desks. Complete the dialogue.",
+          image: {
+            src: gymClassroom,
+            alt: "Two line-art scenes: two school doors standing side by side in a corridor, and a classroom with rows of desks where pupils sit and write.",
+            caption: "The gym and the art room · Mary's classroom with twelve desks",
+          },
           variant: "fill",
           items: [
             { label: "1", prompt: "Sarah: Where is the (1) …… ?", answer: "gym" },
@@ -301,7 +338,12 @@ export const GRADE_3_LESSON_3: Lesson = {
           kind: "exerciseGroup",
           title: "Reading · Read, order then act",
           intro:
-            "Someone is asking the way to the toy shop, between the restaurant and the market. Number the lines in the order they are spoken: 1 is already given.",
+            "Look at the picture of the three shops: the restaurant, the toy shop and the market. Someone is asking the way to the toy shop. Number the lines in the order they are spoken: 1 is already given.",
+          image: {
+            src: shops,
+            alt: "Three line-art shops side by side: a restaurant with outdoor tables and people eating, a toy shop with a rocking horse and teddies in the window, and a market stall with crates of fruit and a fish display.",
+            caption: "The restaurant · the toy shop · the market",
+          },
           variant: "fill",
           items: [
             { label: "a", prompt: "“Yes, of course.”", answer: "2" },
