@@ -1,0 +1,114 @@
+[
+ {
+  "batch": 110,
+  "slugs": [
+   "hear",
+   "taste",
+   "see",
+   "smell",
+   "touch",
+   "eye",
+   "ear",
+   "nose",
+   "mouth",
+   "hand",
+   "tongue",
+   "soft",
+   "delicious",
+   "beautiful",
+   "colourful"
+  ],
+  "text": "Hear. Taste. See. Smell. Touch. Eye. Ear. Nose. Mouth. Hand. Tongue. Soft. Delicious. Beautiful. Colourful.",
+  "chars": 107,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 111,
+  "slugs": [
+   "cake",
+   "chocolate",
+   "butterfly",
+   "bird",
+   "cat",
+   "coat",
+   "goat",
+   "ten"
+  ],
+  "text": "Cake. Chocolate. Butterfly. Bird. Cat. Coat. Goat. Ten.",
+  "chars": 55,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 112,
+  "slugs": [
+   "flower",
+   "swim",
+   "sing",
+   "read",
+   "chick",
+   "often",
+   "wash-my-hands",
+   "ride-my-bike",
+   "tidy-my-bedroom",
+   "read-a-story",
+   "grass",
+   "grapes",
+   "teeth",
+   "guitar"
+  ],
+  "text": "Flower. Swim. Sing. Read. Chick. Often. Wash my hands. Ride my bike. Tidy my bedroom. Read a story. Grass. Grapes. Teeth. Guitar.",
+  "chars": 129,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 113,
+  "slugs": [
+   "thirty-one",
+   "thirty-two",
+   "thirty-three",
+   "thirty-four",
+   "thirty-five",
+   "thirty-six",
+   "thirty-seven",
+   "thirty-eight",
+   "thirty-nine",
+   "forty"
+  ],
+  "text": "Thirty-one. Thirty-two. Thirty-three. Thirty-four. Thirty-five. Thirty-six. Thirty-seven. Thirty-eight. Thirty-nine. Forty.",
+  "chars": 123,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 114,
+  "slugs": [
+   "forty-one",
+   "forty-two",
+   "forty-three",
+   "forty-four",
+   "forty-five",
+   "forty-six",
+   "forty-seven",
+   "forty-eight",
+   "forty-nine",
+   "fifty"
+  ],
+  "text": "Forty-one. Forty-two. Forty-three. Forty-four. Forty-five. Forty-six. Forty-seven. Forty-eight. Forty-nine. Fifty.",
+  "chars": 114,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 115,
+  "slugs": [
+   "basketball"
+  ],
+  "text": "Basketball.",
+  "chars": 11,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ }
+]

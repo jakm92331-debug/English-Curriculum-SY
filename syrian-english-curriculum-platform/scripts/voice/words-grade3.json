@@ -203,5 +203,295 @@
   "display": "eat",
   "slug": "eat",
   "syllables": 1
+ },
+ {
+  "display": "Hear",
+  "slug": "hear",
+  "syllables": 1
+ },
+ {
+  "display": "Taste",
+  "slug": "taste",
+  "syllables": 2
+ },
+ {
+  "display": "See",
+  "slug": "see",
+  "syllables": 1
+ },
+ {
+  "display": "Smell",
+  "slug": "smell",
+  "syllables": 1
+ },
+ {
+  "display": "Touch",
+  "slug": "touch",
+  "syllables": 1
+ },
+ {
+  "display": "Eye",
+  "slug": "eye",
+  "syllables": 1
+ },
+ {
+  "display": "Ear",
+  "slug": "ear",
+  "syllables": 1
+ },
+ {
+  "display": "Nose",
+  "slug": "nose",
+  "syllables": 2
+ },
+ {
+  "display": "Mouth",
+  "slug": "mouth",
+  "syllables": 1
+ },
+ {
+  "display": "Hand",
+  "slug": "hand",
+  "syllables": 1
+ },
+ {
+  "display": "Tongue",
+  "slug": "tongue",
+  "syllables": 2
+ },
+ {
+  "display": "Soft",
+  "slug": "soft",
+  "syllables": 1
+ },
+ {
+  "display": "Delicious",
+  "slug": "delicious",
+  "syllables": 3
+ },
+ {
+  "display": "Beautiful",
+  "slug": "beautiful",
+  "syllables": 3
+ },
+ {
+  "display": "Colourful",
+  "slug": "colourful",
+  "syllables": 3
+ },
+ {
+  "display": "Cake",
+  "slug": "cake",
+  "syllables": 2
+ },
+ {
+  "display": "Chocolate",
+  "slug": "chocolate",
+  "syllables": 4
+ },
+ {
+  "display": "Butterfly",
+  "slug": "butterfly",
+  "syllables": 3
+ },
+ {
+  "display": "Bird",
+  "slug": "bird",
+  "syllables": 1
+ },
+ {
+  "display": "Cat",
+  "slug": "cat",
+  "syllables": 1
+ },
+ {
+  "display": "Coat",
+  "slug": "coat",
+  "syllables": 1
+ },
+ {
+  "display": "Goat",
+  "slug": "goat",
+  "syllables": 1
+ },
+ {
+  "display": "Ten",
+  "slug": "ten",
+  "syllables": 1
+ },
+ {
+  "display": "Flower",
+  "slug": "flower",
+  "syllables": 2
+ },
+ {
+  "display": "Swim",
+  "slug": "swim",
+  "syllables": 1
+ },
+ {
+  "display": "Sing",
+  "slug": "sing",
+  "syllables": 1
+ },
+ {
+  "display": "Read",
+  "slug": "read",
+  "syllables": 1
+ },
+ {
+  "display": "Chick",
+  "slug": "chick",
+  "syllables": 1
+ },
+ {
+  "display": "Often",
+  "slug": "often",
+  "syllables": 2
+ },
+ {
+  "display": "Wash my hands",
+  "slug": "wash-my-hands",
+  "syllables": 3
+ },
+ {
+  "display": "Ride my bike",
+  "slug": "ride-my-bike",
+  "syllables": 5
+ },
+ {
+  "display": "Tidy my bedroom",
+  "slug": "tidy-my-bedroom",
+  "syllables": 5
+ },
+ {
+  "display": "Read a story",
+  "slug": "read-a-story",
+  "syllables": 4
+ },
+ {
+  "display": "Grass",
+  "slug": "grass",
+  "syllables": 1
+ },
+ {
+  "display": "Grapes",
+  "slug": "grapes",
+  "syllables": 2
+ },
+ {
+  "display": "Teeth",
+  "slug": "teeth",
+  "syllables": 1
+ },
+ {
+  "display": "Guitar",
+  "slug": "guitar",
+  "syllables": 2
+ },
+ {
+  "display": "thirty-one",
+  "slug": "thirty-one",
+  "syllables": 4
+ },
+ {
+  "display": "thirty-two",
+  "slug": "thirty-two",
+  "syllables": 3
+ },
+ {
+  "display": "thirty-three",
+  "slug": "thirty-three",
+  "syllables": 3
+ },
+ {
+  "display": "thirty-four",
+  "slug": "thirty-four",
+  "syllables": 3
+ },
+ {
+  "display": "thirty-five",
+  "slug": "thirty-five",
+  "syllables": 4
+ },
+ {
+  "display": "thirty-six",
+  "slug": "thirty-six",
+  "syllables": 3
+ },
+ {
+  "display": "thirty-seven",
+  "slug": "thirty-seven",
+  "syllables": 4
+ },
+ {
+  "display": "thirty-eight",
+  "slug": "thirty-eight",
+  "syllables": 3
+ },
+ {
+  "display": "thirty-nine",
+  "slug": "thirty-nine",
+  "syllables": 4
+ },
+ {
+  "display": "forty",
+  "slug": "forty",
+  "syllables": 2
+ },
+ {
+  "display": "forty-one",
+  "slug": "forty-one",
+  "syllables": 4
+ },
+ {
+  "display": "forty-two",
+  "slug": "forty-two",
+  "syllables": 3
+ },
+ {
+  "display": "forty-three",
+  "slug": "forty-three",
+  "syllables": 3
+ },
+ {
+  "display": "forty-four",
+  "slug": "forty-four",
+  "syllables": 3
+ },
+ {
+  "display": "forty-five",
+  "slug": "forty-five",
+  "syllables": 4
+ },
+ {
+  "display": "forty-six",
+  "slug": "forty-six",
+  "syllables": 3
+ },
+ {
+  "display": "forty-seven",
+  "slug": "forty-seven",
+  "syllables": 4
+ },
+ {
+  "display": "forty-eight",
+  "slug": "forty-eight",
+  "syllables": 3
+ },
+ {
+  "display": "forty-nine",
+  "slug": "forty-nine",
+  "syllables": 4
+ },
+ {
+  "display": "fifty",
+  "slug": "fifty",
+  "syllables": 2
+ },
+ {
+  "display": "Basketball",
+  "slug": "basketball",
+  "syllables": 3
  }
 ]
