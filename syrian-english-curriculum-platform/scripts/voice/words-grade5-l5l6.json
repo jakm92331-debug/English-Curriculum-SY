@@ -1,0 +1,362 @@
+[
+ {
+  "display": "clothes",
+  "slug": "clothes",
+  "syllables": 2
+ },
+ {
+  "display": "to wear",
+  "slug": "wear",
+  "syllables": 2
+ },
+ {
+  "display": "to put on",
+  "slug": "put-on",
+  "syllables": 3
+ },
+ {
+  "display": "to take off",
+  "slug": "take-off",
+  "syllables": 4
+ },
+ {
+  "display": "to try on",
+  "slug": "try-on",
+  "syllables": 3
+ },
+ {
+  "display": "pyjamas",
+  "slug": "pyjamas",
+  "syllables": 3
+ },
+ {
+  "display": "gloves",
+  "slug": "gloves",
+  "syllables": 2
+ },
+ {
+  "display": "sweater",
+  "slug": "sweater",
+  "syllables": 2
+ },
+ {
+  "display": "dress",
+  "slug": "dress",
+  "syllables": 1
+ },
+ {
+  "display": "socks",
+  "slug": "socks",
+  "syllables": 1
+ },
+ {
+  "display": "shoes",
+  "slug": "shoes",
+  "syllables": 1
+ },
+ {
+  "display": "T-shirt",
+  "slug": "t-shirt",
+  "syllables": 2
+ },
+ {
+  "display": "trousers",
+  "slug": "trousers",
+  "syllables": 2
+ },
+ {
+  "display": "trainers",
+  "slug": "trainers",
+  "syllables": 2
+ },
+ {
+  "display": "shorts",
+  "slug": "shorts",
+  "syllables": 1
+ },
+ {
+  "display": "scarf",
+  "slug": "scarf",
+  "syllables": 1
+ },
+ {
+  "display": "jacket",
+  "slug": "jacket",
+  "syllables": 2
+ },
+ {
+  "display": "shirt",
+  "slug": "shirt",
+  "syllables": 1
+ },
+ {
+  "display": "jeans",
+  "slug": "jeans",
+  "syllables": 1
+ },
+ {
+  "display": "sandals",
+  "slug": "sandals",
+  "syllables": 2
+ },
+ {
+  "display": "hat",
+  "slug": "hat",
+  "syllables": 1
+ },
+ {
+  "display": "umbrella",
+  "slug": "umbrella",
+  "syllables": 3
+ },
+ {
+  "display": "floral",
+  "slug": "floral",
+  "syllables": 2
+ },
+ {
+  "display": "striped",
+  "slug": "striped",
+  "syllables": 2
+ },
+ {
+  "display": "dotted",
+  "slug": "dotted",
+  "syllables": 2
+ },
+ {
+  "display": "plain",
+  "slug": "plain",
+  "syllables": 1
+ },
+ {
+  "display": "salesman",
+  "slug": "salesman",
+  "syllables": 3
+ },
+ {
+  "display": "customer",
+  "slug": "customer",
+  "syllables": 3
+ },
+ {
+  "display": "size",
+  "slug": "size",
+  "syllables": 2
+ },
+ {
+  "display": "fitting room",
+  "slug": "fitting-room",
+  "syllables": 3
+ },
+ {
+  "display": "cheap",
+  "slug": "cheap",
+  "syllables": 1
+ },
+ {
+  "display": "expensive",
+  "slug": "expensive",
+  "syllables": 4
+ },
+ {
+  "display": "price",
+  "slug": "price",
+  "syllables": 2
+ },
+ {
+  "display": "winter",
+  "slug": "winter",
+  "syllables": 2
+ },
+ {
+  "display": "summer",
+  "slug": "summer",
+  "syllables": 2
+ },
+ {
+  "display": "warm",
+  "slug": "warm",
+  "syllables": 1
+ },
+ {
+  "display": "healthy",
+  "slug": "healthy",
+  "syllables": 2
+ },
+ {
+  "display": "lifestyle",
+  "slug": "lifestyle",
+  "syllables": 4
+ },
+ {
+  "display": "to exercise",
+  "slug": "exercise",
+  "syllables": 5
+ },
+ {
+  "display": "energy",
+  "slug": "energy",
+  "syllables": 3
+ },
+ {
+  "display": "diet",
+  "slug": "diet",
+  "syllables": 1
+ },
+ {
+  "display": "food",
+  "slug": "food",
+  "syllables": 1
+ },
+ {
+  "display": "fruit",
+  "slug": "fruit",
+  "syllables": 1
+ },
+ {
+  "display": "vegetables",
+  "slug": "vegetables",
+  "syllables": 4
+ },
+ {
+  "display": "grains",
+  "slug": "grains",
+  "syllables": 1
+ },
+ {
+  "display": "dairy",
+  "slug": "dairy",
+  "syllables": 2
+ },
+ {
+  "display": "fish",
+  "slug": "fish",
+  "syllables": 1
+ },
+ {
+  "display": "vitamins",
+  "slug": "vitamins",
+  "syllables": 3
+ },
+ {
+  "display": "fat",
+  "slug": "fat",
+  "syllables": 1
+ },
+ {
+  "display": "sweets",
+  "slug": "sweets",
+  "syllables": 1
+ },
+ {
+  "display": "water",
+  "slug": "water",
+  "syllables": 2
+ },
+ {
+  "display": "breakfast",
+  "slug": "breakfast",
+  "syllables": 2
+ },
+ {
+  "display": "lunch",
+  "slug": "lunch",
+  "syllables": 1
+ },
+ {
+  "display": "dinner",
+  "slug": "dinner",
+  "syllables": 2
+ },
+ {
+  "display": "meal",
+  "slug": "meal",
+  "syllables": 1
+ },
+ {
+  "display": "fast food",
+  "slug": "fast-food",
+  "syllables": 2
+ },
+ {
+  "display": "to improve",
+  "slug": "improve",
+  "syllables": 4
+ },
+ {
+  "display": "to stay active",
+  "slug": "stay-active",
+  "syllables": 5
+ },
+ {
+  "display": "bones",
+  "slug": "bones",
+  "syllables": 2
+ },
+ {
+  "display": "heart",
+  "slug": "heart",
+  "syllables": 1
+ },
+ {
+  "display": "fresh air",
+  "slug": "fresh-air",
+  "syllables": 2
+ },
+ {
+  "display": "advice",
+  "slug": "advice",
+  "syllables": 3
+ },
+ {
+  "display": "should",
+  "slug": "should",
+  "syllables": 1
+ },
+ {
+  "display": "shouldn't",
+  "slug": "shouldnt",
+  "syllables": 2
+ },
+ {
+  "display": "Why don't you",
+  "slug": "why-dont-you",
+  "syllables": 4
+ },
+ {
+  "display": "get enough sleep",
+  "slug": "get-enough-sleep",
+  "syllables": 4
+ },
+ {
+  "display": "be active",
+  "slug": "be-active",
+  "syllables": 4
+ },
+ {
+  "display": "to walk",
+  "slug": "walk",
+  "syllables": 2
+ },
+ {
+  "display": "bicycle",
+  "slug": "bicycle",
+  "syllables": 3
+ },
+ {
+  "display": "together",
+  "slug": "together",
+  "syllables": 3
+ },
+ {
+  "display": "to relax",
+  "slug": "relax",
+  "syllables": 3
+ },
+ {
+  "display": "sunglasses",
+  "slug": "sunglasses",
+  "syllables": 3
+ }
+]

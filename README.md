@@ -42,8 +42,8 @@ These come from the teacher, and every future lesson follows them:
    student hears is `en-US`. Each clip's accent is on the record in
    `src/data/voiceLedger.ts`, and CI fails if a word has no recording, no
    ledger entry, or a non-American accent. When a lesson requests a particular
-   voice gender, record it in the ledger and enforce it too; Grade 3 Lessons 1–9
-   and Grade 4 Lessons 4–8 use a feminine `en-US` voice.
+   voice gender, record it in the ledger and enforce it too; Grade 3 Lessons 1–9,
+   Grade 4 Lessons 4–8 and Grade 5 Lessons 5–6 use a feminine `en-US` voice.
 
 All three are code, not advice: `src/data/houseRules.ts` and
 `src/data/lessonChecks.ts` run in `npm run check:lessons` and in CI.
