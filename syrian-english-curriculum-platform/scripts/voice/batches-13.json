@@ -1,0 +1,147 @@
+[
+ {
+  "batch": 200,
+  "slugs": [
+   "clothes",
+   "wear",
+   "put-on",
+   "take-off",
+   "try-on",
+   "pyjamas",
+   "gloves",
+   "sweater",
+   "dress"
+  ],
+  "text": "Clothes.\nTo wear.\nTo put on.\nTo take off.\nTo try on.\nPyjamas.\nGloves.\nSweater.\nDress.",
+  "chars": 85,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0,
+  "note": "Recorded as individual clips (one generation per word), not split from a raw take."
+ },
+ {
+  "batch": 201,
+  "slugs": [
+   "socks",
+   "shoes",
+   "t-shirt",
+   "trousers",
+   "trainers",
+   "shorts",
+   "scarf",
+   "jacket",
+   "shirt"
+  ],
+  "text": "Socks.\nShoes.\nT-shirt.\nTrousers.\nTrainers.\nShorts.\nScarf.\nJacket.\nShirt.",
+  "chars": 72,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 202,
+  "slugs": [
+   "jeans",
+   "sandals",
+   "hat",
+   "umbrella",
+   "floral",
+   "striped",
+   "dotted",
+   "plain",
+   "salesman"
+  ],
+  "text": "Jeans.\nSandals.\nHat.\nUmbrella.\nFloral.\nStriped.\nDotted.\nPlain.\nSalesman.",
+  "chars": 72,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 203,
+  "slugs": [
+   "customer",
+   "size",
+   "fitting-room",
+   "cheap",
+   "expensive",
+   "price",
+   "winter",
+   "summer",
+   "warm"
+  ],
+  "text": "Customer.\nSize.\nFitting room.\nCheap.\nExpensive.\nPrice.\nWinter.\nSummer.\nWarm.",
+  "chars": 76,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 204,
+  "slugs": [
+   "healthy",
+   "lifestyle",
+   "exercise",
+   "energy",
+   "diet",
+   "food",
+   "fruit",
+   "vegetables",
+   "grains"
+  ],
+  "text": "Healthy.\nLifestyle.\nTo exercise.\nEnergy.\nDiet.\nFood.\nFruit.\nVegetables.\nGrains.",
+  "chars": 79,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 205,
+  "slugs": [
+   "dairy",
+   "fish",
+   "vitamins",
+   "fat",
+   "sweets",
+   "water",
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "text": "Dairy.\nFish.\nVitamins.\nFat.\nSweets.\nWater.\nBreakfast.\nLunch.\nDinner.",
+  "chars": 68,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 206,
+  "slugs": [
+   "meal",
+   "fast-food",
+   "improve",
+   "stay-active",
+   "bones",
+   "heart",
+   "fresh-air",
+   "advice",
+   "should"
+  ],
+  "text": "Meal.\nFast food.\nTo improve.\nTo stay active.\nBones.\nHeart.\nFresh air.\nAdvice.\nShould.",
+  "chars": 85,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 207,
+  "slugs": [
+   "shouldnt",
+   "why-dont-you",
+   "get-enough-sleep",
+   "be-active",
+   "walk",
+   "bicycle",
+   "together",
+   "relax",
+   "sunglasses"
+  ],
+  "text": "Shouldn't.\nWhy don't you?\nGet enough sleep.\nBe active.\nTo walk.\nBicycle.\nTogether.\nTo relax.\nSunglasses.",
+  "chars": 104,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ }
+]
