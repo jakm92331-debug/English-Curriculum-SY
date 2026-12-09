@@ -30,6 +30,7 @@ const BATCHES = [
   { file: "batches-11.json", key: "g3-2026-12-2", voice: "female curriculum voice (US)", accent: "en-US", gender: "feminine", recordedAt: "2026-12-06", pipeline: "scripts/voice/batches-11.json" },
   { file: "batches-12.json", key: "g3-2026-12-3", voice: "female curriculum voice (US)", accent: "en-US", gender: "feminine", recordedAt: "2026-12-06", pipeline: "scripts/voice/batches-12.json" },
   { file: "batches-13.json", key: "g5-l5u6-2026-12", voice: "female curriculum voice (US)", accent: "en-US", gender: "feminine", recordedAt: "2026-12-07", pipeline: "scripts/voice/batches-13.json" },
+  { file: "batches-14.json", key: "g8-l6-2026-12", voice: "female curriculum voice (US)", accent: "en-US", gender: "feminine", recordedAt: "2026-12-07", pipeline: "scripts/voice/batches-14.json" },
 ];
 
 const entries = new Map();
