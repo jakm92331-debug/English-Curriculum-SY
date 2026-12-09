@@ -35,7 +35,8 @@ import { voiceKey } from "../utils/voiceKey";
 export const VOICE_ACCENT = "en-US" as const;
 
 /** These lessons explicitly request a feminine speaker as well as en-US
- *  (Grade 3 Lessons 1–9, Grade 4 Lessons 4–8 and Grade 5 Lessons 5–6). */
+ *  (Grade 3 Lessons 1–9, Grade 4 Lessons 4–8, Grade 5 Lessons 5–6 and
+ *  Grade 8 Lesson 6). */
 const FEMALE_VOICE_LESSONS = new Set([
   "g3-l1",
   "g3-l2",
@@ -53,6 +54,7 @@ const FEMALE_VOICE_LESSONS = new Set([
   "g4-l8",
   "g5-l5",
   "g5-l6",
+  "g8-l6",
 ]);
 
 /** The block kinds that make a lesson follow the Grade 8 Lesson 1 design. */

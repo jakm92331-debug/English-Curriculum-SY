@@ -1,0 +1,146 @@
+[
+ {
+  "batch": 210,
+  "slugs": [
+   "dream",
+   "reality",
+   "come-true",
+   "convenient",
+   "unique",
+   "trade",
+   "humble",
+   "online-shopping",
+   "founder"
+  ],
+  "text": "Dream.\nReality.\nTo come true.\nConvenient.\nUnique.\nTrade.\nHumble.\nOnline shopping.\nFounder.",
+  "chars": 90,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 211,
+  "slugs": [
+   "character",
+   "personality",
+   "business-strategy",
+   "industrialist",
+   "expert",
+   "industry",
+   "take-a-risk",
+   "start-up-a-business",
+   "brilliant"
+  ],
+  "text": "Character.\nPersonality.\nBusiness strategy.\nIndustrialist.\nExpert.\nIndustry.\nTo take a risk.\nTo start up a business.\nBrilliant.",
+  "chars": 126,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 212,
+  "slugs": [
+   "certain",
+   "successful",
+   "question-word",
+   "object",
+   "memory",
+   "muscle",
+   "oxygen",
+   "weight",
+   "remember"
+  ],
+  "text": "Certain.\nSuccessful.\nQuestion word.\nObject.\nMemory.\nMuscle.\nOxygen.\nWeight.\nTo remember.",
+  "chars": 88,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 213,
+  "slugs": [
+   "forget",
+   "decode",
+   "message",
+   "social-media",
+   "platform",
+   "communicate",
+   "population",
+   "worldwide",
+   "format"
+  ],
+  "text": "To forget.\nTo decode.\nMessage.\nSocial media.\nPlatform.\nTo communicate.\nPopulation.\nWorldwide.\nFormat.",
+  "chars": 101,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 214,
+  "slugs": [
+   "account",
+   "expand",
+   "application",
+   "subscriber",
+   "upload",
+   "comment",
+   "share",
+   "feature",
+   "standalone"
+  ],
+  "text": "Account.\nTo expand.\nApplication.\nSubscriber.\nTo upload.\nTo comment.\nTo share.\nFeature.\nStandalone.",
+  "chars": 98,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 215,
+  "slugs": [
+   "advertise",
+   "newsletter",
+   "channel",
+   "camp",
+   "minibus",
+   "tent",
+   "campfire",
+   "barbecue",
+   "leader"
+  ],
+  "text": "To advertise.\nNewsletter.\nChannel.\nCamp.\nMinibus.\nTent.\nCampfire.\nBarbecue.\nLeader.",
+  "chars": 83,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 216,
+  "slugs": [
+   "lake",
+   "horse-riding",
+   "cookery",
+   "achievement",
+   "surname",
+   "dormitory",
+   "launch",
+   "wealthy",
+   "festival"
+  ],
+  "text": "Lake.\nHorse-riding.\nCookery.\nAchievement.\nSurname.\nDormitory.\nTo launch.\nWealthy.\nFestival.",
+  "chars": 91,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ },
+ {
+  "batch": 217,
+  "slugs": [
+   "balloon",
+   "umbrella-canopy",
+   "lantern",
+   "triumph",
+   "parade",
+   "inspiration",
+   "ceremony",
+   "tradition",
+   "generation"
+  ],
+  "text": "Balloon.\nUmbrella canopy.\nLantern.\nTriumph.\nParade.\nInspiration.\nCeremony.\nTradition.\nGeneration.",
+  "chars": 97,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1.0
+ }
+]

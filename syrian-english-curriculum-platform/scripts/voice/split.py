@@ -248,7 +248,8 @@ if __name__ == '__main__':
                   'scripts/voice/words-grade4-u4u5.json',
                   'scripts/voice/words-grade4-u6u8.json',
                   'scripts/voice/words-grade3.json',
-                  'scripts/voice/words-grade5-l5l6.json'):
+                  'scripts/voice/words-grade5-l5l6.json',
+                  'scripts/voice/words-grade8-l6.json'):
         if os.path.exists(extra):
             words.update({w['slug']: w for w in json.load(open(extra))})
     batches = json.load(open('scripts/voice/batches.json'))
@@ -283,6 +284,10 @@ if __name__ == '__main__':
     # clip by clip; batches 101-107 are raw takes in .cache/voice-raw/.
     if os.path.exists('scripts/voice/batches-13.json'):
         batches += json.load(open('scripts/voice/batches-13.json'))
+    # Grade 8 lesson 6 (Unit 6 Dream and Reality) — recorded with the
+    # selected feminine US voice (raw takes b210-b217 in .cache/voice-raw/).
+    if os.path.exists('scripts/voice/batches-14.json'):
+        batches += json.load(open('scripts/voice/batches-14.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:
