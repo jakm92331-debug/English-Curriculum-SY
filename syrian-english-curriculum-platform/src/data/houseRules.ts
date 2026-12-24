@@ -54,6 +54,9 @@ const FEMALE_VOICE_LESSONS = new Set([
   "g4-l8",
   "g5-l5",
   "g5-l6",
+  "g5-l7",
+  "g5-l8",
+  "g5-l9",
   "g8-l6",
 ]);
 
