@@ -1,0 +1,172 @@
+[
+ {
+  "batch": 220,
+  "slugs": [
+   "cooking",
+   "take-photographs",
+   "playing-football",
+   "doing-karate",
+   "reading",
+   "adventure-stories",
+   "help",
+   "rice",
+   "chicken",
+   "pizza"
+  ],
+  "text": "Cooking.\nTo take photographs.\nPlaying football.\nDoing karate.\nReading.\nAdventure stories.\nTo help.\nRice.\nChicken.\nPizza.",
+  "chars": 120,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 221,
+  "slugs": [
+   "can",
+   "cant",
+   "ride-a-bike",
+   "go-shopping",
+   "climb",
+   "clever",
+   "invention",
+   "inventor",
+   "invent",
+   "discover"
+  ],
+  "text": "Can.\nCan't.\nTo ride a bike.\nTo go shopping.\nTo climb.\nClever.\nInvention.\nInventor.\nTo invent.\nTo discover.",
+  "chars": 106,
+  "minConfidence": 0.02,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 222,
+  "slugs": [
+   "discovery",
+   "light-bulb",
+   "television",
+   "vaccination",
+   "wi-fi",
+   "radium",
+   "century",
+   "cloth",
+   "carry",
+   "telephone"
+  ],
+  "text": "Discovery.\nLight bulb.\nTelevision.\nVaccination.\nWi-Fi.\nRadium.\nCentury.\nCloth.\nTo carry.\nTelephone.",
+  "chars": 99,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 223,
+  "slugs": [
+   "solar-energy",
+   "actress",
+   "technology",
+   "internet",
+   "information",
+   "design",
+   "machine",
+   "succeed",
+   "in-the-past",
+   "at-first"
+  ],
+  "text": "Solar energy.\nActress.\nTechnology.\nInternet.\nInformation.\nTo design.\nMachine.\nTo succeed.\nIn the past.\nAt first.",
+  "chars": 112,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 224,
+  "slugs": [
+   "king",
+   "rich",
+   "fear",
+   "understand",
+   "solve",
+   "problem",
+   "musician",
+   "piano",
+   "violin",
+   "tambourine"
+  ],
+  "text": "King.\nRich.\nTo fear.\nTo understand.\nTo solve.\nProblem.\nMusician.\nPiano.\nViolin.\nTambourine.",
+  "chars": 91,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 225,
+  "slugs": [
+   "flute",
+   "keyboard",
+   "drum",
+   "harp",
+   "oud",
+   "band",
+   "concert",
+   "audience",
+   "song",
+   "play"
+  ],
+  "text": "Flute.\nKeyboard.\nDrum.\nHarp.\nOud.\nBand.\nConcert.\nAudience.\nSong.\nTo play.",
+  "chars": 73,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 226,
+  "slugs": [
+   "clap",
+   "pop",
+   "jazz",
+   "classical",
+   "talented",
+   "compose",
+   "write-a-song",
+   "voice",
+   "practise",
+   "cheer"
+  ],
+  "text": "To clap.\nPop.\nJazz.\nClassical.\nTalented.\nTo compose.\nTo write a song.\nVoice.\nTo practise.\nTo cheer.",
+  "chars": 99,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 227,
+  "slugs": [
+   "be-good-at",
+   "be-interested-in",
+   "going-to",
+   "visit",
+   "ticket",
+   "club"
+  ],
+  "text": "To be good at.\nTo be interested in.\nGoing to.\nTo visit.\nTicket.\nClub.",
+  "chars": 69,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Recorded as raw takes and split with scripts/voice/split.py (feminine US voice)."
+ },
+ {
+  "batch": 228,
+  "slugs": [
+   "stage",
+   "shade",
+   "ancient",
+   "provide"
+  ],
+  "text": "Stage.\nShade.\nAncient.\nTo provide.",
+  "chars": 41,
+  "minConfidence": 0.05,
+  "maxPerSyllable": 1,
+  "note": "Re-recorded with the selected feminine US voice (words shared with other lessons)."
+ }
+]

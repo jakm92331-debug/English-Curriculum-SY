@@ -1,0 +1,382 @@
+[
+ {
+  "display": "cooking",
+  "slug": "cooking",
+  "syllables": 2
+ },
+ {
+  "display": "to take photographs",
+  "slug": "take-photographs",
+  "syllables": 6
+ },
+ {
+  "display": "playing football",
+  "slug": "playing-football",
+  "syllables": 3
+ },
+ {
+  "display": "doing karate",
+  "slug": "doing-karate",
+  "syllables": 4
+ },
+ {
+  "display": "reading",
+  "slug": "reading",
+  "syllables": 2
+ },
+ {
+  "display": "adventure stories",
+  "slug": "adventure-stories",
+  "syllables": 6
+ },
+ {
+  "display": "to help",
+  "slug": "help",
+  "syllables": 2
+ },
+ {
+  "display": "rice",
+  "slug": "rice",
+  "syllables": 2
+ },
+ {
+  "display": "chicken",
+  "slug": "chicken",
+  "syllables": 2
+ },
+ {
+  "display": "pizza",
+  "slug": "pizza",
+  "syllables": 2
+ },
+ {
+  "display": "can",
+  "slug": "can",
+  "syllables": 1
+ },
+ {
+  "display": "can't",
+  "slug": "cant",
+  "syllables": 2
+ },
+ {
+  "display": "to ride a bike",
+  "slug": "ride-a-bike",
+  "syllables": 6
+ },
+ {
+  "display": "to go shopping",
+  "slug": "go-shopping",
+  "syllables": 4
+ },
+ {
+  "display": "to climb",
+  "slug": "climb",
+  "syllables": 2
+ },
+ {
+  "display": "clever",
+  "slug": "clever",
+  "syllables": 2
+ },
+ {
+  "display": "invention",
+  "slug": "invention",
+  "syllables": 3
+ },
+ {
+  "display": "inventor",
+  "slug": "inventor",
+  "syllables": 3
+ },
+ {
+  "display": "to invent",
+  "slug": "invent",
+  "syllables": 3
+ },
+ {
+  "display": "to discover",
+  "slug": "discover",
+  "syllables": 4
+ },
+ {
+  "display": "discovery",
+  "slug": "discovery",
+  "syllables": 4
+ },
+ {
+  "display": "light bulb",
+  "slug": "light-bulb",
+  "syllables": 2
+ },
+ {
+  "display": "television",
+  "slug": "television",
+  "syllables": 4
+ },
+ {
+  "display": "vaccination",
+  "slug": "vaccination",
+  "syllables": 4
+ },
+ {
+  "display": "Wi-Fi",
+  "slug": "wi-fi",
+  "syllables": 2
+ },
+ {
+  "display": "radium",
+  "slug": "radium",
+  "syllables": 2
+ },
+ {
+  "display": "century",
+  "slug": "century",
+  "syllables": 3
+ },
+ {
+  "display": "cloth",
+  "slug": "cloth",
+  "syllables": 1
+ },
+ {
+  "display": "to carry",
+  "slug": "carry",
+  "syllables": 3
+ },
+ {
+  "display": "telephone",
+  "slug": "telephone",
+  "syllables": 4
+ },
+ {
+  "display": "solar energy",
+  "slug": "solar-energy",
+  "syllables": 5
+ },
+ {
+  "display": "actress",
+  "slug": "actress",
+  "syllables": 2
+ },
+ {
+  "display": "technology",
+  "slug": "technology",
+  "syllables": 4
+ },
+ {
+  "display": "Internet",
+  "slug": "internet",
+  "syllables": 3
+ },
+ {
+  "display": "information",
+  "slug": "information",
+  "syllables": 4
+ },
+ {
+  "display": "to design",
+  "slug": "design",
+  "syllables": 3
+ },
+ {
+  "display": "machine",
+  "slug": "machine",
+  "syllables": 3
+ },
+ {
+  "display": "to succeed",
+  "slug": "succeed",
+  "syllables": 3
+ },
+ {
+  "display": "in the past",
+  "slug": "in-the-past",
+  "syllables": 3
+ },
+ {
+  "display": "at first",
+  "slug": "at-first",
+  "syllables": 2
+ },
+ {
+  "display": "king",
+  "slug": "king",
+  "syllables": 1
+ },
+ {
+  "display": "rich",
+  "slug": "rich",
+  "syllables": 1
+ },
+ {
+  "display": "to fear",
+  "slug": "fear",
+  "syllables": 2
+ },
+ {
+  "display": "to understand",
+  "slug": "understand",
+  "syllables": 4
+ },
+ {
+  "display": "to solve",
+  "slug": "solve",
+  "syllables": 3
+ },
+ {
+  "display": "problem",
+  "slug": "problem",
+  "syllables": 2
+ },
+ {
+  "display": "musician",
+  "slug": "musician",
+  "syllables": 3
+ },
+ {
+  "display": "piano",
+  "slug": "piano",
+  "syllables": 2
+ },
+ {
+  "display": "violin",
+  "slug": "violin",
+  "syllables": 2
+ },
+ {
+  "display": "tambourine",
+  "slug": "tambourine",
+  "syllables": 4
+ },
+ {
+  "display": "flute",
+  "slug": "flute",
+  "syllables": 2
+ },
+ {
+  "display": "keyboard",
+  "slug": "keyboard",
+  "syllables": 2
+ },
+ {
+  "display": "drum",
+  "slug": "drum",
+  "syllables": 1
+ },
+ {
+  "display": "harp",
+  "slug": "harp",
+  "syllables": 1
+ },
+ {
+  "display": "oud",
+  "slug": "oud",
+  "syllables": 1
+ },
+ {
+  "display": "band",
+  "slug": "band",
+  "syllables": 1
+ },
+ {
+  "display": "concert",
+  "slug": "concert",
+  "syllables": 2
+ },
+ {
+  "display": "audience",
+  "slug": "audience",
+  "syllables": 3
+ },
+ {
+  "display": "song",
+  "slug": "song",
+  "syllables": 1
+ },
+ {
+  "display": "to play",
+  "slug": "play",
+  "syllables": 2
+ },
+ {
+  "display": "to clap",
+  "slug": "clap",
+  "syllables": 2
+ },
+ {
+  "display": "pop",
+  "slug": "pop",
+  "syllables": 1
+ },
+ {
+  "display": "jazz",
+  "slug": "jazz",
+  "syllables": 1
+ },
+ {
+  "display": "classical",
+  "slug": "classical",
+  "syllables": 3
+ },
+ {
+  "display": "talented",
+  "slug": "talented",
+  "syllables": 3
+ },
+ {
+  "display": "to compose",
+  "slug": "compose",
+  "syllables": 4
+ },
+ {
+  "display": "to write a song",
+  "slug": "write-a-song",
+  "syllables": 5
+ },
+ {
+  "display": "voice",
+  "slug": "voice",
+  "syllables": 2
+ },
+ {
+  "display": "to practise",
+  "slug": "practise",
+  "syllables": 4
+ },
+ {
+  "display": "to cheer",
+  "slug": "cheer",
+  "syllables": 2
+ },
+ {
+  "display": "to be good at",
+  "slug": "be-good-at",
+  "syllables": 4
+ },
+ {
+  "display": "to be interested in",
+  "slug": "be-interested-in",
+  "syllables": 7
+ },
+ {
+  "display": "going to",
+  "slug": "going-to",
+  "syllables": 2
+ },
+ {
+  "display": "to visit",
+  "slug": "visit",
+  "syllables": 3
+ },
+ {
+  "display": "ticket",
+  "slug": "ticket",
+  "syllables": 2
+ },
+ {
+  "display": "club",
+  "slug": "club",
+  "syllables": 1
+ }
+]

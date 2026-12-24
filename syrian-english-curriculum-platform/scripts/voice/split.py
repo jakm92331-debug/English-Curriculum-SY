@@ -249,6 +249,7 @@ if __name__ == '__main__':
                   'scripts/voice/words-grade4-u6u8.json',
                   'scripts/voice/words-grade3.json',
                   'scripts/voice/words-grade5-l5l6.json',
+                  'scripts/voice/words-grade5-l7l9.json',
                   'scripts/voice/words-grade8-l6.json'):
         if os.path.exists(extra):
             words.update({w['slug']: w for w in json.load(open(extra))})
@@ -288,6 +289,10 @@ if __name__ == '__main__':
     # selected feminine US voice (raw takes b210-b217 in .cache/voice-raw/).
     if os.path.exists('scripts/voice/batches-14.json'):
         batches += json.load(open('scripts/voice/batches-14.json'))
+    # Grade 5 lessons 7-9 (Unit 7 Hobbies, Unit 8 Inventions, Unit 9 Music) —
+    # recorded with the selected feminine US voice.
+    if os.path.exists('scripts/voice/batches-15.json'):
+        batches += json.load(open('scripts/voice/batches-15.json'))
     os.makedirs('src/assets/audio', exist_ok=True)
     report = []
     for b in batches:
