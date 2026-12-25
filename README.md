@@ -43,7 +43,7 @@ These come from the teacher, and every future lesson follows them:
    `src/data/voiceLedger.ts`, and CI fails if a word has no recording, no
    ledger entry, or a non-American accent. When a lesson requests a particular
    voice gender, record it in the ledger and enforce it too; Grade 3 Lessons 1–9,
-   Grade 4 Lessons 4–8, Grade 5 Lessons 5–9 and Grade 8 Lesson 6 use a feminine
+   Grade 4 Lessons 4–8, Grade 5 Lessons 5–10 and Grade 8 Lesson 6 use a feminine
    `en-US` voice.
 
 All three are code, not advice: `src/data/houseRules.ts` and
@@ -131,7 +131,7 @@ in `scripts/voice/ledger.mjs` and re-running the ledger generator.
 | 1 – 2, 6 | Pupil's Book | awaiting content |
 | 3 | Pupil's Book | Units 1–9 (Back to School, School Subjects, My Lovely School, My Five Senses, Revision 1, My Daily Routine, TV Programmes, Let's Have Fun, Places to Go) |
 | 4 | Pupil's Book | Units 1–8 (Nice to Meet You, My Family, Daily Routine, My House, School Subjects, Where I Live, Hobbies and Interests, Places in My Town) |
-| 5 | Pupil's Book | Units 1, 2, 3, 4 (rebuilt in the Grade 8 lesson design — no page scans); Units 5, 6, 7, 8, 9 (Clothes, Healthy Lifestyle, Hobbies, Inventions, Music — built from the book pages) |
+| 5 | Pupil's Book | Units 1, 2, 3, 4 (rebuilt in the Grade 8 lesson design — no page scans); Units 5, 6, 7, 8, 9, 10 (Clothes, Healthy Lifestyle, Hobbies, Inventions, Music, Technology incl. Revision 2 & Let's Sing — built from the book pages) |
 | 7 | Student's Book | awaiting content |
 | 8 | Student's Book | Units 1, 2, 3, 4, 5 |
 | 9 | Student's Book | awaiting content |
