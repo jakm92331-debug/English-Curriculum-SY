@@ -12,8 +12,9 @@
    2. Every vocabulary word has a recording, and the recordings are in
       AMERICAN English (en-US). British spellings in the text are fine; the
       voice a student hears is American. When a lesson requests a voice gender,
-      the ledger records it and the rule checks it (Grade 4 Lessons 4–10 and
-      Grade 5 Lessons 5–10 request a feminine voice).
+      the ledger records it and the rule checks it (Grade 3 Lessons 1–11,
+      Grade 4 Lessons 4–10, Grade 5 Lessons 5–10 and Grade 8 Lesson 6 request
+      a feminine voice).
 
    3. The Vocabulary and Grammar section always contains a teacher-written,
       expanded Grammar explanation. The book's short rule is only a starting
@@ -35,7 +36,7 @@ import { voiceKey } from "../utils/voiceKey";
 export const VOICE_ACCENT = "en-US" as const;
 
 /** These lessons explicitly request a feminine speaker as well as en-US
- *  (Grade 3 Lessons 1–9, Grade 4 Lessons 4–10, Grade 5 Lessons 5–10 and
+ *  (Grade 3 Lessons 1–11, Grade 4 Lessons 4–10, Grade 5 Lessons 5–10 and
  *  Grade 8 Lesson 6). */
 const FEMALE_VOICE_LESSONS = new Set([
   "g3-l1",
@@ -47,6 +48,8 @@ const FEMALE_VOICE_LESSONS = new Set([
   "g3-l7",
   "g3-l8",
   "g3-l9",
+  "g3-l10",
+  "g3-l11",
   "g4-l4",
   "g4-l5",
   "g4-l6",
