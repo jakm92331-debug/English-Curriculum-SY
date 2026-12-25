@@ -1,0 +1,56 @@
+[
+ {
+  "batch": 229,
+  "slugs": [
+   "desktop",
+   "vr",
+   "smart-phone",
+   "webcam",
+   "smart-watch",
+   "router",
+   "tablet",
+   "e-book",
+   "computer-lab",
+   "download"
+  ],
+  "text": "Desktop.\nV R.\nSmart phone.\nWebcam.\nSmart watch.\nRouter.\nTablet.\nE-book.\nComputer lab.\nTo download.",
+  "chars": 95,
+  "note": "Recorded individually with the selected feminine US voice (voice-00). Re-records smart-phone, computer-lab, and download in feminine US voice."
+ },
+ {
+  "batch": 230,
+  "slugs": [
+   "email",
+   "webpage",
+   "website",
+   "turn-on",
+   "turn-off",
+   "click-on",
+   "type",
+   "send",
+   "connect",
+   "save"
+  ],
+  "text": "Email.\nWebpage.\nWebsite.\nTo turn on.\nTo turn off.\nTo click on.\nTo type.\nTo send.\nTo connect.\nTo save.",
+  "chars": 100,
+  "note": "Recorded individually with the selected feminine US voice (voice-00)."
+ },
+ {
+  "batch": 231,
+  "slugs": [
+   "print",
+   "search",
+   "spelling",
+   "surf-the-internet",
+   "address",
+   "icon",
+   "file",
+   "gadget",
+   "calculator",
+   "password"
+  ],
+  "text": "To print.\nTo search.\nSpelling.\nTo surf the Internet.\nAddress.\nIcon.\nFile.\nGadget.\nCalculator.\nPassword.",
+  "chars": 103,
+  "note": "Recorded individually with the selected feminine US voice (voice-00)."
+ }
+]
