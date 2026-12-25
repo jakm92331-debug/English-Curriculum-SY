@@ -1,0 +1,50 @@
+[
+ {
+  "batch": 232,
+  "slugs": [
+   "directions",
+   "turn-left",
+   "turn-right",
+   "go-straight-on",
+   "go-past",
+   "cross",
+   "street",
+   "lost",
+   "place",
+   "please",
+   "excuse-me",
+   "shop",
+   "careful",
+   "party"
+  ],
+  "text": "Directions.\nTurn left.\nTurn right.\nGo straight on.\nGo past.\nCross.\nStreet.\nLost.\nPlace.\nPlease.\nExcuse me.\nShop.\nCareful.\nParty.",
+  "chars": 128,
+  "note": "Grade 4 Unit 9 Giving Directions — recorded with the selected feminine US voice (batch take)."
+ },
+ {
+  "batch": 233,
+  "slugs": [
+   "screen",
+   "printer",
+   "case",
+   "send-an-email",
+   "play-games",
+   "watch-a-film",
+   "homework",
+   "online",
+   "project",
+   "chat",
+   "tiger",
+   "swimming",
+   "wednesday",
+   "sandwich",
+   "listen",
+   "butcher",
+   "shower",
+   "football"
+  ],
+  "text": "Screen.\nPrinter.\nCase.\nSend an email.\nPlay games.\nWatch a film.\nHomework.\nOnline.\nProject.\nChat.\nTiger.\nSwimming.\nWednesday.\nSandwich.\nListen.\nButcher.\nShower.\nFootball.",
+  "chars": 169,
+  "note": "Grade 4 Unit 10 My Computer + Revision 2 — recorded with the selected feminine US voice (batch take)."
+ }
+]

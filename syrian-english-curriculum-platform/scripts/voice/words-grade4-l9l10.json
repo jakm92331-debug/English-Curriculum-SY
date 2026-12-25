@@ -1,0 +1,162 @@
+[
+ {
+  "display": "Directions",
+  "slug": "directions",
+  "syllables": 3
+ },
+ {
+  "display": "Turn left",
+  "slug": "turn-left",
+  "syllables": 2
+ },
+ {
+  "display": "Turn right",
+  "slug": "turn-right",
+  "syllables": 2
+ },
+ {
+  "display": "Go straight on",
+  "slug": "go-straight-on",
+  "syllables": 3
+ },
+ {
+  "display": "Go past",
+  "slug": "go-past",
+  "syllables": 2
+ },
+ {
+  "display": "Cross",
+  "slug": "cross",
+  "syllables": 1
+ },
+ {
+  "display": "Street",
+  "slug": "street",
+  "syllables": 1
+ },
+ {
+  "display": "Lost",
+  "slug": "lost",
+  "syllables": 1
+ },
+ {
+  "display": "Place",
+  "slug": "place",
+  "syllables": 1
+ },
+ {
+  "display": "Please",
+  "slug": "please",
+  "syllables": 1
+ },
+ {
+  "display": "Excuse me",
+  "slug": "excuse-me",
+  "syllables": 3
+ },
+ {
+  "display": "Shop",
+  "slug": "shop",
+  "syllables": 1
+ },
+ {
+  "display": "Careful",
+  "slug": "careful",
+  "syllables": 2
+ },
+ {
+  "display": "Party",
+  "slug": "party",
+  "syllables": 2
+ },
+ {
+  "display": "Screen",
+  "slug": "screen",
+  "syllables": 1
+ },
+ {
+  "display": "Printer",
+  "slug": "printer",
+  "syllables": 2
+ },
+ {
+  "display": "Case",
+  "slug": "case",
+  "syllables": 1
+ },
+ {
+  "display": "Send an email",
+  "slug": "send-an-email",
+  "syllables": 4
+ },
+ {
+  "display": "Play games",
+  "slug": "play-games",
+  "syllables": 2
+ },
+ {
+  "display": "Watch a film",
+  "slug": "watch-a-film",
+  "syllables": 3
+ },
+ {
+  "display": "Homework",
+  "slug": "homework",
+  "syllables": 2
+ },
+ {
+  "display": "Online",
+  "slug": "online",
+  "syllables": 2
+ },
+ {
+  "display": "Project",
+  "slug": "project",
+  "syllables": 2
+ },
+ {
+  "display": "Chat",
+  "slug": "chat",
+  "syllables": 1
+ },
+ {
+  "display": "Tiger",
+  "slug": "tiger",
+  "syllables": 2
+ },
+ {
+  "display": "Swimming",
+  "slug": "swimming",
+  "syllables": 2
+ },
+ {
+  "display": "Wednesday",
+  "slug": "wednesday",
+  "syllables": 3
+ },
+ {
+  "display": "Sandwich",
+  "slug": "sandwich",
+  "syllables": 2
+ },
+ {
+  "display": "Listen",
+  "slug": "listen",
+  "syllables": 2
+ },
+ {
+  "display": "Butcher",
+  "slug": "butcher",
+  "syllables": 2
+ },
+ {
+  "display": "Shower",
+  "slug": "shower",
+  "syllables": 2
+ },
+ {
+  "display": "Football",
+  "slug": "football",
+  "syllables": 2
+ }
+]
