@@ -42,7 +42,7 @@ These come from the teacher, and every future lesson follows them:
    student hears is `en-US`. Each clip's accent is on the record in
    `src/data/voiceLedger.ts`, and CI fails if a word has no recording, no
    ledger entry, or a non-American accent. When a lesson requests a particular
-   voice gender, record it in the ledger and enforce it too; Grade 3 Lessons 1–9,
+   voice gender, record it in the ledger and enforce it too; Grade 3 Lessons 1–11,
    Grade 4 Lessons 4–10, Grade 5 Lessons 5–10 and Grade 8 Lesson 6 use a feminine
    `en-US` voice.
 
@@ -75,9 +75,9 @@ browser console, in `npm run check:lessons`, and in CI:
 7. Every word in a **Vocabulary** list should have a spoken recording, so the
    speaker button beside it always has sound. This rule reports a *warning*
    rather than blocking the build, so a new lesson can be published while its
-   last few words are still being recorded. Today: **all 1,289 vocabulary entries
-   recorded across grade 3 lessons 1–9, grade 4 lessons 1–10, grade
-   5 lessons 1–10 and grade 8 lessons 1–6** (1,033 clips — some words are shared
+   last few words are still being recorded. Today: **all 1,334 vocabulary entries
+   recorded across grade 3 lessons 1–11, grade 4 lessons 1–10, grade
+   5 lessons 1–10 and grade 8 lessons 1–6** (1,035 clips — some words are shared
    between lessons), and `check:voice` is clean.
 
 ## Pronunciation: a real voice for every word
@@ -87,7 +87,7 @@ natural spoken recording of it — not the browser's built-in text-to-speech,
 which can sound robotic and mispronounce names and phrases.
 
 - Recordings live in `src/assets/audio/<slug>.mp3` (about 4 KB each, mono
-  22 kHz, **1,033 files** in total, inlined into the single HTML file so
+  22 kHz, **1,035 files** in total, inlined into the single HTML file so
   they work offline from GitHub Pages). `<slug>` comes from `voiceKey()` in `src/utils/voiceKey.ts`, so
   `to provide` → `provide.mp3` and `High-quality education` →
   `high-quality-education.mp3`.
@@ -129,7 +129,7 @@ in `scripts/voice/ledger.mjs` and re-running the ledger generator.
 | Grade | Book | Lessons |
 | ----- | ---- | ------- |
 | 1 – 2, 6 | Pupil's Book | awaiting content |
-| 3 | Pupil's Book | Units 1–9 (Back to School, School Subjects, My Lovely School, My Five Senses, Revision 1, My Daily Routine, TV Programmes, Let's Have Fun, Places to Go) |
+| 3 | Pupil's Book | Units 1–11 (Back to School, School Subjects, My Lovely School, My Five Senses, Revision 1, My Daily Routine, TV Programmes, Let's Have Fun, Places to Go, Revision 2, Friendly Neighbours) |
 | 4 | Pupil's Book | Units 1–10 (Nice to Meet You, My Family, Daily Routine, My House, School Subjects, Where I Live, Hobbies and Interests, Places in My Town, Giving Directions, My Computer incl. Revision 2 & Let's Sing) |
 | 5 | Pupil's Book | Units 1, 2, 3, 4 (rebuilt in the Grade 8 lesson design — no page scans); Units 5, 6, 7, 8, 9, 10 (Clothes, Healthy Lifestyle, Hobbies, Inventions, Music, Technology incl. Revision 2 & Let's Sing — built from the book pages) |
 | 7 | Student's Book | awaiting content |
